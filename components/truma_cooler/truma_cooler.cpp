@@ -162,7 +162,12 @@ uint8_t TrumaCooler::calculate_checksum_(const uint8_t *data, size_t len) {
 
 void TrumaCooler::send_poll() { send_command(CMD_POLL, sizeof(CMD_POLL)); }
 
-void TrumaCooler::set_mode(bool on) {
+bool TrumaCooler::set_mode(bool on) {
+  // Without a connection nothing goes out, so the device state must not change either.
+  if (!can_send()) {
+    ESP_LOGW(TAG, "control: %s ignored, not connected", on ? "ON" : "OFF");
+    return false;
+  }
   device_is_on_.store(on);
   if (on) {
     // Send fixed ON command — device uses its internally stored setpoint.
@@ -175,6 +180,7 @@ void TrumaCooler::set_mode(bool on) {
     send_command(CMD_OFF, sizeof(CMD_OFF));
   }
   post_power_(on);
+  return true;
 }
 
 void TrumaCooler::send_setpoint_frame_(uint8_t byte7, uint8_t byte8, uint8_t zone_select) {
@@ -185,11 +191,11 @@ void TrumaCooler::send_setpoint_frame_(uint8_t byte7, uint8_t byte8, uint8_t zon
 }
 
 void TrumaCooler::send_command(const uint8_t *cmd, size_t len) {
-  uint16_t handle = write_handle_.load();
-  if (!connected_.load() || handle == 0) {
+  if (!can_send()) {
     ESP_LOGW(TAG, "Cannot send: not connected");
     return;
   }
+  uint16_t handle = write_handle_.load();
 
   if (len > FRAME_LEN) {
     ESP_LOGW(TAG, "send_command: len %u > FRAME_LEN %u, truncated", (unsigned) len, (unsigned) FRAME_LEN);
@@ -263,14 +269,15 @@ void TrumaCoolerClimate::control(const climate::ClimateCall &call) {
   }
 
   bool has_mode = call.get_mode().has_value();
-  if (has_mode) this->mode = *call.get_mode();
-
   if (has_mode) {
+    const climate::ClimateMode previous_mode = this->mode;
+    this->mode = *call.get_mode();
     // Power is global on both models — turning any zone off powers the whole box.
     bool on = (this->mode != climate::CLIMATE_MODE_OFF);
     // Only on a real change: CMD_ON to a running C44 re-arms the turbo reset.
-    if (on != this->parent_->is_device_on())
-      this->parent_->set_mode(on);
+    // Not connected: nothing was sent, keep showing the previous mode.
+    if (on != this->parent_->is_device_on() && !this->parent_->set_mode(on))
+      this->mode = previous_mode;
     // Send setpoint after ON (never before — triggers display input mode and ON is ignored).
     if (on && has_temp)
       this->parent_->set_zone_setpoint(this->zone_, this->target_temperature);
@@ -297,8 +304,8 @@ void TrumaCoolerSwitch::write_state(bool state) {
 
 void TrumaCoolerPowerSwitch::write_state(bool state) {
   // Optimistic publish; the next status notification confirms the real state.
-  this->parent_->set_mode(state);
-  this->publish_state(state);
+  // Not connected: nothing was sent, publish the unchanged state.
+  this->publish_state(this->parent_->set_mode(state) ? state : this->parent_->is_device_on());
 }
 
 }  // namespace truma_cooler

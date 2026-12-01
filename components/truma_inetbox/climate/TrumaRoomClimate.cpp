@@ -48,9 +48,11 @@ void TrumaRoomClimate::control(const climate::ClimateCall &call) {
     heater->action_heater_room(static_cast<uint8_t>(temp));
   }
 
+  bool switched_off = false;
   if (call.get_mode().has_value()) {
     // User requested mode change
     climate::ClimateMode mode = *call.get_mode();
+    switched_off = mode == climate::CLIMATE_MODE_OFF;
     switch (mode) {
       case climate::CLIMATE_MODE_HEAT:
         // A target in the same call or a pending one from a previous call wins over the switch-on default.
@@ -65,7 +67,8 @@ void TrumaRoomClimate::control(const climate::ClimateCall &call) {
     }
   }
 
-  if (call.get_fan_mode().has_value()) {
+  // A fan mode would switch the heater back on.
+  if (call.get_fan_mode().has_value() && !switched_off) {
     auto fan_mode = *call.get_fan_mode();
     float temp = temp_code_to_decimal(heater->pending_target_temp_room(), 0);
     if (call.get_target_temperature().has_value()) {

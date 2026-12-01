@@ -25,30 +25,32 @@ float temp_code_to_decimal(uint16_t val, float zero) {
   if (val == 0) {
     return zero;
   }
-  return ((float) val) / 10.0f - 273.0f;
+  return ((float) val) / TEMP_CODE_SCALE - TEMP_CODE_KELVIN_OFFSET;
 }
 
 float water_temp_200_fix(float val) {
-  if (val == 200) {
-    return 80;
+  if (val == WATER_TARGET_BOOST_CODE) {
+    return WATER_TARGET_BOOST;
   }
   return val;
 }
 
 float temp_code_to_decimal(TargetTemp val, float zero) { return temp_code_to_decimal((uint16_t) val, zero); }
 
-TargetTemp decimal_to_temp(uint8_t val) { return (TargetTemp) ((((uint16_t) val) + 273) * 10); }
+TargetTemp decimal_to_temp(uint8_t val) {
+  return (TargetTemp) ((((uint16_t) val) + TEMP_CODE_KELVIN_OFFSET) * TEMP_CODE_SCALE);
+}
 
-TargetTemp decimal_to_temp(float val) { return (TargetTemp) ((val + 273) * 10); }
+TargetTemp decimal_to_temp(float val) { return (TargetTemp) ((val + TEMP_CODE_KELVIN_OFFSET) * TEMP_CODE_SCALE); }
 
 TargetTemp decimal_to_room_temp(uint8_t val) {
   if (val == 0) {
     return TargetTemp::TARGET_TEMP_OFF;
   }
-  if (val < 5) {
+  if (val < ROOM_TARGET_MIN) {
     return TargetTemp::TARGET_TEMP_OFF;
   }
-  if (val >= 30) {
+  if (val >= ROOM_TARGET_MAX) {
     return TargetTemp::TARGET_TEMP_ROOM_MAX;
   }
   return decimal_to_temp(val);
@@ -58,10 +60,10 @@ TargetTemp decimal_to_room_temp(float val) {
   if (std::isnan(val)) {
     return TargetTemp::TARGET_TEMP_OFF;
   }
-  if (val < 5) {
+  if (val < ROOM_TARGET_MIN) {
     return TargetTemp::TARGET_TEMP_OFF;
   }
-  if (val >= 30) {
+  if (val >= ROOM_TARGET_MAX) {
     return TargetTemp::TARGET_TEMP_ROOM_MAX;
   }
   return decimal_to_temp(val);
@@ -71,10 +73,10 @@ TargetTemp decimal_to_aircon_manual_temp(uint8_t val) {
   if (val == 0) {
     return TargetTemp::TARGET_TEMP_OFF;
   }
-  if (val < 16) {
+  if (val < AIRCON_MANUAL_TARGET_MIN) {
     return TargetTemp::TARGET_TEMP_OFF;
   }
-  if (val >= 31) {
+  if (val >= AIRCON_MANUAL_TARGET_MAX) {
     return TargetTemp::TARGET_TEMP_AIRCON_MAX;
   }
   return decimal_to_temp(val);
@@ -108,11 +110,11 @@ TargetTemp decimal_to_aircon_auto_temp(float val) {
 }
 
 TargetTemp decimal_to_water_temp(uint8_t val) {
-  if (val < 40) {
+  if (val < WATER_TARGET_ECO) {
     return TargetTemp::TARGET_TEMP_OFF;
-  } else if (val >= 40 && val < 60) {
+  } else if (val >= WATER_TARGET_ECO && val < WATER_TARGET_HIGH) {
     return TargetTemp::TARGET_TEMP_WATER_ECO;
-  } else if (val >= 60 && val < 80) {
+  } else if (val >= WATER_TARGET_HIGH && val < WATER_TARGET_BOOST) {
     return TargetTemp::TARGET_TEMP_WATER_HIGH;
   } else {
     return TargetTemp::TARGET_TEMP_WATER_BOOST;
@@ -120,11 +122,11 @@ TargetTemp decimal_to_water_temp(uint8_t val) {
 }
 
 TargetTemp decimal_to_water_temp(float val) {
-  if (std::isnan(val) || val < 40) {
+  if (std::isnan(val) || val < WATER_TARGET_ECO) {
     return TargetTemp::TARGET_TEMP_OFF;
-  } else if (val >= 40 && val < 60) {
+  } else if (val >= WATER_TARGET_ECO && val < WATER_TARGET_HIGH) {
     return TargetTemp::TARGET_TEMP_WATER_ECO;
-  } else if (val >= 60 && val < 80) {
+  } else if (val >= WATER_TARGET_HIGH && val < WATER_TARGET_BOOST) {
     return TargetTemp::TARGET_TEMP_WATER_HIGH;
   } else {
     return TargetTemp::TARGET_TEMP_WATER_BOOST;

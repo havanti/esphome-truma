@@ -92,7 +92,8 @@ class TrumaCooler : public Component, public ble_client::BLEClientNode {
   void set_power_switch(switch_::Switch *s) { power_switch_ = s; }
 
   // Control API (called by the climate / switch entities).
-  void set_mode(bool on);
+  // Returns false when not connected; the power state is then left unchanged.
+  bool set_mode(bool on);
   bool is_device_on() const { return device_is_on_.load(); }
   virtual void set_zone_setpoint(uint8_t zone, float temp_celsius) = 0;
   // Returns false when the command was not sent. No-op by default; C44 overrides.
@@ -100,6 +101,7 @@ class TrumaCooler : public Component, public ble_client::BLEClientNode {
 
   void send_poll();
   void send_command(const uint8_t *cmd, size_t len);
+  bool can_send() const { return connected_.load() && write_handle_.load() != 0; }
 
  protected:
   // Model hooks.

@@ -29,13 +29,16 @@ void TrumaAirconClimate::control(const climate::ClimateCall &call) {
   // from a previous call is kept until the CP Plus has confirmed it.
   auto aircon = this->parent_->get_aircon_manual();
   bool switched_off = false;
+  bool switched_to_auto = false;
   if (call.get_mode().has_value()) {
     AirconMode mode = this->climate_mode_to_aircon_mode_(*call.get_mode());
     aircon->action_set_mode(mode);
     switched_off = mode == AirconMode::AIRCON_MODE_OFF;
+    switched_to_auto = mode == AirconMode::AIRCON_MODE_AUTO;
   }
-  // A vent mode would switch the aircon back on.
-  if (call.get_fan_mode().has_value() && !switched_off) {
+  // A vent mode would switch the aircon back on. AUTO always runs with AUTO vent, any other vent mode would turn
+  // it into cooling.
+  if (call.get_fan_mode().has_value() && !switched_off && !switched_to_auto) {
     aircon->action_set_vent_mode(this->fan_mode_to_vent_mode_(*call.get_fan_mode()));
   }
   if (call.get_target_temperature().has_value()) {

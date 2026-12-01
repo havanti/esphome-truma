@@ -137,11 +137,11 @@ class LinBusListener : public PollingComponent, public uart::UARTDevice {
 #endif
 
 #ifdef USE_ESP32
-  TaskHandle_t eventTaskHandle_;
+  TaskHandle_t eventTaskHandle_{nullptr};
   static void eventTask_(void *args);
 #endif  // USE_ESP32
 #ifdef USE_ESP32_FRAMEWORK_ESP_IDF
-  TaskHandle_t uartEventTaskHandle_;
+  TaskHandle_t uartEventTaskHandle_{nullptr};
   static void uartEventTask_(void *args);
 #endif  // USE_ESP32_FRAMEWORK_ESP_IDF
 };

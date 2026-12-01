@@ -66,8 +66,12 @@ void TrumaiNetBoxAppAirconManual::create_update_data(StatusFrame *response, uint
   // Copied from the last status frame in update_prepare(), so other commands keep the light as it is.
   response->airconManualResponse.light = this->update_status_.light;
   memset(response->airconManualResponse.padding, 0x00, sizeof(response->airconManualResponse.padding));
-  // Echo the water target from the last aircon status frame, otherwise the write turns the water heater off.
-  response->airconManualResponse.target_temp_water = this->data_.target_temp_water;
+  // Echo the water target, otherwise the write turns the water heater off. Taken as the heater will have it, like the
+  // AUTO write, so a water change the last aircon status does not show yet is kept. Without a heater status it comes
+  // from the last aircon status.
+  auto *heater = this->parent_->get_heater();
+  response->airconManualResponse.target_temp_water =
+      heater->get_status_valid() ? heater->pending_response().target_temp_water : this->data_.target_temp_water;
 
   status_frame_calculate_checksum(response);
   (*response_len) = sizeof(StatusFrameHeader) + sizeof(StatusFrameAirconManualResponse);

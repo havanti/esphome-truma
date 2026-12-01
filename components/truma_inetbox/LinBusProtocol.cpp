@@ -24,6 +24,17 @@ static constexpr uint8_t LIN_SID_READ_BY_IDENTIFIER_RESPONSE = LIN_SID_READ_BY_I
 static constexpr uint8_t LIN_SID_HEARTBEAT = 0xB9;
 static constexpr uint8_t LIN_SID_HEARTBEAT_RESPONSE = LIN_SID_HEARTBEAT | LIN_SID_RESPONSE;
 
+// Negative response: PCI 3, SID 0x7F, requested SID, error code (see 4.2.6.1 Read by identifier).
+static constexpr uint8_t LIN_SID_NEGATIVE_RESPONSE = 0x7F;
+static constexpr uint8_t LIN_NEGATIVE_RESPONSE_LEN = 3;
+static constexpr uint8_t LIN_NRC_SUBFUNCTION_NOT_SUPPORTED = 0x12;
+
+// PCI byte: upper nibble is the frame type.
+static constexpr uint8_t LIN_PCI_TYPE_MASK = 0xF0;
+static constexpr uint8_t LIN_PCI_SINGLE_FRAME = 0x00;
+static constexpr uint8_t LIN_PCI_FIRST_FRAME = 0x10;
+static constexpr uint8_t LIN_PCI_CONSECUTIVE_FRAME = 0x20;
+
 void LinBusProtocol::lin_reset_device(){
     // clear any messages in send queue of LinBus Protocol handler.
   xQueueReset(this->updates_to_send_);
@@ -67,7 +78,7 @@ void LinBusProtocol::lin_message_received_(const uint8_t pid, const uint8_t *mes
       return;
     }
     uint8_t protocol_control_information = message[1];
-    if ((protocol_control_information & 0xF0) == 0x00) {
+    if ((protocol_control_information & LIN_PCI_TYPE_MASK) == LIN_PCI_SINGLE_FRAME) {
       // Single Frame mode
       {
         // End any open Multi frame mode message
@@ -76,18 +87,15 @@ void LinBusProtocol::lin_message_received_(const uint8_t pid, const uint8_t *mes
         this->multi_pdu_message_frame_counter_ = 0;
       }
       this->lin_msg_diag_single_(message, length);
-    } else if ((protocol_control_information & 0xF0) == 0x10) {
+    } else if ((protocol_control_information & LIN_PCI_TYPE_MASK) == LIN_PCI_FIRST_FRAME) {
       // First Frame of multi PDU message
       this->lin_msg_diag_first_(message, length);
-    } else if ((protocol_control_information & 0xF0) == 0x20) {
+    } else if ((protocol_control_information & LIN_PCI_TYPE_MASK) == LIN_PCI_CONSECUTIVE_FRAME) {
       // Consecutive Frames
       if (this->lin_msg_diag_consecutive_(message, length)) {
         this->lin_msg_diag_multi_();
       }
     }
-
-  } else if (pid == this->lin_node_address_) {
-    ESP_LOGW(TAG, "Unhandled message for me.");
   }
 }
 
@@ -129,10 +137,10 @@ void LinBusProtocol::lin_msg_diag_single_(const uint8_t *message, uint8_t length
         std::copy(identifier_response.begin(), identifier_response.begin() + identifier_len, response.begin() + 3);
       } else {
         // Not supported - Negative response (see 4.2.6.1 Read by identifier)
-        response[1] = 3; /* bytes length*/
-        response[2] = 0x7F;
+        response[1] = LIN_NEGATIVE_RESPONSE_LEN;
+        response[2] = LIN_SID_NEGATIVE_RESPONSE;
         response[3] = LIN_SID_READ_BY_IDENTIFIER;
-        response[4] = 0x12;
+        response[4] = LIN_NRC_SUBFUNCTION_NOT_SUPPORTED;
       }
       this->prepare_update_msg_(response);
     }

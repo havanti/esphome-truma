@@ -58,7 +58,7 @@ void LinBusListener::setup_framework() {
   }
 
   // Creating UART event Task
-  xTaskCreatePinnedToCore(LinBusListener::uartEventTask_,
+  BaseType_t task_created = xTaskCreatePinnedToCore(LinBusListener::uartEventTask_,
                           "uart_event_task",                      // name
                           LIN_TASK_STACK_SIZE,                    // stack size (in bytes)
                           this,                                   // input params
@@ -66,12 +66,12 @@ void LinBusListener::setup_framework() {
                           &this->uartEventTaskHandle_,            // handle
                           LIN_TASK_CORE                           // core
   );
-  if (this->uartEventTaskHandle_ == NULL) {
+  if (task_created != pdPASS) {
     ESP_LOGE(TAG, " -- UART%d Event Task not created!", uart_num);
   }
 
   // Creating LIN msg event Task
-  xTaskCreatePinnedToCore(LinBusListener::eventTask_,
+  task_created = xTaskCreatePinnedToCore(LinBusListener::eventTask_,
                           "lin_event_task",                       // name
                           LIN_TASK_STACK_SIZE,                    // stack size (in bytes)
                           this,                                   // input params
@@ -80,7 +80,7 @@ void LinBusListener::setup_framework() {
                           LIN_TASK_CORE                           // core
   );
 
-  if (this->eventTaskHandle_ == NULL) {
+  if (task_created != pdPASS) {
     ESP_LOGE(TAG, " -- LIN message Task not created!");
   }
 }
