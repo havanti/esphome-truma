@@ -15,6 +15,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.0.54: Wasser-Soll bei `AIRCON`, Aus und Lüfterstufe im selben Aufruf, Kühlbox ohne Verbindung
 - 1.0.51 und 1.0.52: Korrekturen an der Klimaautomatik, gerundeter Sollwert bei `AIRCON` (Aventa)
 
 ### Von Nutzern bestätigt
@@ -31,6 +32,18 @@ Getestet mit:
 
 ---
 
+
+## [1.0.54] — 2026-12-01 — Kleinere Korrekturen
+
+### Geändert
+- `truma_inetbox`: `AIRCON` schickt das Wasser-Soll wie `AIRCON_AUTO` so mit, wie es die Heizung bekommt. Ein gerade
+  gesetztes Boiler-Soll wird nicht mehr zurückgesetzt.
+- `truma_inetbox`: Aus und Lüfterstufe im selben Aufruf schalten die Heizung nicht wieder ein. Bei `AIRCON` bleibt
+  AUTO mit Lüfterstufe im selben Aufruf AUTO statt Kühlen.
+- `truma_cooler`: Ohne Verbindung zeigt Ein/Aus nicht mehr den angeforderten Zustand.
+
+### Entfernt
+- `truma_inetbox`: Ungenutzte Erkennung von Alde-Bedienteilen. Alde wird nicht unterstützt.
 
 ## [1.0.53] — 2026-11-20 — GPS mit ESPHome 2026.11
 

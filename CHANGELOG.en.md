@@ -15,6 +15,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
 - 1.0.51 and 1.0.52: fixes to the climate automatic, rounded target for `AIRCON` (Aventa)
 
 ### Confirmed by users
@@ -31,6 +32,18 @@ Tested against:
 
 ---
 
+
+## [1.0.54] — 2026-12-01 — Minor fixes
+
+### Changed
+- `truma_inetbox`: `AIRCON` sends the water target as the heater gets it, like `AIRCON_AUTO`. A boiler target set
+  just before is no longer reset.
+- `truma_inetbox`: Off and a fan mode in one call no longer switch the heater back on. With `AIRCON`, AUTO and a fan
+  mode in one call stays AUTO instead of cooling.
+- `truma_cooler`: Without a connection, on/off no longer shows the requested state.
+
+### Removed
+- `truma_inetbox`: Unused detection of Alde panels. Alde is not supported.
 
 ## [1.0.53] — 2026-11-20 — GPS with ESPHome 2026.11
 
