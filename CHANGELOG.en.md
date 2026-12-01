@@ -174,7 +174,7 @@ Tested against:
 ### Documentation
 - README and Aventa example extended with AUTO from HA, the entities are commented out in the example.
 
-## [1.0.39] — 2026-10-07 — Combi D: shore power at the heater (experimental)
+## [1.0.39] — 2026-10-07 — Combi D: shore power at the heater
 
 ### Added
 - `truma_inetbox`: binary sensor `HEATER_MAINS_POWER` (Combi D only) for 230 V shore power at the

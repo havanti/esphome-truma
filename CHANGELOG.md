@@ -175,7 +175,7 @@ Getestet mit:
 ### Dokumentation
 - README und Aventa-Beispiel um AUTO aus HA ergänzt, die Entitäten sind im Beispiel auskommentiert.
 
-## [1.0.39] — 2026-10-07 — Combi D: Landstrom an der Heizung (experimentell)
+## [1.0.39] — 2026-10-07 — Combi D: Landstrom an der Heizung
 
 ### Hinzugefügt
 - `truma_inetbox`: Binärsensor `HEATER_MAINS_POWER` (nur Combi D) für 230 V Landstrom an der
