@@ -7,11 +7,8 @@ namespace esphome {
 namespace truma_inetbox {
 // First byte is service identifier and to be ignored. Last three bytes can be `xFF` or `x00` (see
 // <https://github.com/Fabian-Schmidt/esphome-truma_inetbox/issues/25>).
-// `truma_message_header` and `alde_message_header` must have the same size!
 inline constexpr std::array<uint8_t, 11> truma_message_header = {0x00, 0x00, 0x1F, 0x00, 0x1E, 0x00,
                                                                   0x00, 0x22, 0xFF, 0xFF, 0xFF};
-inline constexpr std::array<uint8_t, 11> alde_message_header = {0x00, 0x00, 0x1F, 0x00, 0x1A, 0x00,
-                                                                 0x00, 0x22, 0xFF, 0xFF, 0xFF};
 
 // Targets the CP Plus uses when room or water heating is switched on without one.
 inline constexpr uint8_t ROOM_SWITCH_ON_TEMPERATURE = 5;

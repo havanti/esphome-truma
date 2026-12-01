@@ -80,7 +80,6 @@ class TrumaiNetBoxApp : public LinBusProtocol {
   uint8_t message_counter = 1;
 
   // Truma heater connected to CP Plus.
-  TRUMA_COMPANY company_ = TRUMA_COMPANY::TRUMA;
   // Written from lin_event_task, read from main loop — must be atomic.
   std::atomic<TRUMA_DEVICE> heater_device_{TRUMA_DEVICE::UNKNOWN};
   std::atomic<TRUMA_DEVICE> aircon_device_{TRUMA_DEVICE::UNKNOWN};
