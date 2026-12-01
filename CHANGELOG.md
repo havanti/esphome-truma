@@ -87,12 +87,12 @@ Getestet mit:
 ### Geändert
 - `truma_inetbox`: `AIRCON` und `AIRCON_AUTO` ebenso. An einer Aventa noch nicht bestätigt.
 
-## [1.0.46] — 2026-10-24 — Aventa: AUTO aus HA setzen (experimentell)
+## [1.0.46] — 2026-10-24 — Aventa: AUTO aus HA setzen
 
 ### Hinzugefügt
 - `truma_inetbox`: Klima-Entität `AIRCON_AUTO` und Number `AIRCON_AUTO_TEMPERATURE` schalten die
   Klimaautomatik am CP Plus wieder ein und aus und setzen das Soll (18–25 °C). Das Format stammt aus
-  Mitschnitten einer originalen iNet Box (Issue #32). Laut Rückmeldung aus dem Issue funktioniert das.
+  Mitschnitten einer originalen iNet Box (Issue #32). An einer Aventa Compact Plus 2. Generation bestätigt.
 
 ### Dokumentation
 - README und Aventa-Beispiel um AUTO aus HA ergänzt, die Entitäten sind im Beispiel auskommentiert.

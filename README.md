@@ -89,7 +89,7 @@ Lüftergeschwindigkeiten: Low / Mid / High / Night / Auto
 
 Temperaturbereich: 16–31 °C, Schrittweite 1 °C
 
-Davon getrennt ist die Klimaautomatik des CP Plus (AUTO bei ACC = ON im Servicemenü). Sie meldet der CP Plus in einem eigenen Frame (0x37). Der Aventa-Frame bleibt dabei auf Aus, deshalb zeigen die Klima-Entität und die Selects weiter „Off“. Ob AUTO am CP Plus läuft und mit welchem Soll, zeigen der Binärsensor `AIRCON_AUTO_ACTIVE` und der Sensor `AIRCON_AUTO_TARGET_TEMPERATURE`. Ausgewertet ist das anhand von Logs einer Aventa Compact Plus 2. Generation (Issue #28), nach dem Einschalten steht im Frame das Soll, nach dem Ausschalten 0, der Sensor zeigt dann „Unbekannt“. An dieser Aventa ist die Anzeige inzwischen bestätigt. Seit 1.0.46 lässt sich AUTO experimentell wieder aus HA setzen, über die Klima-Entität `AIRCON_AUTO` (Aus/Auto, Soll 18–25 °C) oder die Number `AIRCON_AUTO_TEMPERATURE` (unter 18 = AUTO aus). Das Format stammt aus Mitschnitten einer originalen iNet Box (Issue #32). Die Fassung aus 1.0.40 hatte ein falsches Format, der CP Plus hat sie abgelehnt. Laut Rückmeldung aus Issue #32 funktioniert das Setzen. Im Aventa-Beispiel sind beide Entitäten auskommentiert.
+Davon getrennt ist die Klimaautomatik des CP Plus (AUTO bei ACC = ON im Servicemenü). Sie meldet der CP Plus in einem eigenen Frame (0x37). Der Aventa-Frame bleibt dabei auf Aus, deshalb zeigen die Klima-Entität und die Selects weiter „Off“. Ob AUTO am CP Plus läuft und mit welchem Soll, zeigen der Binärsensor `AIRCON_AUTO_ACTIVE` und der Sensor `AIRCON_AUTO_TARGET_TEMPERATURE`. Ausgewertet ist das anhand von Logs einer Aventa Compact Plus 2. Generation (Issue #28), nach dem Einschalten steht im Frame das Soll, nach dem Ausschalten 0, der Sensor zeigt dann „Unbekannt“. An dieser Aventa ist die Anzeige inzwischen bestätigt. Seit 1.0.46 lässt sich AUTO wieder aus HA setzen, über die Klima-Entität `AIRCON_AUTO` (Aus/Auto, Soll 18–25 °C) oder die Number `AIRCON_AUTO_TEMPERATURE` (unter 18 = AUTO aus). Das Format stammt aus Mitschnitten einer originalen iNet Box (Issue #32). Die Fassung aus 1.0.40 hatte ein falsches Format, der CP Plus hat sie abgelehnt. Das Setzen ist an derselben Aventa bestätigt (Issue #32). Im Aventa-Beispiel sind beide Entitäten auskommentiert.
 
 Licht: Die Number `AIRCON_LIGHT` zeigt die Lichtstufe der Aventa (0 = aus, 1–5) und stellt sie ein, ausgewertet wird dafür Byte 6–7 des Aventa-Frames. Jeder Schreibbefehl an die Aventa schickt die zuletzt gemeldete Lichtstufe mit, bis 1.0.37 stand dort 0. Laut Rückmeldung aus Issue #28 funktioniert das Licht an einer Aventa der ersten Generation.
 
@@ -463,7 +463,7 @@ Folgende `type`-Werte sind verfügbar:
 - `ROOM`
 - `WATER`
 - `AIRCON` — Truma Aventa Gen 2
-- `AIRCON_AUTO` — AUTO am CP Plus, Aus/Auto und Soll (experimentell, Aventa)
+- `AIRCON_AUTO` — AUTO am CP Plus, Aus/Auto und Soll (Aventa)
 
 Über MQTT: Bei ausgeschalteter Heizung ist der Sollwert `nan`. Damit HA das versteht, unter `mqtt:` die Option
 `publish_nan_as_none: true` setzen.
@@ -486,7 +486,7 @@ Folgende `type`-Werte sind verfügbar:
 - `ELECTRIC_POWER_LEVEL`
 - `AIRCON_MANUAL_TEMPERATURE`
 - `AIRCON_LIGHT` — Lichtstufe Aventa, 0 = aus, 1–5
-- `AIRCON_AUTO_TEMPERATURE` — AUTO-Soll am CP Plus 18–25 °C, darunter AUTO aus (experimentell, Aventa)
+- `AIRCON_AUTO_TEMPERATURE` — AUTO-Soll am CP Plus 18–25 °C, darunter AUTO aus (Aventa)
 
 ### Select
 

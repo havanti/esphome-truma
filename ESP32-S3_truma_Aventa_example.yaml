@@ -17,7 +17,7 @@
 #   number   – Truma Aircon Temp    (16–31 °C)
 #   number   – Truma Aircon Light   (0–5)
 #   sensor / binary_sensor – AUTO on the CP Plus (target, active), read-only
-#   climate/number – Truma Aircon Auto (setting AUTO on the CP Plus, experimental, commented out below)
+#   climate/number – Truma Aircon Auto (setting AUTO on the CP Plus, commented out below)
 
 esphome:
   name: "truma"
@@ -105,7 +105,7 @@ climate:
     #   - "HEAT_COOL"
     #   - "FAN_ONLY"
 
-  # Experimental: AUTO on the CP Plus (climate automatic, ACC = ON), 18-25 °C, not confirmed on hardware yet
+  # AUTO on the CP Plus (climate automatic, ACC = ON), 18-25 °C
   # - platform: truma_inetbox
   #   truma_inetbox_id: truma_inetbox_id
   #   name: "Aircon Auto"
@@ -134,7 +134,7 @@ number:
     name: "Aircon Light"
     type: AIRCON_LIGHT
 
-  # Experimental: AUTO target on the CP Plus, below 18 = AUTO off, not confirmed on hardware yet
+  # AUTO target on the CP Plus, below 18 = AUTO off
   # - platform: truma_inetbox
   #   truma_inetbox_id: truma_inetbox_id
   #   name: "Aircon Auto Temperature"
