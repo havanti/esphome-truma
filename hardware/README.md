@@ -77,6 +77,17 @@ Der Konverter wandelt die 12V Bordspannung auf die 5V um, die der ESP32-S3 benö
 
 > TX und RX aus Sicht des ESP32: **TX = senden**, **RX = empfangen**.
 
+> ⚠️ **Beschriftung prüfen:** Es gibt Module, die ebenfalls als T151 verkauft werden, aber einen anderen
+> Chip tragen und TX/RX aus Sicht des Transceivers beschriften. Dort ist die Klemme „TX“ der Ausgang des
+> Transceivers und gehört an den RX-Pin des ESP. Prüfen lässt sich das vor dem Anschließen des ESP:
+> 12V an das Modul legen, die Spannung an TX und RX gegen GND messen und LIN kurz gegen GND ziehen.
+> Die Klemme, deren Spannung dabei auf 0V fällt, ist der Ausgang des Transceivers und kommt an den
+> RX-Pin des ESP. Zeigt keine der beiden Klemmen eine Spannung, hat das Modul keinen eigenen Pull-up am
+> Ausgang und die Messung hilft nicht weiter.
+
+> ⚠️ **Pegel am Ausgang:** Liegen dort 5V an, braucht der RX-Pin des ESP einen Spannungsteiler,
+> der ESP32 verträgt nur 3,3V.
+
 ---
 
 ### Schritt 4 — LIN-Transceiver → RJ12 (Truma-Port)
@@ -135,6 +146,7 @@ Der Konverter wandelt die 12V Bordspannung auf die 5V um, die der ESP32-S3 benö
 |---|---|---|
 | ESP32 erscheint nicht im WLAN | Falsche WLAN-Daten in der Firmware | Firmware mit korrekten Zugangsdaten neu flashen |
 | Kein LIN-Signal | 12V fehlt am LIN-Transceiver | Verbindung #8 und Sicherung prüfen |
+| Keine LIN-Frames im Log | TX/RX am Modul aus Sicht des Transceivers beschriftet | Beschriftung wie in Schritt 3 beschrieben prüfen |
 | ESP32 startet nicht | Keine 5V-Versorgung | Ausgangsspannung des DC/DC-Konverters messen |
 | Truma reagiert nicht | RJ12 Pin-Belegung falsch | Pin 3 (LIN) und Pin 5 (GND) am RJ12-Stecker prüfen |
 

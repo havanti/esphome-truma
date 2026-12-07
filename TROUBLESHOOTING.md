@@ -64,7 +64,7 @@ Danach sollten alle Geräte am CP Plus zu sehen sein — sofern alles korrekt an
 - LIN-Transceiver (TJA1020-Modul, FST T151, WomoLIN v2, …) ist Pflicht — der ESP kann LIN nicht direkt sprechen.
 - Transceiver braucht **12 V direkt vom Bordnetz** (nicht die 5 V des ESP).
 - RJ12: LIN → **Pin 3**, GND → **Pin 5**. Details im [Hardware-Guide](hardware/README.md).
-- UART-Pins: ESP32 (`esp32dev`) `tx: 17` / `rx: 16`, ESP32-**S3** `tx: 18` / `rx: 8`. TX/RX zwischen ESP und Transceiver **nicht kreuzen**.
+- UART-Pins: ESP32 (`esp32dev`) `tx: 17` / `rx: 16`, ESP32-**S3** `tx: 18` / `rx: 8`. TX/RX zwischen ESP und Transceiver **nicht kreuzen**. Das gilt für Module, die TX/RX aus Sicht des ESP beschriften. Manche als T151 verkaufte Module beschriften aus Sicht des Transceivers, dort ist es umgekehrt. Prüfung und Hinweis zum 5V-Pegel im [Hardware-Guide](hardware/README.md) unter Schritt 3.
 
 **Diagnose per DEBUG-Log:** Kommen **gar keine LIN-Frames** an → Verkabelung/Pins/12V. Kommen Frames an, aber keine Verbindung → Checksum (1a) oder Slot (1b).
 

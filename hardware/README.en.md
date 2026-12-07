@@ -77,6 +77,16 @@ The converter steps the 12V supply down to the 5V required by the ESP32-S3.
 
 > TX and RX from the ESP32 perspective: **TX = transmit**, **RX = receive**.
 
+> ⚠️ **Check the labels:** Some modules are also sold as T151 but carry a different chip and label
+> TX/RX from the transceiver's point of view. On those, the terminal "TX" is the transceiver's output
+> and goes to the ESP's RX pin. You can check this before connecting the ESP: apply 12V to the module,
+> measure the voltage at TX and RX against GND and briefly pull LIN to GND. The terminal whose voltage
+> drops to 0V is the transceiver's output and goes to the ESP's RX pin. If neither terminal shows a
+> voltage, the module has no pull-up of its own on the output and the measurement does not help.
+
+> ⚠️ **Output level:** If the output shows 5V, the ESP's RX pin needs a voltage divider,
+> the ESP32 only tolerates 3.3V.
+
 ---
 
 ### Step 4 — LIN transceiver → RJ12 (Truma port)
@@ -135,6 +145,7 @@ The converter steps the 12V supply down to the 5V required by the ESP32-S3.
 |---|---|---|
 | ESP32 does not appear on Wi-Fi | Wrong Wi-Fi credentials in firmware | Re-flash firmware with correct credentials |
 | No LIN signal | Missing 12V at LIN transceiver | Check connection #8 and fuse |
+| No LIN frames in the log | TX/RX on the module labeled from the transceiver's point of view | Check the labels as described in step 3 |
 | ESP32 does not start | No 5V supply | Measure DC/DC converter output voltage |
 | Truma does not respond | Wrong RJ12 pin assignment | Verify pin 3 (LIN) and pin 5 (GND) on the RJ12 plug |
 
