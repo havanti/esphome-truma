@@ -651,6 +651,12 @@ Bitte mit dem eigenen Setup testen und mitteilen, wie es läuft — ob alles rei
 
 ---
 
+## Lizenz
+
+Dieses Projekt steht unter der GPL-3.0, siehe [LICENSE](LICENSE). Es ist ein Fork von [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) von Fabian Schmidt (ebenfalls GPL-3.0) und wird seit März 2026 von havanti verändert. Die Änderungen stehen im [CHANGELOG](CHANGELOG.md).
+
+Die Komponente `uart` ist eine angepasste Kopie der gleichnamigen ESPHome-Komponente. Ihre C++-Dateien stehen unter der GPL-3.0, ihre Python-Dateien unter der MIT-Lizenz von ESPHome, siehe [NOTICE](components/uart/NOTICE).
+
 ## Markenhinweis
 
 TRUMA ist eine eingetragene Marke der Truma Gerätetechnik GmbH & Co. KG mit Sitz in Putzbrunn. Dieses Projekt ist eine unabhängige, von der Community getriebene Open-Source-Initiative und steht in keiner Verbindung zur Truma Gerätetechnik GmbH & Co. KG, wird von ihr weder empfohlen noch unterstützt. Die Verwendung des Namens „Truma" in diesem Repository dient ausschließlich der technischen Identifikation und Kompatibilitätsbeschreibung.
