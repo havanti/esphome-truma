@@ -12,7 +12,7 @@
 
 [![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.11.3-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
 
-[Features](#what-this-fork-adds) • [Examples](#example-configurations) • [Hardware](hardware/README.en.md) • [De-coking](#diesel-de-coking--residue-combustion) • [Aventa AC](#truma-aventa-gen-2--air-conditioning) • [Cooler](#truma-cooler-cxx--cooling-box) • [TPMS](#tpms--tire-pressure-monitoring-via-bluetooth-proxy) • [MQTT](#home-assistant-api-or-mqtt--choose-the-connection) • [Troubleshooting](TROUBLESHOOTING.en.md) • [Contributing](CONTRIBUTING.en.md)
+[Features](#what-this-fork-adds) • [Examples](#example-configurations) • [Hardware](hardware/README.en.md) • [De-coking](#diesel-de-coking--residue-combustion) • [Aventa AC](#truma-aventa-gen-2--air-conditioning) • [Cooler](#truma-cooler-cxx--cooling-box) • [TPMS](#tpms--tire-pressure-monitoring-via-ble) • [MQTT](#home-assistant-api-or-mqtt--choose-the-connection) • [Troubleshooting](TROUBLESHOOTING.en.md) • [Contributing](CONTRIBUTING.en.md)
 
 [🇩🇪 Deutsch](README.md) | 🇬🇧 English
 
@@ -26,7 +26,7 @@
 ## Quick start
 
 1. **Hardware** → [wiring & parts list](hardware/README.en.md)
-2. **Pick a variant** → choose the right YAML from the [table below](#example-configurations) (gas/diesel × ESP32/ESP32-S3)
+2. **Pick a variant** → choose the right YAML from the [table below](#example-configurations)
 3. **Create `secrets.yaml`** → [template](#prerequisites)
 4. **Flash** → `esphome run your-config.yaml`
 
@@ -102,7 +102,7 @@ Supported modes:
 | Heat/Cool | Aventa AUTO (heating + cooling), "AUTO" in the Truma app |
 | Fan only | Fan only |
 
-Fan speeds: Low / Mid / High / Night / Auto
+Fan speeds: Auto / Low / Medium / High, Night only via the `AIRCON_VENT_MODE` select
 
 Temperature range: 16–31 °C, step 1 °C
 
@@ -158,11 +158,11 @@ truma_cooler:
 - **ESPHome** ≥ 2026.11.3
 - **MAC address** of the cooler — look up once via nRF Connect or the Truma app (unpair from app afterwards: only one BT connection allowed)
 
-> **Recommendation:** If you only have the Truma Cooler without a heater or air conditioner, consider running it on a dedicated **M5Stack Atom Lite**. It's compact, affordable, and supports ESP-IDF — a standalone BLE node just for the cooler. The M5Stack Atom also works excellently as an [ESPHome Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/), making additional BLE devices accessible via Home Assistant — no extra hardware needed.
+> **Recommendation:** If you only have the Truma Cooler without a heater or air conditioner, consider running it on a dedicated **M5Stack Atom Lite**. It's compact, affordable, and supports ESP-IDF — a standalone BLE node just for the cooler. The M5Stack Atom also works excellently as an [ESPHome Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/), making additional BLE devices accessible via Home Assistant — no extra hardware needed. The proxy needs the API; with the MQTT examples it is not available.
 
 Complete example configurations: [`ESP32_truma_cooler_example.yaml`](ESP32_truma_cooler_example.yaml) (C44) and [`ESP32_truma_cooler_C69_example.yaml`](ESP32_truma_cooler_C69_example.yaml) (C69), via MQTT: [`ESP32_truma_cooler_MQTT_example.yaml`](ESP32_truma_cooler_MQTT_example.yaml) and [`ESP32_truma_cooler_C69_MQTT_example.yaml`](ESP32_truma_cooler_C69_MQTT_example.yaml).
 
-### TPMS — Tire Pressure Monitoring via Bluetooth Proxy
+### TPMS — Tire Pressure Monitoring via BLE
 
 The ESP32 doubles as a Bluetooth Low Energy (BLE) receiver for aftermarket TPMS sensors, eliminating the need for a separate gateway. Four sensors are monitored simultaneously (FL, FR, RR, RL), each reporting:
 
@@ -208,7 +208,7 @@ The example configuration includes a number of production-hardened settings that
 
 WiFi resilience — A 5-minute interval checks for lost connectivity and performs a soft reconnect (`wifi.disable` → delay → `wifi.enable`) without rebooting the ESP. `reboot_timeout` is set to `0s` to prevent unexpected reboots during heating cycles.
 
-WiFi RF tuning — Output power is fixed at `17 dB` and power-save mode is set to `light` for a reliable connection in a metal vehicle body.
+WiFi RF tuning — Output power is fixed at `17 dB` and power-save mode is set to `light` (ESP32-S3) or `none` (ESP32, cooler) for a reliable connection in a metal vehicle body.
 
 System diagnostics — The following sensors are always available in Home Assistant:
 
@@ -219,7 +219,7 @@ System diagnostics — The following sensors are always available in Home Assist
 | WiFi Signal | RSSI mapped to 0–100 % for easy dashboarding |
 | Uptime | Time since last boot |
 
-Home Assistant time sync — The ESP clock is kept in sync via the Home Assistant time platform, which is required for the timer actions to work correctly.
+Home Assistant time sync — The ESP clock is kept in sync via the Home Assistant time platform, which is required for the timer actions to work correctly. The MQTT examples use SNTP instead.
 
 Optional web UI — A local web server on port 80 (ESPHome Web Server v3) with `include_internal: true` shows all entities including internal diagnostics directly in the browser, without Home Assistant. It is off in the examples, for the risks see [Web server (optional)](#web-server-optional).
 
@@ -246,7 +246,7 @@ Use `observer_mode: true` when a real iNet box is already on the bus and the ESP
 
 > **New:** The components `truma_inetbox` and `truma_cooler` run either over the native ESPHome API or over MQTT. The code stays the same, the choice is made in the YAML only. Tested on the bench (ESP32-S3, ESPHome 2026.11.3, Mosquitto), not yet confirmed with a CP Plus attached.
 
-The example configurations use the API. If you want to connect other systems such as Node-RED, ioBroker or openHAB, instead of Home Assistant or in addition to it, switch to MQTT. Via MQTT discovery Home Assistant creates the same entities as via the API, 56 of 56 in the test, with the same limits and steps. Commands from Home Assistant (targets, fan mode, selects) arrive over MQTT just the same.
+The examples without `_MQTT_` in the file name use the API. If you want to connect other systems such as Node-RED, ioBroker or openHAB, instead of Home Assistant or in addition to it, switch to MQTT. Via MQTT discovery Home Assistant creates the same entities as via the API, 56 of 56 in the test, with the same limits and steps. Commands from Home Assistant (targets, fan mode, selects) arrive over MQTT just the same.
 
 #### Which one fits?
 
@@ -317,7 +317,7 @@ ota_encryption_key: "32-byte base64 key"
 
 ## Example configurations
 
-This repository provides four ready-to-use example configurations for the Truma Combi heater family.
+This repository provides four ready-to-use example configurations for the Truma Combi heater family, each also available as an MQTT variant.
 All use the ESP-IDF framework and pull the component directly from this repository.
 Requires ESPHome >= 2026.11.3.
 
@@ -348,7 +348,7 @@ For the complete hardware setup — parts list, wiring diagram, step-by-step gui
 
 ### Step 1: Choose the energy mix variant
 
-Choose the variant that matches your vehicle. The **E variants** (4E / 6E / DE) additionally support electric operation — the relevant entities (`HEATER_ELECTRICITY`, `ELECTRIC_POWER_LEVEL`) are already included in both example configurations.
+Choose the variant that matches your vehicle. The **E variants** (4E / 6E / DE) additionally support electric operation — the relevant entities (`HEATER_ELECTRICITY`, `ELECTRIC_POWER_LEVEL`) are already included in all heater examples.
 
 | Variant | ESP32 | ESP32-S3 |
 |---|---|---|
@@ -373,7 +373,7 @@ The variant determines which ESPHome entities are enabled:
 |---|---|---|
 | Target chip | ESP32 (classic, rev ≥ 3) | ESP32-S3 |
 | Board | `esp32dev` | `esp32-s3-devkitc-1` |
-| PSRAM | not used | OctalSPI PSRAM enabled (N16R8, 8 MB) |
+| PSRAM | not used | OctalSPI PSRAM enabled (e.g. N8R8, 8 MB) |
 | BLE stack | in internal RAM | offloaded to PSRAM |
 | LIN UART TX pin | GPIO17 | GPIO18 (avoids PSRAM pin conflict) |
 | LIN UART RX pin | GPIO16 | GPIO8 (avoids PSRAM pin conflict) |
@@ -500,9 +500,13 @@ sensor:
 This project contains the following ESPHome components:
 
 - `truma_inetbox` has the following settings:
+  - `uart_id` (required) the UART component of the LIN bus.
+  - `time_id` (optional) time source for `truma_inetbox.clock.set`.
+  - `lin_checksum` (optional, default `VERSION_2`) LIN checksum method.
+  - `observer_mode` (optional) listen only, send nothing.
   - `cs_pin` (optional) if you connect the pin of your lin driver chip.
   - `fault_pin` (optional) if you connect the pin of your lin driver chip.
-  - `on_heater_message` (optional) [ESPHome Trigger](https://esphome.io/guides/automations.html) when a message from CP Plus is recieved.
+  - `on_heater_message` (optional) [ESPHome Trigger](https://esphome.io/guides/automations.html) when a message from CP Plus is received.
 
 Requires ESPHome 2026.11.3 or higher.
 
@@ -731,7 +735,7 @@ interval:
       - truma_inetbox.clock.set:
 ```
 
-GPS or a DS1307 RTC also work as a clock source instead of Home Assistant Time. The example configurations already include the call via `on_time_sync`.
+SNTP (as in the MQTT examples), GPS or a DS1307 RTC also work as a clock source instead of Home Assistant Time. The example configurations already include the call via `on_time_sync`.
 
 ## Feedback & Testing
 

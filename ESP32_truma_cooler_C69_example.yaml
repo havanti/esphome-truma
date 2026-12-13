@@ -1,8 +1,8 @@
-###############################
+################################
 # ESPHome Version >= 2026.11.3 #
-# ESP32 (M5Stack Atom Lite)   #
-# Truma Cooler C69 (dual zone)#
-###############################
+# ESP32 (M5Stack Atom Lite)    #
+# Truma Cooler C69 (dual zone) #
+################################
 
 # Dual-zone Truma Cooler C69. Set `model: c69`. Power is global (there is no
 # per-zone power in the protocol) — a single master `power` switch turns the whole

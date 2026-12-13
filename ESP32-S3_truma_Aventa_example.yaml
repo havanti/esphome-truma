@@ -1,7 +1,7 @@
 ################################
 # ESPHome Version >= 2026.11.3 #
 # ESP32-S3 !                   #
-# Truma Aventa Gen 2 AC    #
+# Truma Aventa Gen 2 AC        #
 ################################
 #
 # Provides Home Assistant climate entity for the Truma Aventa Gen 2
@@ -88,7 +88,7 @@ truma_inetbox:
   uart_id: lin_uart_bus
   lin_checksum: VERSION_2
   time_id: homeassistant_time   # time source for truma_inetbox.clock.set
-  cs_pin: GPIO4    # LIN-Bus CS/Sleep pin — adjust to your wiring
+  # cs_pin: GPIO4  # optional, only if the CS pin of the LIN driver is wired
 
 # ─── Truma Aventa Gen 2 ─────────────────────────────────────────────────
 
@@ -164,8 +164,9 @@ sensor:
     name: "WiFi Signal"
     filters:
       - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
-    unit_of_measurement: "%"
+    unit_of_measurement: "Signal %"
     entity_category: diagnostic
+    device_class: ""
 
   - platform: uptime
     name: "Uptime"

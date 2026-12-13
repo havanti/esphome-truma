@@ -1,8 +1,8 @@
-###############################
+################################
 # ESPHome Version >= 2026.11.3 #
-# ESP32 (M5Stack Atom Lite)   #
-# Truma Cooler C69 (dual zone)#
-###############################
+# ESP32 (M5Stack Atom Lite)    #
+# Truma Cooler C69 (dual zone) #
+################################
 #
 # MQTT variant of ESP32_truma_cooler_C69_example.yaml: no Home Assistant API.
 # Changed: mqtt instead of api, own OTA key.

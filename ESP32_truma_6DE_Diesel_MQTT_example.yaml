@@ -1,8 +1,8 @@
-###############################
+################################
 # ESPHome Version >= 2026.11.3 #
-# ESP32 !                     #
-# Truma 6DE                   #
-###############################
+# ESP32 !                      #
+# Truma 6DE                    #
+################################
 #
 # MQTT variant of ESP32_truma_6DE_Diesel_example.yaml: no Home Assistant API.
 # Changed: mqtt instead of api, own OTA key, SNTP time, no Bluetooth proxy.
@@ -14,7 +14,7 @@ esphome:
   min_version: "2026.11.3"
 
 external_components:
-  - source: 
+  - source:
       type: git
       url: https://github.com/havanti/esphome-truma
     components: [truma_inetbox, uart]
@@ -31,7 +31,7 @@ esp32:
 
 logger:
   level: DEBUG
-  baud_rate: 115200 
+  baud_rate: 115200
 
 # MQTT broker (Home Assistant discovery included)
 mqtt:
@@ -112,7 +112,7 @@ climate:
   - platform: truma_inetbox
     name: "Room"
     type: ROOM
-    
+
   - platform: truma_inetbox
     name: "Water"
     type: WATER
@@ -143,11 +143,11 @@ binary_sensor:
   - platform: truma_inetbox
     name: "Heater Mode Mix 1"
     type: HEATER_MIX_1
-  
+
   - platform: truma_inetbox
     name: "Heater Mode Mix 2"
     type: HEATER_MIX_2
-  
+
   - platform: truma_inetbox
     name: "Heater Mode Electric"
     type: HEATER_ELECTRICITY
@@ -168,17 +168,17 @@ binary_sensor:
 
   - platform: truma_inetbox
     name: "Timer Water Heater Active"
-    type: TIMER_WATER    
+    type: TIMER_WATER
 
-number:  
+number:
   - platform: truma_inetbox
     name: "Target Room Temperature"
     type: TARGET_ROOM_TEMPERATURE
- 
+
   - platform: truma_inetbox
     name: "Target Water Temperature"
     type: TARGET_WATER_TEMPERATURE
- 
+
   - platform: truma_inetbox
     name: "Electric Power Level"
     type: ELECTRIC_POWER_LEVEL
@@ -327,7 +327,7 @@ switch:
     turn_off_action:
       - truma_inetbox.heater.set_target_room_temperature:
           temperature: 0
- 
+
   - platform: template
     name: "Activate Water Heater"
     lambda: |-
@@ -338,7 +338,7 @@ switch:
     turn_off_action:
       - truma_inetbox.heater.set_target_water_temperature:
           temperature: 0
-  
+
   - platform: template
     name: "Activate Water Heater (enum)"
     lambda: |-
@@ -348,7 +348,7 @@ switch:
           temperature: BOOST
     turn_off_action:
       - truma_inetbox.heater.set_target_water_temperature_enum: "OFF"
-  
+
   - platform: template
     name: "Activate Timer"
     lambda: |-

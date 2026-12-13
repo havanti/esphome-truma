@@ -1,8 +1,8 @@
-###############################
+################################
 # ESPHome Version >= 2026.11.3 #
-# ESP32-S3 !                  #
-# Truma 6DE                   #
-###############################
+# ESP32-S3 !                   #
+# Truma 6DE                    #
+################################
 #
 # MQTT variant of ESP32-S3_truma_6DE_Diesel_example.yaml: no Home Assistant API.
 # Changed: mqtt instead of api, own OTA key, SNTP time, no Bluetooth proxy.
@@ -27,7 +27,7 @@ esp32:
     type: esp-idf
     version: recommended
     sdkconfig_options:
-      # PSRAM (OPI/OctalSPI for N16R8)
+      # PSRAM (OPI/OctalSPI, e.g. N8R8 or N16R8)
       CONFIG_SPIRAM: "y"
       CONFIG_SPIRAM_MODE_OCT: "y"
       CONFIG_SPIRAM_SPEED_80M: "y"
@@ -112,7 +112,7 @@ interval:
             not:
               wifi.connected:
           then:
-            - logger.log: "WiFi lost → Soft-Reconnect"
+            - logger.log: "WiFi lost - attempting soft-reconnect"
             - wifi.disable:
             - delay: 5s
             - wifi.enable:
@@ -150,8 +150,8 @@ interval:
 
 uart:
   - id: lin_uart_bus
-    tx_pin: GPIO18   # Was GPIO17 – PSRAM-conflict-free
-    rx_pin: GPIO8    # Was GPIO16 – PSRAM-conflict-free
+    tx_pin: GPIO18   # moved from GPIO17 (PSRAM conflict)
+    rx_pin: GPIO8    # moved from GPIO16 (PSRAM conflict)
     baud_rate: 9600
     data_bits: 8
     parity: NONE

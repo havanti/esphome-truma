@@ -163,6 +163,8 @@ Choose the variant matching your ESP32-S3:
 | Truma Combi 4/6 kW gas | [`ESP32-S3_truma_4-6_Gas_example.yaml`](../ESP32-S3_truma_4-6_Gas_example.yaml) |
 | Truma Combi 6 kW diesel (6DE) | [`ESP32-S3_truma_6DE_Diesel_example.yaml`](../ESP32-S3_truma_6DE_Diesel_example.yaml) |
 
+Both are also available as an MQTT variant (`…_MQTT_example.yaml`), see [Home Assistant API or MQTT](../README.en.md#home-assistant-api-or-mqtt--choose-the-connection).
+
 **Onboard LED (Waveshare ESP32-S3):** The Waveshare ESP32-S3-DEV-KIT-N8R8 has an onboard WS2812 RGB LED on GPIO38. The example YAMLs use it as a status indicator — once wiring and configuration are correct, the LED flashes **green** (CP Plus connected) or **blue** (LIN data being sent).
 
 **Minimum version:** ESPHome 2026.11.3

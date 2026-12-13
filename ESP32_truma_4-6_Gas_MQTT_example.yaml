@@ -1,8 +1,8 @@
-###############################
+################################
 # ESPHome Version >= 2026.11.3 #
-# ESP32 !                     #
-# Truma 4 / 6 (Gas)           #
-###############################
+# ESP32 !                      #
+# Truma 4 / 6 (Gas)            #
+################################
 #
 # MQTT variant of ESP32_truma_4-6_Gas_example.yaml: no Home Assistant API.
 # Changed: mqtt instead of api, own OTA key, SNTP time, no Bluetooth proxy.
