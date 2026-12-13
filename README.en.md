@@ -20,12 +20,27 @@
 
 </div>
 
+> [!IMPORTANT]
+> **New:** Home Assistant API or MQTT, your choice. [Which one fits?](#home-assistant-api-or-mqtt--choose-the-connection)
+
 ## Quick start
 
 1. **Hardware** → [wiring & parts list](hardware/README.en.md)
 2. **Pick a variant** → choose the right YAML from the [table below](#example-configurations) (gas/diesel × ESP32/ESP32-S3)
 3. **Create `secrets.yaml`** → [template](#prerequisites)
 4. **Flash** → `esphome run your-config.yaml`
+
+**Which file?**
+
+| | ESP32 | ESP32-S3 |
+|---|---|---|
+| **Gas** | [API](ESP32_truma_4-6_Gas_example.yaml) · [MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml) · [MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
+| **Diesel** | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
+| **Aventa** | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
+| **Cooler C44** | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
+| **Cooler C69** | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
+
+API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
 
 Minimal example for the fastest path → [jump there](#minimal-example)
 
