@@ -1,0 +1,147 @@
+###############################
+# ESPHome Version >= 2026.11.3 #
+# ESP32 (M5Stack Atom Lite)   #
+# Truma Cooler C(XX)          #
+###############################
+#
+# MQTT variant of ESP32_truma_cooler_example.yaml: no Home Assistant API.
+# Changed: mqtt instead of api, own OTA key, no Bluetooth proxy.
+# See README, section "Home Assistant API or MQTT".
+
+esphome:
+  name: "truma-cooler"
+  friendly_name: "Truma Cooler"
+  min_version: "2026.11.3"
+
+esp32:
+  board: m5stack-atom  # Tested with M5Stack Atom Lite; any ESP32 with BLE and ESP-IDF works
+  framework:
+    type: esp-idf
+    version: recommended
+
+logger:
+  level: INFO
+  baud_rate: 0
+
+mqtt:
+  broker: !secret mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  discovery: true
+  publish_nan_as_none: true   # nan values as None (switched off, no data)
+  reboot_timeout: 0s          # no reboot every 15 minutes while no broker is reachable
+
+ota:
+  platform: esphome
+  encryption:
+    key: !secret ota_encryption_key  # 32-byte base64, see README
+
+wifi:
+  networks:
+    - ssid: !secret wifi_Mobile_ssid
+      password: !secret wifi_Mobile_password
+    - ssid: !secret wifi_Home_ssid
+      password: !secret wifi_Home_password
+  output_power: 17dB
+  power_save_mode: none
+  reboot_timeout: 0s
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/havanti/esphome-truma
+    components: [truma_cooler]
+    refresh: always
+
+# Optional: Onboard RGB LED status indicator (M5Stack Atom Lite: GPIO27)
+# light:
+#   - platform: esp32_rmt_led_strip
+#     channel_colors: GRB
+#     pin: GPIO27
+#     num_leds: 1
+#     rmt_symbols: 64
+#     chipset: WS2812
+#     name: "Status LED"
+#     id: status_led
+#     default_transition_length: 0s
+#     restore_mode: ALWAYS_OFF
+
+esp32_ble:
+  io_capability: none
+
+ble_client:
+  - mac_address: "XX:XX:XX:XX:XX:XX"  # MAC address of your Truma Cooler
+    id: truma_cooler_ble
+    auto_connect: true
+
+truma_cooler:
+  id: cooler
+  model: c44          # single-zone C44 (default). For the dual-zone C69 see ESP32_truma_cooler_C69_example.yaml
+  ble_client_id: truma_cooler_ble
+
+  climate:
+    name: ""
+    icon: mdi:snowflake
+
+  temperature:
+    name: "Interior Temperature"
+    icon: mdi:thermometer
+    filters:
+      - sliding_window_moving_average:
+          window_size: 5
+          send_every: 1
+    # Optional: uncomment to blink LED on BLE notification
+    # on_value:
+    #   then:
+    #     - light.turn_on:
+    #         id: status_led
+    #         brightness: 30%
+    #         red: 0%
+    #         green: 0%
+    #         blue: 100%
+    #     - delay: 80ms
+    #     - light.turn_off:
+    #         id: status_led
+
+  # Byte 11 of the C44 status message. Meaning unclear, not the outside temperature (see README).
+  ambient_temperature:
+    name: "Ambient Temperature"
+    icon: mdi:thermometer-lines
+
+  compressor_running:
+    name: "Compressor Running"
+    icon: mdi:engine
+
+  turbo_running:
+    name: "Turbo Running"
+    icon: mdi:rocket-launch
+
+  device_on:
+    name: "Device On"
+    icon: mdi:power
+
+  connected:
+    name: "BLE Connected"
+    icon: mdi:bluetooth
+
+  turbo:
+    name: "Turbo"
+    icon: mdi:rocket-launch-outline
+
+# Optional: local web UI on port 80 (uncomment to enable)
+# Without auth, anyone on the same Wi-Fi can view and switch all entities, see README.
+# web_server:
+#   port: 80
+#   local: true
+#   version: 3
+#   include_internal: true
+#   auth:
+#     type: digest
+#     username: !secret web_username
+#     password: !secret web_password
+
+button:
+  - platform: restart
+    name: "Restart"
+    icon: mdi:restart
+    entity_category: config

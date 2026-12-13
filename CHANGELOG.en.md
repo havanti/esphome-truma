@@ -15,6 +15,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
 - 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
 - 1.0.51 and 1.0.52: fixes to the climate automatic, rounded target for `AIRCON` (Aventa)
 

@@ -15,6 +15,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- MQTT statt API: eigene Beispiele `…_MQTT_example.yaml`, am Prüfaufbau getestet (README, „Home Assistant API oder MQTT“)
 - 1.0.54: Wasser-Soll bei `AIRCON`, Aus und Lüfterstufe im selben Aufruf, Kühlbox ohne Verbindung
 - 1.0.51 und 1.0.52: Korrekturen an der Klimaautomatik, gerundeter Sollwert bei `AIRCON` (Aventa)
 

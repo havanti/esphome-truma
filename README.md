@@ -10,7 +10,7 @@
 
 [![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.11.3-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
 
-[Funktionen](#was-dieser-fork-ergänzt) • [Beispiele](#beispielkonfigurationen) • [Hardware](hardware/) • [Entkokung](#diesel-entkokung-bzw-rückstandsverbrennung) • [Aventa AC](#truma-aventa-gen-2--klimaanlage) • [Cooler](#truma-cooler-cxx--kühlbox) • [TPMS](#tpms--reifendrucküberwachung-via-bluetooth-proxy) • [Fehlersuche](TROUBLESHOOTING.md) • [Contributing](CONTRIBUTING.md)
+[Funktionen](#was-dieser-fork-ergänzt) • [Beispiele](#beispielkonfigurationen) • [Hardware](hardware/) • [Entkokung](#diesel-entkokung-bzw-rückstandsverbrennung) • [Aventa AC](#truma-aventa-gen-2--klimaanlage) • [Cooler](#truma-cooler-cxx--kühlbox) • [TPMS](#tpms--reifendrucküberwachung-via-bluetooth-proxy) • [MQTT](#home-assistant-api-oder-mqtt--anbindung-wählen) • [Fehlersuche](TROUBLESHOOTING.md) • [Contributing](CONTRIBUTING.md)
 
 🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
 
@@ -93,7 +93,7 @@ Davon getrennt ist die Klimaautomatik des CP Plus (AUTO bei ACC = ON im Servicem
 
 Licht: Die Number `AIRCON_LIGHT` zeigt die Lichtstufe der Aventa (0 = aus, 1–5) und stellt sie ein, ausgewertet wird dafür Byte 6–7 des Aventa-Frames. Jeder Schreibbefehl an die Aventa schickt die zuletzt gemeldete Lichtstufe mit, bis 1.0.37 stand dort 0. Laut Rückmeldung aus Issue #28 funktioniert das Licht an einer Aventa der ersten Generation.
 
-Beispielkonfiguration: [`ESP32-S3_truma_Aventa_example.yaml`](ESP32-S3_truma_Aventa_example.yaml)
+Beispielkonfiguration: [`ESP32-S3_truma_Aventa_example.yaml`](ESP32-S3_truma_Aventa_example.yaml), über MQTT: [`ESP32-S3_truma_Aventa_MQTT_example.yaml`](ESP32-S3_truma_Aventa_MQTT_example.yaml)
 
 ### Truma Cooler C(XX) — Kühlbox
 
@@ -143,7 +143,7 @@ truma_cooler:
 
 > **Empfehlung:** Wer ausschließlich den Truma Cooler ohne Heizung oder Klimaanlage betreibt, kann einen **M5Stack Atom Lite** als dedizierten ESP32 nutzen. Das Gerät ist kompakt, günstig und unterstützt ESP-IDF — ideal als eigenständiger BLE-Knoten nur für die Kühlbox. Der M5Stack Atom eignet sich gleichzeitig hervorragend als [ESPHome Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/), sodass weitere BLE-Geräte über Home Assistant erreichbar werden — ohne zusätzliche Hardware.
 
-Vollständige Beispielkonfigurationen: [`ESP32_truma_cooler_example.yaml`](ESP32_truma_cooler_example.yaml) (C44) und [`ESP32_truma_cooler_C69_example.yaml`](ESP32_truma_cooler_C69_example.yaml) (C69).
+Vollständige Beispielkonfigurationen: [`ESP32_truma_cooler_example.yaml`](ESP32_truma_cooler_example.yaml) (C44) und [`ESP32_truma_cooler_C69_example.yaml`](ESP32_truma_cooler_C69_example.yaml) (C69), über MQTT: [`ESP32_truma_cooler_MQTT_example.yaml`](ESP32_truma_cooler_MQTT_example.yaml) und [`ESP32_truma_cooler_C69_MQTT_example.yaml`](ESP32_truma_cooler_C69_MQTT_example.yaml).
 
 ### TPMS — Reifendrucküberwachung via Bluetooth Proxy
 
@@ -225,6 +225,77 @@ truma_inetbox:
 
 `observer_mode: true` passt, wenn schon eine echte iNet Box am Bus hängt und der ESP nicht dazwischenfunken soll. Die Lüfterstufe steht in `PID 07`, Byte 0: `01` ist Eco, `02` ist High (an einer Combi D6E mitgeschnitten; mehr als Eco/High gibt das CP Plus dort nicht aus). VERBOSE ist sehr gesprächig, also nur zum Messen einschalten.
 
+### Home Assistant API oder MQTT — Anbindung wählen
+
+> **Neu:** Die Komponenten `truma_inetbox` und `truma_cooler` laufen wahlweise über die native ESPHome-API oder über MQTT. Am Code ändert sich dabei nichts, die Wahl steckt allein in der YAML. Am Prüfaufbau getestet (ESP32-S3, ESPHome 2026.11.3, Mosquitto), mit angeschlossener CP Plus noch nicht bestätigt.
+
+Die Beispielkonfigurationen nutzen die API. Wer andere Systeme wie Node-RED, ioBroker oder openHAB anbinden will, statt Home Assistant oder zusätzlich, stellt auf MQTT um. Home Assistant legt über MQTT-Discovery dieselben Entitäten an wie über die API, im Test 56 von 56, mit denselben Grenzen und Schrittweiten. Befehle aus Home Assistant (Sollwerte, Lüfterstufe, Auswahlfelder) kommen über MQTT genauso an.
+
+#### Was passt zu wem?
+
+| | Native API | MQTT |
+|---|---|---|
+| Einrichtung in Home Assistant | Gerät wird gefunden, Schlüssel eingeben | Broker nötig (z. B. Mosquitto-Add-on), danach legt die Discovery alles an |
+| Andere Systeme (Node-RED, ioBroker, openHAB, eigene Skripte) | nein | ja |
+| Mehrere Empfänger | je Empfänger eine eigene Verbindung | ein Broker verteilt an alle |
+| Verschlüsselung | eingebaut (`api`-Schlüssel) | im Beispiel keine (Port 1883), TLS möglich |
+| Uhr der CP Plus stellen | Zeit kommt aus Home Assistant | SNTP nötig, im Fahrzeug ohne Internet den Router als Zeitserver eintragen |
+| Bluetooth-Proxy | ja | nein, braucht die API |
+| Fehlende Ist-Temperatur | Home Assistant zeigt „Unbekannt“ | letzter Wert bleibt stehen |
+| Logs | ESPHome-Dashboard | USB oder Topic `<name>/debug` |
+| Zugriff von unterwegs | über den Fernzugriff von Home Assistant | auch über eine Broker-Bridge ohne Home Assistant |
+| Speicher (Beispiel S3 Gas) | RAM 40,5 %, Flash 67,6 % | RAM 41,9 %, Flash 73,4 % |
+
+Wer nur Home Assistant nutzt, bleibt bei der API. MQTT lohnt sich, wenn mehrere Systeme mitlesen oder schalten sollen oder ohnehin ein Broker läuft. `api:` und `mqtt:` lassen sich auch gleichzeitig verwenden, `ota` nimmt dann wieder `encryption: {}` oder denselben Schlüssel wie `api`.
+
+#### Umstellen auf MQTT
+
+Zu jedem Beispiel gibt es eine fertige MQTT-Variante mit `_MQTT_` im Dateinamen, etwa [`ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml`](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml). Wer eine eigene Konfiguration umstellt, ändert vier Stellen:
+
+1. **`api:`** entfernen und durch **`mqtt:`** ersetzen.
+2. **`ota:`** bekommt einen eigenen Schlüssel. `encryption: {}` übernimmt sonst den `api`-Schlüssel, ohne `api:` bricht die Validierung ab.
+3. **`time:`** von `homeassistant` auf `sntp` umstellen, die Zeit aus Home Assistant gibt es nur über die API.
+4. **`bluetooth_proxy:`** entfernen. Die TPMS-Sensoren laufen weiter, sie brauchen nur `esp32_ble_tracker`.
+
+```yaml
+mqtt:
+  broker: !secret mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  discovery: true
+  publish_nan_as_none: true   # Sollwert der ausgeschalteten Heizung
+  reboot_timeout: 0s          # ohne Broker nicht alle 15 Minuten neu starten
+
+ota:
+  platform: esphome
+  encryption:
+    key: !secret ota_encryption_key
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: Europe/Berlin
+    # servers:                # ohne Internet im Fahrzeug: Router als Zeitserver
+    #   - 192.168.1.1
+    on_time_sync:
+      then:
+        - truma_inetbox.clock.set:
+
+truma_inetbox:
+  time_id: sntp_time
+```
+
+In der `secrets.yaml` kommen dazu:
+
+```yaml
+mqtt_broker: "192.168.1.10"
+mqtt_username: "MqttBenutzer"
+mqtt_password: "MqttPasswort"
+ota_encryption_key: "32-Byte-Base64-Schlüssel"
+```
+
+> **Hinweise:** Ohne `reboot_timeout: 0s` startet der ESP32 alle 15 Minuten neu, solange kein Broker erreichbar ist. Ohne Home Assistant (Node-RED, ioBroker) `discovery: false` setzen. Die Topics folgen dem Muster `<name>/<typ>/<entität>/state` bzw. `/command`, bei Climate mit Unterpfad wie `…/target_temperature/command`. Bei ausgeschalteter Heizung ist der Sollwert ohne `publish_nan_as_none: true` ein `nan`, mit dem Home Assistant nichts anfangen kann.
+
 ---
 
 ## Beispielkonfigurationen
@@ -266,6 +337,8 @@ Je nach Fahrzeugausstattung die passende Variante wählen. Die **E-Varianten** (
 |---|---|---|
 | **Gas** | [`ESP32_truma_4-6_Gas_example.yaml`](ESP32_truma_4-6_Gas_example.yaml) | [`ESP32-S3_truma_4-6_Gas_example.yaml`](ESP32-S3_truma_4-6_Gas_example.yaml) |
 | **Diesel** | [`ESP32_truma_6DE_Diesel_example.yaml`](ESP32_truma_6DE_Diesel_example.yaml) | [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml) |
+
+> **MQTT:** Jede Datei gibt es auch als MQTT-Variante (`…_MQTT_example.yaml`), siehe [Home Assistant API oder MQTT](#home-assistant-api-oder-mqtt--anbindung-wählen).
 
 Die Variante bestimmt, welche ESPHome-Entitäten aktiviert werden:
 
@@ -314,6 +387,9 @@ api_encryption_key: "32-Byte-Base64-Schlüssel"
 Der `api`-Schlüssel muss ein 32-Byte-Base64-Schlüssel sein, zum Beispiel erzeugt mit
 `openssl rand -base64 32`. Ein leerer Schlüssel wird seit ESPHome 2026.9.0 abgelehnt.
 
+Die MQTT-Varianten brauchen statt `api_encryption_key` die Einträge `mqtt_broker`, `mqtt_username`,
+`mqtt_password` und `ota_encryption_key`, siehe [Home Assistant API oder MQTT](#home-assistant-api-oder-mqtt--anbindung-wählen).
+
 ### OTA (Over-the-Air Update)
 
 Alle Beispielkonfigurationen enthalten einen `ota`-Block, der Firmware-Updates direkt über WLAN ermöglicht — ohne den ESP32 physisch anschließen zu müssen:
@@ -326,7 +402,8 @@ ota:
 
 `encryption: {}` verschlüsselt die Übertragung mit dem `api`-Schlüssel, ein eigenes OTA-Passwort
 ist nicht nötig. Den Schlüssel sicher aufbewahren: Wer ihn verliert, muss den ESP32 wieder per USB
-flashen.
+flashen. Die MQTT-Varianten haben keinen `api`-Schlüssel, dort steht unter `encryption` ein eigener
+`key: !secret ota_encryption_key`.
 
 Läuft auf dem ESP32 noch eine Firmware, die mit OTA-Passwort gebaut wurde, bricht das Update mit
 `the device did not offer encryption` ab. Dann einmal mit dem bisherigen `password` statt
