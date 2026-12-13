@@ -153,7 +153,7 @@ truma_cooler:
 
 #### Requirements
 
-- **Microcontroller** with BLE — recommended: [ESP32-S3 DevKitC-1](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)
+- **Microcontroller** with BLE — recommended: [ESP32-S3 DevKitC-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html)
 - **Framework**: ESP-IDF (mandatory for BLE Secure Connections / Bonding — Arduino is not supported)
 - **ESPHome** ≥ 2026.11.3
 - **MAC address** of the cooler — look up once via nRF Connect or the Truma app (unpair from app afterwards: only one BT connection allowed)
@@ -506,7 +506,7 @@ This project contains the following ESPHome components:
   - `observer_mode` (optional) listen only, send nothing.
   - `cs_pin` (optional) if you connect the pin of your lin driver chip.
   - `fault_pin` (optional) if you connect the pin of your lin driver chip.
-  - `on_heater_message` (optional) [ESPHome Trigger](https://esphome.io/guides/automations.html) when a message from CP Plus is received.
+  - `on_heater_message` (optional) [ESPHome Trigger](https://esphome.io/automations/) when a message from CP Plus is received.
 
 Requires ESPHome 2026.11.3 or higher.
 
@@ -688,7 +688,7 @@ Defaults: `entity_category: diagnostic`, `icon: mdi:tag`. No further parameters 
 
 ### Actions
 
-The following [ESP Home actions](https://esphome.io/guides/automations.html#actions) are available:
+The following [ESP Home actions](https://esphome.io/automations/actions/) are available:
 
 - `truma_inetbox.heater.set_target_room_temperature`
   - `temperature` - Temperature between 5 °C and 30 °C. Below 5 °C will disable the Heater.
@@ -713,7 +713,7 @@ The following [ESP Home actions](https://esphome.io/guides/automations.html#acti
   - `water_temperature` - Optional: Set water temp as number: `0`, `40`, `60`, `80`.
   - `energy_mix` - Optional: Set energy mix to: `GAS` (or `DIESEL`), `MIX`, `ELECTRICITY`.
   - `watt` - Optional: Set electricity level to `0`, `900`, `1800`.
-- `truma_inetbox.clock.set` - Update CP Plus from ESP Home. You *must* have another [clock source](https://esphome.io/#time-components) configured like Home Assistant Time, GPS or DS1307 RTC.
+- `truma_inetbox.clock.set` - Update CP Plus from ESP Home. You *must* have another [clock source](https://esphome.io/components/time/) configured like Home Assistant Time, SNTP, GPS or DS1307 RTC.
 
 **Set the Truma clock automatically (e.g. after a power loss / blown fuse):** Wire a clock source as `time_id` into the `truma_inetbox` block and call `truma_inetbox.clock.set` via `on_time_sync` (right after boot/reconnect) and optionally hourly — the CP Plus clock then corrects itself without manual re-setting:
 
