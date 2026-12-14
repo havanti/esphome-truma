@@ -16,6 +16,7 @@ Getestet mit:
 ### Noch nicht bestätigt
 
 - MQTT statt API: eigene Beispiele `…_MQTT_example.yaml`, am Prüfaufbau getestet (README, „Home Assistant API oder MQTT“)
+- 1.0.55: Befehle kurz hintereinander, mehr als drei Geräte, Kühlbox-Sollwert ohne Verbindung
 - 1.0.54: Wasser-Soll bei `AIRCON`, Aus und Lüfterstufe im selben Aufruf, Kühlbox ohne Verbindung
 - 1.0.51 und 1.0.52: Korrekturen an der Klimaautomatik, gerundeter Sollwert bei `AIRCON` (Aventa)
 
@@ -33,6 +34,14 @@ Getestet mit:
 
 ---
 
+
+## [1.0.55] — 2026-12-14 — Befehle gehen nicht mehr verloren
+
+### Geändert
+- `truma_inetbox`: Mehrere Änderungen kurz hintereinander gehen nicht mehr verloren, auch wenn dazwischen ein
+  Status der CP Plus ankommt oder der Befehl gerade gesendet wird.
+- `truma_inetbox`: Mit mehr als drei Geräten am CP Plus wird die Anmeldung abgeschlossen.
+- `truma_cooler`: Ohne Verbindung zeigt der Sollwert nicht mehr den angeforderten Wert.
 
 ## [1.0.54] — 2026-12-01 — Kleinere Korrekturen
 

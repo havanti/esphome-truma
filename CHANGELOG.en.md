@@ -16,6 +16,7 @@ Tested against:
 ### Not confirmed yet
 
 - MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
+- 1.0.55: commands in quick succession, more than three devices, cooler target without connection
 - 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
 - 1.0.51 and 1.0.52: fixes to the climate automatic, rounded target for `AIRCON` (Aventa)
 
@@ -33,6 +34,14 @@ Tested against:
 
 ---
 
+
+## [1.0.55] — 2026-12-14 — Commands no longer get lost
+
+### Changed
+- `truma_inetbox`: Several changes in quick succession no longer get lost, also when a CP Plus status arrives in
+  between or the command is just being sent.
+- `truma_inetbox`: With more than three devices on the CP Plus, the init completes.
+- `truma_cooler`: Without a connection, the target no longer shows the requested value.
 
 ## [1.0.54] — 2026-12-01 — Minor fixes
 
