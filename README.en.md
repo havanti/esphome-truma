@@ -313,6 +313,22 @@ ota_encryption_key: "32-byte base64 key"
 
 > **Notes:** Without `reboot_timeout: 0s` the ESP32 restarts every 15 minutes while no broker is reachable. Without Home Assistant (Node-RED, ioBroker) set `discovery: false`. Topics follow `<name>/<type>/<entity>/state` or `/command`, climate uses sub-paths such as `…/target_temperature/command`. With the heater off the target is `nan` unless `publish_nan_as_none: true` is set, and Home Assistant cannot handle `nan`.
 
+#### Without Home Assistant in the vehicle
+
+The vehicle needs neither Home Assistant nor ESPHome. ESPHome only builds the firmware, which works
+on any computer. After that the ESP32 only needs a WiFi network and a broker it can reach. It opens
+the connection itself, so no port has to be open in the vehicle.
+
+If the connection drops, the heater keeps running with the last values set, but new commands do not
+get through. The ESP32 does not buffer readings. Whatever happens during a dead spot is missing from
+the analysis, the broker only keeps the last value.
+
+| Broker | Note |
+|---|---|
+| in the vehicle (e.g. Raspberry Pi) | everything stays local, even without internet |
+| at home, reachable via VPN (e.g. WireGuard on the router) | no open ports, OTA works too |
+| on the internet | only with TLS, otherwise password and values travel in plain text |
+
 ---
 
 ## Example configurations
@@ -426,6 +442,12 @@ If the ESP32 still runs firmware built with an OTA password, the update aborts w
 `the device did not offer encryption`. Install once with the previous `password` instead of
 `encryption: {}`, with the `api` key already set. Then add the `encryption` block back. If the
 `api` key is new, Home Assistant asks for it on the next connection.
+
+For OTA the computer connects directly to the ESP32 (port 3232). That works on the same network or
+through a VPN into the vehicle, there with a fixed IP (`esphome upload <file>.yaml --device <IP>`).
+If the ESP32 is only on mobile data without a VPN, it is usually not reachable from outside. If new
+firmware crashes on startup, the ESP32 boots the old one again. If it runs but cannot find the
+network (wrong WiFi, wrong broker), only USB is left.
 
 ### Web server (optional)
 

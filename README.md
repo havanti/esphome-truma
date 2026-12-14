@@ -5,7 +5,7 @@
 
 <div align="center">
 
-# ESPHOME-TRUMA AND MORE
+# ESPHOME-TRUMA UND MEHR
 
 **Why freeze in campervan when ESP32 fix everything for you?**
 
@@ -312,6 +312,22 @@ ota_encryption_key: "32-Byte-Base64-Schlüssel"
 
 > **Hinweise:** Ohne `reboot_timeout: 0s` startet der ESP32 alle 15 Minuten neu, solange kein Broker erreichbar ist. Ohne Home Assistant (Node-RED, ioBroker) `discovery: false` setzen. Die Topics folgen dem Muster `<name>/<typ>/<entität>/state` bzw. `/command`, bei Climate mit Unterpfad wie `…/target_temperature/command`. Bei ausgeschalteter Heizung ist der Sollwert ohne `publish_nan_as_none: true` ein `nan`, mit dem Home Assistant nichts anfangen kann.
 
+#### Ohne Home Assistant im Fahrzeug
+
+Im Fahrzeug braucht es weder Home Assistant noch ESPHome. ESPHome baut nur die Firmware, das geht
+auf jedem Rechner. Der ESP32 braucht danach nur ein WLAN und einen Broker, den er erreicht. Die
+Verbindung baut er selbst auf, im Fahrzeug muss dafür kein Port offen sein.
+
+Fehlt die Verbindung, läuft die Heizung mit den zuletzt gesetzten Werten weiter, neue Befehle kommen
+aber nicht an. Der ESP32 puffert keine Messwerte. Was während eines Funklochs anfällt, fehlt in der
+Auswertung, am Broker bleibt nur der letzte Wert stehen.
+
+| Broker | Hinweis |
+|---|---|
+| im Fahrzeug (z. B. Raspberry Pi) | alles bleibt lokal, auch ohne Internet |
+| zu Hause, per VPN erreichbar (z. B. WireGuard am Router) | ohne offene Ports, OTA funktioniert mit |
+| im Internet | nur mit TLS, sonst gehen Passwort und Werte im Klartext durchs Netz |
+
 ---
 
 ## Beispielkonfigurationen
@@ -426,6 +442,12 @@ Läuft auf dem ESP32 noch eine Firmware, die mit OTA-Passwort gebaut wurde, bric
 `encryption: {}` installieren, der `api`-Schlüssel ist dabei schon gesetzt. Danach den
 `encryption`-Block wieder einfügen. Ist der `api`-Schlüssel neu, fragt Home Assistant ihn beim
 nächsten Verbinden ab.
+
+Für OTA verbindet sich der Rechner direkt mit dem ESP32 (Port 3232). Das geht im selben Netz oder
+über ein VPN ins Fahrzeug, dort mit fester IP (`esphome upload <datei>.yaml --device <IP>`). Hängt
+der ESP32 nur am Mobilfunk ohne VPN, ist er von außen meist nicht erreichbar. Stürzt eine neue
+Firmware beim Start ab, startet der ESP32 wieder die alte. Läuft sie, findet aber das Netz nicht
+(falsches WLAN, falscher Broker), bleibt nur USB.
 
 ### Webserver (optional)
 
