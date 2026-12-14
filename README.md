@@ -310,7 +310,32 @@ mqtt_password: "MqttPasswort"
 ota_encryption_key: "32-Byte-Base64-Schlüssel"
 ```
 
-> **Hinweise:** Ohne `reboot_timeout: 0s` startet der ESP32 alle 15 Minuten neu, solange kein Broker erreichbar ist. Ohne Home Assistant (Node-RED, ioBroker) `discovery: false` setzen. Die Topics folgen dem Muster `<name>/<typ>/<entität>/state` bzw. `/command`, bei Climate mit Unterpfad wie `…/target_temperature/command`. Bei ausgeschalteter Heizung ist der Sollwert ohne `publish_nan_as_none: true` ein `nan`, mit dem Home Assistant nichts anfangen kann.
+> **Hinweise:** Ohne `reboot_timeout: 0s` startet der ESP32 alle 15 Minuten neu, solange kein Broker erreichbar ist. Ohne Home Assistant (Node-RED, ioBroker) `discovery: false` setzen. Bei ausgeschalteter Heizung ist der Sollwert ohne `publish_nan_as_none: true` ein `nan`, mit dem Home Assistant nichts anfangen kann.
+
+#### MQTT-Topics
+
+Alle Topics beginnen mit dem Gerätenamen aus `esphome: name:`, in den Beispielen `truma` (Heizung,
+Klimaanlage) bzw. `truma-cooler` (Kühlbox). Ein anderes Präfix setzt `topic_prefix:` unter `mqtt:`.
+Im Topic steht der Name der Entität aus der YAML in Kleinbuchstaben, Leerzeichen werden zu `_`.
+
+| Topic | Inhalt |
+|---|---|
+| `truma/status` | `online` oder `offline` |
+| `truma/debug` | Log-Ausgabe |
+| `truma/<typ>/<entität>/state` | aktueller Wert, bleibt am Broker gespeichert (retained) |
+| `truma/<typ>/<entität>/command` | Befehl an den ESP32 (number, select, switch, button, datetime) |
+| `truma/climate/<name>/<feld>/state` bzw. `/command` | Climate mit den Feldern `mode`, `target_temperature` und `current_temperature` (nur `state`), bei `Room` und der Klimaanlage zusätzlich `fan_mode` |
+| `homeassistant/<typ>/truma/<entität>/config` | Discovery für Home Assistant, entfällt mit `discovery: false` |
+
+`<typ>` ist der Entitätstyp, etwa `sensor`, `binary_sensor`, `number` oder `select`. Aus dem Diesel-Beispiel:
+
+```text
+truma/sensor/current_room_temperature/state
+truma/number/target_room_temperature/command
+truma/climate/room/mode/command
+```
+
+Alle Topics live mitlesen: `mosquitto_sub -h <broker> -u <benutzer> -P <passwort> -v -t 'truma/#'`
 
 #### Ohne Home Assistant im Fahrzeug
 

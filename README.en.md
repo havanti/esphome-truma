@@ -311,7 +311,32 @@ mqtt_password: "MqttPassword"
 ota_encryption_key: "32-byte base64 key"
 ```
 
-> **Notes:** Without `reboot_timeout: 0s` the ESP32 restarts every 15 minutes while no broker is reachable. Without Home Assistant (Node-RED, ioBroker) set `discovery: false`. Topics follow `<name>/<type>/<entity>/state` or `/command`, climate uses sub-paths such as `…/target_temperature/command`. With the heater off the target is `nan` unless `publish_nan_as_none: true` is set, and Home Assistant cannot handle `nan`.
+> **Notes:** Without `reboot_timeout: 0s` the ESP32 restarts every 15 minutes while no broker is reachable. Without Home Assistant (Node-RED, ioBroker) set `discovery: false`. With the heater off the target is `nan` unless `publish_nan_as_none: true` is set, and Home Assistant cannot handle `nan`.
+
+#### MQTT topics
+
+All topics start with the device name from `esphome: name:`, in the examples `truma` (heater,
+air conditioner) or `truma-cooler` (cooler). A different prefix is set with `topic_prefix:` under
+`mqtt:`. The topic contains the entity name from the YAML in lower case, spaces become `_`.
+
+| Topic | Content |
+|---|---|
+| `truma/status` | `online` or `offline` |
+| `truma/debug` | log output |
+| `truma/<type>/<entity>/state` | current value, kept on the broker (retained) |
+| `truma/<type>/<entity>/command` | command to the ESP32 (number, select, switch, button, datetime) |
+| `truma/climate/<name>/<field>/state` or `/command` | climate with the fields `mode`, `target_temperature` and `current_temperature` (`state` only), for `Room` and the air conditioner also `fan_mode` |
+| `homeassistant/<type>/truma/<entity>/config` | discovery for Home Assistant, dropped with `discovery: false` |
+
+`<type>` is the entity type, such as `sensor`, `binary_sensor`, `number` or `select`. From the Diesel example:
+
+```text
+truma/sensor/current_room_temperature/state
+truma/number/target_room_temperature/command
+truma/climate/room/mode/command
+```
+
+Watch all topics live: `mosquitto_sub -h <broker> -u <user> -P <password> -v -t 'truma/#'`
 
 #### Without Home Assistant in the vehicle
 
