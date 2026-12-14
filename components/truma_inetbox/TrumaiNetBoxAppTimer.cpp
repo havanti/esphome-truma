@@ -35,6 +35,7 @@ StatusFrameTimerResponse *TrumaiNetBoxAppTimer::update_prepare() {
 }
 
 void TrumaiNetBoxAppTimer::create_update_data(StatusFrame *response, uint8_t *response_len, uint8_t command_counter) {
+  TrumaStausFrameResponseStorage<StatusFrameTimer, StatusFrameTimerResponse>::update_submitted();
   status_frame_create_empty(response, STATUS_FRAME_TIMER_RESPONSE, sizeof(StatusFrameTimerResponse), command_counter);
 
   response->timerResponse.timer_target_temp_room = this->update_status_.timer_target_temp_room;
@@ -52,8 +53,6 @@ void TrumaiNetBoxAppTimer::create_update_data(StatusFrame *response, uint8_t *re
 
   status_frame_calculate_checksum(response);
   (*response_len) = sizeof(StatusFrameHeader) + sizeof(StatusFrameTimerResponse);
-
-  TrumaStausFrameResponseStorage<StatusFrameTimer, StatusFrameTimerResponse>::update_submitted();
 }
 
 void TrumaiNetBoxAppTimer::dump_data() const {

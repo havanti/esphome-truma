@@ -95,12 +95,13 @@ class TrumaCooler : public Component, public ble_client::BLEClientNode {
   // Returns false when not connected; the power state is then left unchanged.
   bool set_mode(bool on);
   bool is_device_on() const { return device_is_on_.load(); }
-  virtual void set_zone_setpoint(uint8_t zone, float temp_celsius) = 0;
+  // False when nothing went out (not connected or write failed).
+  virtual bool set_zone_setpoint(uint8_t zone, float temp_celsius) = 0;
   // Returns false when the command was not sent. No-op by default; C44 overrides.
   virtual bool set_turbo(bool state) { return false; }
 
   void send_poll();
-  void send_command(const uint8_t *cmd, size_t len);
+  bool send_command(const uint8_t *cmd, size_t len);
   bool can_send() const { return connected_.load() && write_handle_.load() != 0; }
 
  protected:
@@ -114,7 +115,7 @@ class TrumaCooler : public Component, public ble_client::BLEClientNode {
 
   void parse_notification_(const uint8_t *data, uint16_t len);
   // Build and send an 0xF1 setpoint frame with the given payload bytes.
-  void send_setpoint_frame_(uint8_t byte7, uint8_t byte8, uint8_t zone_select);
+  bool send_setpoint_frame_(uint8_t byte7, uint8_t byte8, uint8_t zone_select);
   static uint8_t calculate_checksum_(const uint8_t *data, size_t len);
 
   binary_sensor::BinarySensor *connected_sensor_{nullptr};

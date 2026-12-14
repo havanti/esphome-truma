@@ -39,7 +39,7 @@ class TrumaCoolerC69 : public TrumaCooler {
   void set_temperature_zone1_sensor(sensor::Sensor *s) { temperature_zone1_sensor_ = s; }
   void set_temperature_zone2_sensor(sensor::Sensor *s) { temperature_zone2_sensor_ = s; }
 
-  void set_zone_setpoint(uint8_t zone, float temp_celsius) override;
+  bool set_zone_setpoint(uint8_t zone, float temp_celsius) override;
 
  protected:
   const char *model_name_() const override { return "C69"; }

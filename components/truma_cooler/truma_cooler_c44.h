@@ -38,7 +38,7 @@ class TrumaCoolerC44 : public TrumaCooler {
   void set_climate(TrumaCoolerClimate *c) { climate_ = c; }
   void set_turbo_switch(TrumaCoolerSwitch *s) { turbo_switch_ = s; }
 
-  void set_zone_setpoint(uint8_t zone, float temp_celsius) override;
+  bool set_zone_setpoint(uint8_t zone, float temp_celsius) override;
   bool set_turbo(bool state) override;
 
  protected:

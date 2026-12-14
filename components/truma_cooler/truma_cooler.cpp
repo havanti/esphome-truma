@@ -183,17 +183,17 @@ bool TrumaCooler::set_mode(bool on) {
   return true;
 }
 
-void TrumaCooler::send_setpoint_frame_(uint8_t byte7, uint8_t byte8, uint8_t zone_select) {
+bool TrumaCooler::send_setpoint_frame_(uint8_t byte7, uint8_t byte8, uint8_t zone_select) {
   uint8_t cmd[FRAME_LEN] = {HEADER_B0, HEADER_B1, COMMAND_TYPE, 0x00, 0x00, 0x00, 0x00, byte7,
                             byte8, zone_select, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
   cmd[FRAME_LEN - 1] = calculate_checksum_(cmd, FRAME_LEN - 1);
-  send_command(cmd, sizeof(cmd));
+  return send_command(cmd, sizeof(cmd));
 }
 
-void TrumaCooler::send_command(const uint8_t *cmd, size_t len) {
+bool TrumaCooler::send_command(const uint8_t *cmd, size_t len) {
   if (!can_send()) {
     ESP_LOGW(TAG, "Cannot send: not connected");
-    return;
+    return false;
   }
   uint16_t handle = write_handle_.load();
 
@@ -218,11 +218,12 @@ void TrumaCooler::send_command(const uint8_t *cmd, size_t len) {
 
   if (status != ESP_OK) {
     ESP_LOGW(TAG, "Write failed: 0x%X", status);
-  } else {
-    // Poll shortly after the command so the new state reaches HA without waiting for the
-    // regular interval. loop() overwrites this again right after its own polls.
-    schedule_poll_(POLL_FOLLOWUP_MS);
+    return false;
   }
+  // Poll shortly after the command so the new state reaches HA without waiting for the
+  // regular interval. loop() overwrites this again right after its own polls.
+  schedule_poll_(POLL_FOLLOWUP_MS);
+  return true;
 }
 
 // ---------------------------------------------------------------------------
@@ -258,12 +259,18 @@ void TrumaCoolerClimate::apply_restored_state() {
 
 void TrumaCoolerClimate::control(const climate::ClimateCall &call) {
   bool has_temp = call.get_target_temperature().has_value();
+  // Not sent (not connected or write failed): keep showing the previous setpoint.
+  const float previous_target = this->target_temperature;
   if (has_temp) this->target_temperature = *call.get_target_temperature();
+  auto send_setpoint = [this, previous_target]() {
+    if (!this->parent_->set_zone_setpoint(this->zone_, this->target_temperature))
+      this->target_temperature = previous_target;
+  };
 
   if (!manages_power_) {
     // Master switch owns power; this COOL-only climate just writes the setpoint.
     if (has_temp)
-      this->parent_->set_zone_setpoint(this->zone_, this->target_temperature);
+      send_setpoint();
     this->publish_state();
     return;
   }
@@ -280,9 +287,11 @@ void TrumaCoolerClimate::control(const climate::ClimateCall &call) {
       this->mode = previous_mode;
     // Send setpoint after ON (never before — triggers display input mode and ON is ignored).
     if (on && has_temp)
-      this->parent_->set_zone_setpoint(this->zone_, this->target_temperature);
+      send_setpoint();
+    else if (has_temp)
+      this->target_temperature = previous_target;
   } else if (has_temp) {
-    this->parent_->set_zone_setpoint(this->zone_, this->target_temperature);
+    send_setpoint();
   }
 
   this->publish_state();

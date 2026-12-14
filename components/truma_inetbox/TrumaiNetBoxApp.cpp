@@ -482,10 +482,10 @@ const uint8_t *TrumaiNetBoxApp::lin_multiframe_received(const uint8_t *message, 
     if (device.device_count == 2 && this->heater_device_.load(std::memory_order_relaxed) != TRUMA_DEVICE::UNKNOWN) {
       // Assumption 2 devices mean CP Plus and Heater.
       this->init_received_.store(micros(), std::memory_order_relaxed);
-    } else if (device.device_count == 3 &&
+    } else if (device.device_count >= 3 &&
                this->heater_device_.load(std::memory_order_relaxed) != TRUMA_DEVICE::UNKNOWN &&
                this->aircon_device_.load(std::memory_order_relaxed) != TRUMA_DEVICE::UNKNOWN) {
-      // Assumption 3 devices mean CP Plus, Heater and Aircon.
+      // Assumption 3 devices mean CP Plus, Heater and Aircon. More devices: the extra ones are not used, init anyway.
       this->init_received_.store(micros(), std::memory_order_relaxed);
     }
 

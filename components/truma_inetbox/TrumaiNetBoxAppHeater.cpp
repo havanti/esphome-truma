@@ -71,6 +71,7 @@ void TrumaiNetBoxAppHeater::reset() {
 
 void TrumaiNetBoxAppHeater::create_update_data(StatusFrame *response, uint8_t *response_len,
                                                uint8_t command_counter) {
+  TrumaStausFrameResponseStorage<StatusFrameHeater, StatusFrameHeaterResponse>::update_submitted();
   status_frame_create_empty(response, STATUS_FRAME_HEATER_RESPONSE, sizeof(StatusFrameHeaterResponse), command_counter);
 
   response->heaterResponse.target_temp_room = this->update_status_.target_temp_room;
@@ -83,8 +84,6 @@ void TrumaiNetBoxAppHeater::create_update_data(StatusFrame *response, uint8_t *r
 
   status_frame_calculate_checksum(response);
   (*response_len) = sizeof(StatusFrameHeader) + sizeof(StatusFrameHeaterResponse);
-
-  TrumaStausFrameResponseStorage<StatusFrameHeater, StatusFrameHeaterResponse>::update_submitted();
 }
 
 void TrumaiNetBoxAppHeater::dump_data() const {

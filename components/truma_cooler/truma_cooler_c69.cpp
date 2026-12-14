@@ -75,16 +75,16 @@ void TrumaCoolerC69::apply_restored_states_() {
   if (climate_zone2_ != nullptr) climate_zone2_->apply_restored_state();
 }
 
-void TrumaCoolerC69::set_zone_setpoint(uint8_t zone, float temp_celsius) {
+bool TrumaCoolerC69::set_zone_setpoint(uint8_t zone, float temp_celsius) {
   if (temp_celsius < SETPOINT_MIN_C) temp_celsius = SETPOINT_MIN_C;
   if (temp_celsius > SETPOINT_MAX_C) temp_celsius = SETPOINT_MAX_C;
   int8_t sp = (int8_t) lroundf(temp_celsius);
   if (zone == 2) {
     ESP_LOGI(TAG, "zone 2 setpoint: %d°C", sp);
-    send_setpoint_frame_(0x00, (uint8_t) sp, ZONE2_SELECT);
+    return send_setpoint_frame_(0x00, (uint8_t) sp, ZONE2_SELECT);
   } else {
     ESP_LOGI(TAG, "zone 1 setpoint: %d°C", sp);
-    send_setpoint_frame_((uint8_t) sp, 0x00, ZONE1_SELECT);
+    return send_setpoint_frame_((uint8_t) sp, 0x00, ZONE1_SELECT);
   }
 }
 

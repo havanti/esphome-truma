@@ -80,13 +80,13 @@ void TrumaCoolerC44::apply_restored_states_() {
   if (climate_ != nullptr) climate_->apply_restored_state();
 }
 
-void TrumaCoolerC44::set_zone_setpoint(uint8_t zone, float temp_celsius) {
+bool TrumaCoolerC44::set_zone_setpoint(uint8_t zone, float temp_celsius) {
   (void) zone;  // single zone
   if (temp_celsius < SETPOINT_MIN_C) temp_celsius = SETPOINT_MIN_C;
   if (temp_celsius > SETPOINT_MAX_C) temp_celsius = SETPOINT_MAX_C;
   int8_t sp = (int8_t) lroundf(temp_celsius);
   ESP_LOGI(TAG, "setpoint: %d°C", sp);
-  send_setpoint_frame_((uint8_t) sp, 0x00, ZONE1_SELECT);
+  return send_setpoint_frame_((uint8_t) sp, 0x00, ZONE1_SELECT);
 }
 
 bool TrumaCoolerC44::set_turbo(bool state) {
