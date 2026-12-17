@@ -157,7 +157,7 @@ CONFIG_SCHEMA = cv.All(
         }
     )
     # Polling is for presenting data to sensors.
-    # Reading and communication is done in a seperate thread/core.
+    # Reading and communication is done in a separate thread/core.
     .extend(cv.polling_component_schema("500ms"))
     .extend(uart.UART_DEVICE_SCHEMA),
     cv.only_on(["esp32"]),
