@@ -134,7 +134,20 @@ truma_cooler:
   # model: c69 # dual-zone C69
 ```
 
-> **Models:** The **C44** (single zone) is fully supported. The dual-zone **C69** is included since v1.0.21 (`model: c69`) — both zones with their own setpoint and interior temperature, verified on real hardware (including compressor status). According to a user report the dual-zone **C96 DZ** also works with `model: c69` ([#48](../../issues/48)). On the C69 **power is global** (there is no per-zone on/off): a single **master `power` switch** turns the whole box on/off, and the zone climates are **cool-only**, setting just each zone's target temperature. **Turbo is not implemented on the C69.** On the C44, turbo has been checked on real hardware since v1.0.34. More models: see [**SNIFFING.en.md**](SNIFFING.en.md) and report your model via an [issue](../../issues/new/choose).
+**Truma Cooler models:**
+
+| Model  | Usable volume      | Zones | `model:` | Status        |
+| ------ | ------------------ | ----- | -------- | ------------- |
+| C30    | 30 l               | 1     | –        | untested      |
+| C36    | 35 l               | 1     | –        | untested      |
+| C44    | 43 l               | 1     | `c44`    | ✅ tested      |
+| C60    | 59 l               | 1     | –        | untested      |
+| C73    | 72 l               | 1     | –        | untested      |
+| C105   | 104 l              | 1     | –        | untested      |
+| C69 DZ | 69 l (24 l + 45 l) | 2     | `c69`    | ✅ tested      |
+| C96 DZ | 95 l (40 l + 55 l) | 2     | `c69`    | ✅ tested      |
+
+> **Models:** The **C44** (single zone) is fully supported. The dual-zone **C69** is included since v1.0.21 (`model: c69`) — both zones with their own setpoint and interior temperature, verified on real hardware (including compressor status). The dual-zone **C96 DZ** has been tested and works with `model: c69` ([#48](../../issues/48)). On the C69 **power is global** (there is no per-zone on/off): a single **master `power` switch** turns the whole box on/off, and the zone climates are **cool-only**, setting just each zone's target temperature. **Turbo is not implemented on the C69.** On the C44, turbo has been checked on real hardware since v1.0.34. For the other single-zone models `model: c44` is worth a try, but this is not confirmed. More models: see [**SNIFFING.en.md**](SNIFFING.en.md) and report your model via an [issue](../../issues/new/choose).
 
 #### Features
 
