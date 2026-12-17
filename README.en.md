@@ -38,7 +38,7 @@
 | **Diesel** | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
 | **Aventa** | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
 | **Cooler C44** | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
-| **Cooler C69** | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
+| **Cooler C69 / C96 DZ** | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
 
 API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
 
@@ -134,7 +134,7 @@ truma_cooler:
   # model: c69 # dual-zone C69
 ```
 
-> **Models:** The **C44** (single zone) is fully supported. The dual-zone **C69** is included since v1.0.21 (`model: c69`) — both zones with their own setpoint and interior temperature, verified on real hardware (including compressor status). On the C69 **power is global** (there is no per-zone on/off): a single **master `power` switch** turns the whole box on/off, and the zone climates are **cool-only**, setting just each zone's target temperature. **Turbo is not implemented on the C69.** On the C44, turbo has been checked on real hardware since v1.0.34. More models: see [**SNIFFING.en.md**](SNIFFING.en.md) and report your model via an [issue](../../issues/new/choose).
+> **Models:** The **C44** (single zone) is fully supported. The dual-zone **C69** is included since v1.0.21 (`model: c69`) — both zones with their own setpoint and interior temperature, verified on real hardware (including compressor status). According to a user report the dual-zone **C96 DZ** also works with `model: c69` ([#48](../../issues/48)). On the C69 **power is global** (there is no per-zone on/off): a single **master `power` switch** turns the whole box on/off, and the zone climates are **cool-only**, setting just each zone's target temperature. **Turbo is not implemented on the C69.** On the C44, turbo has been checked on real hardware since v1.0.34. More models: see [**SNIFFING.en.md**](SNIFFING.en.md) and report your model via an [issue](../../issues/new/choose).
 
 #### Features
 
