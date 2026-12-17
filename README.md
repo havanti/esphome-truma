@@ -129,8 +129,8 @@ Das Modell wird in der YAML gewählt:
 
 ```yaml
 truma_cooler:
-  model: c44   # Standard: einzoniger C44
-  # model: c69 # zweizoniger C69
+  model: c44   # Standard: einzonige C44
+  # model: c69 # zweizonige C69
 ```
 
 **Truma Cooler Modelle:**
@@ -146,7 +146,7 @@ truma_cooler:
 | C69 DZ | 69 l (24 l + 45 l) | 2     | `c69`    | ✅ getestet      |
 | C96 DZ | 95 l (40 l + 55 l) | 2     | `c69`    | ✅ getestet      |
 
-> **Modelle:** Der **C44** (einzonig) ist vollständig unterstützt. Der zweizonige **C69** ist seit v1.0.21 dabei (`model: c69`) — beide Zonen mit eigener Solltemperatur und Ist-Temperatur, auf echter Hardware verifiziert (inkl. Kompressor-Status). Die zweizonige **C96 DZ** ist getestet und läuft ebenfalls mit `model: c69` ([#48](../../issues/48)). Beim C69 ist die **Power global** (es gibt kein Ein/Aus je Zone): ein einzelner **Master-Schalter `power`** schaltet die ganze Box ein/aus, die Zonen-Climates sind **nur Kühlen** und setzen je Zone nur die Solltemperatur. **Turbo ist beim C69 nicht implementiert.** Am C44 ist Turbo seit v1.0.34 an echter Hardware geprüft. Bei den übrigen Einzonen-Modellen ist `model: c44` einen Versuch wert, bestätigt ist das aber nicht. Weitere Modelle: siehe [**SNIFFING.md**](SNIFFING.md) und melde dein Modell per [Issue](../../issues/new/choose).
+> **Modelle:** Die **C44** (einzonig) ist vollständig unterstützt. Die zweizonige **C69** ist seit v1.0.21 dabei (`model: c69`) — beide Zonen mit eigener Solltemperatur und Ist-Temperatur, auf echter Hardware verifiziert (inkl. Kompressor-Status). Die zweizonige **C96 DZ** ist getestet und läuft ebenfalls mit `model: c69` ([#48](../../issues/48)). Bei der C69 ist die **Power global** (es gibt kein Ein/Aus je Zone): ein einzelner **Master-Schalter `power`** schaltet die ganze Box ein/aus, die Zonen-Climates sind **nur Kühlen** und setzen je Zone nur die Solltemperatur. **Turbo ist bei der C69 nicht implementiert.** An der C44 ist Turbo seit v1.0.34 an echter Hardware geprüft. Bei den übrigen Einzonen-Modellen ist `model: c44` einen Versuch wert, bestätigt ist das aber nicht. Weitere Modelle: siehe [**SNIFFING.md**](SNIFFING.md) und melde dein Modell per [Issue](../../issues/new/choose).
 
 #### Features
 
