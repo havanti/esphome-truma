@@ -167,7 +167,7 @@ Both are also available as an MQTT variant (`…_MQTT_example.yaml`), see [Home 
 
 **Onboard LED (Waveshare ESP32-S3):** The Waveshare ESP32-S3-DEV-KIT-N8R8 has an onboard WS2812 RGB LED on GPIO38. The example YAMLs use it as a status indicator — once wiring and configuration are correct, the LED flashes **green** (CP Plus connected) or **blue** (LIN data being sent).
 
-**Minimum version:** ESPHome 2026.11.3
+**Minimum version:** ESPHome 2026.12.1
 
 **CP Plus vs. iNet Box:** The example YAMLs use `lin_checksum: VERSION_2` (for CP Plus).
 With `VERSION_1` no connection is established, see [TROUBLESHOOTING.en.md](../TROUBLESHOOTING.en.md).

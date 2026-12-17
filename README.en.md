@@ -10,7 +10,7 @@
 
 **Why freeze in campervan when ESP32 fix everything for you?**
 
-[![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.11.3-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
 
 [Features](#what-this-fork-adds) • [Examples](#example-configurations) • [Hardware](hardware/README.en.md) • [De-coking](#diesel-de-coking--residue-combustion) • [Aventa AC](#truma-aventa-gen-2--air-conditioning) • [Cooler](#truma-cooler-cxx--cooling-box) • [TPMS](#tpms--tire-pressure-monitoring-via-ble) • [MQTT](#home-assistant-api-or-mqtt--choose-the-connection) • [Troubleshooting](TROUBLESHOOTING.en.md) • [Contributing](CONTRIBUTING.en.md)
 
@@ -155,7 +155,7 @@ truma_cooler:
 
 - **Microcontroller** with BLE — recommended: [ESP32-S3 DevKitC-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html)
 - **Framework**: ESP-IDF (mandatory for BLE Secure Connections / Bonding — Arduino is not supported)
-- **ESPHome** ≥ 2026.11.3
+- **ESPHome** ≥ 2026.12.1
 - **MAC address** of the cooler — look up once via nRF Connect or the Truma app (unpair from app afterwards: only one BT connection allowed)
 
 > **Recommendation:** If you only have the Truma Cooler without a heater or air conditioner, consider running it on a dedicated **M5Stack Atom Lite**. It's compact, affordable, and supports ESP-IDF — a standalone BLE node just for the cooler. The M5Stack Atom also works excellently as an [ESPHome Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/), making additional BLE devices accessible via Home Assistant — no extra hardware needed. The proxy needs the API; with the MQTT examples it is not available.
@@ -360,7 +360,7 @@ the analysis, the broker only keeps the last value.
 
 This repository provides four ready-to-use example configurations for the Truma Combi heater family, each also available as an MQTT variant.
 All use the ESP-IDF framework and pull the component directly from this repository.
-Requires ESPHome >= 2026.11.3.
+Requires ESPHome >= 2026.12.1.
 
 **Supported models:**
 
@@ -555,7 +555,7 @@ This project contains the following ESPHome components:
   - `fault_pin` (optional) if you connect the pin of your lin driver chip.
   - `on_heater_message` (optional) [ESPHome Trigger](https://esphome.io/automations/) when a message from CP Plus is received.
 
-Requires ESPHome 2026.11.3 or higher.
+Requires ESPHome 2026.12.1 or higher.
 
 ### Binary sensor
 
