@@ -272,7 +272,7 @@ void LinBusListener::read_lin_frame_() {
     case READ_STATE_DATA: {
       auto current = micros();
       if ((current - this->last_data_received_) > this->time_per_first_byte_) {
-        // timeout occured.
+        // timeout occurred.
         this->current_state_ = READ_STATE_BREAK;
         return;
       }
