@@ -12,13 +12,13 @@ Truma-Heizung, Aventa und Cooler im Wohnmobil mit einem ESP32 in Home Assistant.
 ## Unterstützte Geräte
 
 | Gerät | Weg | Was geht | ESP32 | ESP32-S3 |
-|---|---|---|---|---|
-| **Combi 4/6 Gas** | LIN | Raum, Boiler, Energiemix, Timer, Uhr | [API](ESP32_truma_4-6_Gas_example.yaml) · [MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml) · [MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
-| **Combi 6 DE Diesel** | LIN | wie Gas, dazu Diesel-Entkokung und Landstrom | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
-| **Aventa Gen 2** | LIN | alle Modi, Lüfter, Licht, AUTO der CP Plus | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
-| **Cooler C44** | BLE | Ein/Aus, Sollwert, Turbo, Kompressor-Status | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
-| **Cooler C69 / C96 DZ** | BLE | zwei Zonen, je Soll- und Ist-Temperatur | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
-| **TPMS-Sensoren** | BLE | vier Reifen: Druck, Temperatur, Batterie | | in den Beispielen [Gas](ESP32-S3_truma_4-6_Gas_example.yaml) und [Diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
+|:---|:---:|:---|:---:|:---:|
+| **Combi 4/6 Gas** | LIN | Raum, Boiler, Energiemix, Timer, Uhr | [API](ESP32_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
+| **Combi 6 DE Diesel** | LIN | wie Gas, dazu Entkokung und Landstrom | [API](ESP32_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
+| **Aventa Gen 2** | LIN | alle Modi, Lüfter, Licht, AUTO der CP Plus | – | [API](ESP32-S3_truma_Aventa_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
+| **Cooler C44** | BLE | Ein/Aus, Sollwert, Turbo, Kompressor | [API](ESP32_truma_cooler_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_MQTT_example.yaml) | – |
+| **Cooler C69 / C96 DZ** | BLE | zwei Zonen, je Soll- und Ist-Temperatur | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
+| **TPMS-Sensoren** | BLE | vier Reifen: Druck, Temperatur, Batterie | – | [Gas](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[Diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
 
 API für Home Assistant, MQTT für Node-RED, ioBroker, openHAB oder einen vorhandenen Broker.
 
