@@ -25,6 +25,8 @@ Truma heater, Aventa and Cooler in your campervan, in Home Assistant with one ES
 | **Cooler C69&nbsp;/&nbsp;C96&nbsp;DZ** | BLE | two zones, setpoint and temperature each | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
 | **TPMS sensors** | BLE | four tires: pressure, temperature, battery | – | [gas](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
 
+The cooler examples are meant for a separate ESP32 such as the M5Stack Atom Lite.
+
 API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
 
 ## Quick start

@@ -25,6 +25,8 @@ Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistan
 | **Kühlbox C69&nbsp;/&nbsp;C96&nbsp;DZ** | BLE | zwei Zonen, je Soll- und Ist-Temperatur | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
 | **Reifendrucksensoren** | BLE | vier Reifen: Druck, Temperatur, Batterie | – | [Gas](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[Diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
 
+Die Kühlbox-Beispiele sind für einen eigenen ESP32 wie den M5Stack Atom Lite gedacht.
+
 API für Home Assistant, MQTT für Node-RED, ioBroker, openHAB oder einen vorhandenen Broker.
 
 ## Schnellstart
