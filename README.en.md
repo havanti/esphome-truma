@@ -10,7 +10,7 @@ Truma heater, Aventa and Cooler in your campervan, in Home Assistant with one ES
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/system-dark.svg">
-  <img src="img/system-light.svg" width="900" alt="Home Assistant or other systems via API or MQTT, the ESP32 talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler and TPMS sensors">
+  <img src="img/system-light.svg" width="1000" alt="Home Assistant or other systems via API or MQTT, the ESP32 talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler and TPMS sensors">
 </picture>
 </p>
 
