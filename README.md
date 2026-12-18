@@ -1,7 +1,6 @@
 # <img src="img/logo.svg" width="48" align="top" alt=""> esphome-truma
 
-Truma-Heizung, Aventa und Cooler im Wohnmobil mit einem ESP32 in Home Assistant.<br>
-*Why freeze in campervan when ESP32 fix everything for you?*
+Truma-Heizung, Aventa und Cooler im Wohnmobil mit einem ESP32 in Home Assistant.
 
 **ESPHome** ≥ 2026.12.1 · [Releases](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Fehlersuche](TROUBLESHOOTING.md) · 🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
 
