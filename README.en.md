@@ -1,68 +1,45 @@
-> [!TIP]
-> ### ☕ Support
-> If the ongoing maintenance of this fork helps you (new features, fixes, docs and support all happen in my spare time), feel free to buy me a coffee:
-> **[paypal.me/rzaenger](https://paypal.me/rzaenger)** (no obligation, a star ⭐ is just as appreciated).
+# <img src="img/logo.svg" width="48" align="top" alt=""> esphome-truma
 
-<div align="center">
+Truma heater, Aventa and Cooler in your campervan, in Home Assistant with one ESP32.<br>
+*Why freeze in campervan when ESP32 fix everything for you?*
 
-
-# ESPHOME-TRUMA AND MORE
-
-**Why freeze in campervan when ESP32 fix everything for you?**
-
-[![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
-
-[Features](#what-this-fork-adds) • [Examples](#example-configurations) • [Hardware](hardware/README.en.md) • [De-coking](#diesel-de-coking--residue-combustion) • [Aventa AC](#truma-aventa-gen-2--air-conditioning) • [Cooler](#truma-cooler-cxx--cooling-box) • [TPMS](#tpms--tire-pressure-monitoring-via-ble) • [MQTT](#home-assistant-api-or-mqtt--choose-the-connection) • [Troubleshooting](TROUBLESHOOTING.en.md) • [Contributing](CONTRIBUTING.en.md)
-
-[🇩🇪 Deutsch](README.md) | 🇬🇧 English
-
-*Contributions welcome — please [open an issue](../../issues) before submitting a PR. See [CONTRIBUTING.en.md](CONTRIBUTING.en.md).*
-
-</div>
+**ESPHome** ≥ 2026.12.1 · [Releases](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Troubleshooting](TROUBLESHOOTING.en.md) · [🇩🇪 Deutsch](README.md) | 🇬🇧 English
 
 > [!IMPORTANT]
 > **New:** Home Assistant API or MQTT, your choice. [Which one fits?](#home-assistant-api-or-mqtt--choose-the-connection)
 
+<p align="center"><img src="img/system.svg" width="880" alt="Home Assistant or other systems via API or MQTT, the ESP32 talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler and TPMS sensors"></p>
+
+## Supported devices
+
+| Device | Link | What works | ESP32 | ESP32-S3 |
+|---|---|---|---|---|
+| **Combi 4/6 Gas** | LIN | room, water, energy mix, timer, clock | [API](ESP32_truma_4-6_Gas_example.yaml) · [MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml) · [MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
+| **Combi 6 DE Diesel** | LIN | as gas, plus diesel de-coking and shore power | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
+| **Aventa Gen 2** | LIN | all modes, fan, light, CP Plus AUTO | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
+| **Cooler C44** | BLE | on/off, setpoint, turbo, compressor state | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
+| **Cooler C69 / C96 DZ** | BLE | two zones, setpoint and temperature each | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
+| **TPMS sensors** | BLE | four tires: pressure, temperature, battery | | in the [gas](ESP32-S3_truma_4-6_Gas_example.yaml) and [diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) examples |
+
+API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
+
 ## Quick start
 
 1. **Hardware** → [wiring & parts list](hardware/README.en.md)
-2. **Pick a variant** → choose the right YAML from the [table below](#example-configurations)
+2. **Pick an example** → choose the right YAML from the [table above](#supported-devices)
 3. **Create `secrets.yaml`** → [template](#prerequisites)
 4. **Flash** → `esphome run your-config.yaml`
-
-**Which file?**
-
-| | ESP32 | ESP32-S3 |
-|---|---|---|
-| **Gas** | [API](ESP32_truma_4-6_Gas_example.yaml) · [MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml) · [MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
-| **Diesel** | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
-| **Aventa** | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
-| **Cooler C44** | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
-| **Cooler C69 / C96 DZ** | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
-
-API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
 
 Minimal example for the fastest path → [jump there](#minimal-example)
 
 Commissioning problems? → [Troubleshooting guide (TROUBLESHOOTING.en.md)](TROUBLESHOOTING.en.md)
 
----
-
-## Acknowledgements
-
-A heartfelt thank you goes to **[Fabian Schmidt](https://github.com/Fabian-Schmidt)**, whose outstanding work on the original [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) repository made all of this possible in the first place. This project is a fork of his work, and without his dedication and expertise none of this would exist. Thank you, Fabian!
-
-This project also builds on the groundwork laid by the [WomoLIN project](https://github.com/muccc/WomoLIN) and [Daniel Fett's inetbox.py](https://github.com/danielfett/inetbox.py), as well as [mc0110's inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) — their protocol research, log files and documentation have been invaluable.
-
-Thanks also to **[Marco (@magior)](https://github.com/magior)**, who contributed the support for the CP Plus C3 and tested it on his own setup (PR #30).
-
----
-
 ## What this fork adds
 
 This fork extends the original component with several real-world features developed during daily use in a motorhome with a Truma Combi 6DE and an ESP32-S3 board. The full working configuration is provided in [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml).
 
-### Diesel "De-coking" / Residue Combustion
+<details>
+<summary><b>Diesel de-coking</b> · 45-minute cycle, buttons in Home Assistant, remaining time</summary>
 
 When a Truma Combi is operated on diesel for extended periods, carbon deposits can build up on and in the burner fleece (sintered stainless steel) and on the glow plug screen. Recommended maintenance:
 
@@ -86,7 +63,10 @@ Two buttons are exposed in Home Assistant:
 
 A template sensor (Diesel De-coking Remaining Time, unit: min) counts down the remaining time and is visible in the Home Assistant dashboard and, if enabled, in the web UI.
 
-### Truma Aventa Gen 2 — Air Conditioning
+</details>
+
+<details>
+<summary><b>Aventa Gen 2</b> · modes, fan, CP Plus AUTO, light</summary>
 
 <img src="img/Aventa.png" width="500" alt="Truma Aventa Gen 2 air conditioner">
 
@@ -112,7 +92,10 @@ Light: The number `AIRCON_LIGHT` shows the light level of the Aventa (0 = off, 1
 
 Example configuration: [`ESP32-S3_truma_Aventa_example.yaml`](ESP32-S3_truma_Aventa_example.yaml), via MQTT: [`ESP32-S3_truma_Aventa_MQTT_example.yaml`](ESP32-S3_truma_Aventa_MQTT_example.yaml)
 
-### Truma Cooler C(XX) — Cooling Box
+</details>
+
+<details>
+<summary><b>Cooler C series</b> · models, setup, features</summary>
 
 The Truma Cooler C(XX) is controlled directly via BLE — no separate gateway needed. The `truma_cooler` component sits alongside the other components in `components/`:
 
@@ -175,7 +158,10 @@ truma_cooler:
 
 Complete example configurations: [`ESP32_truma_cooler_example.yaml`](ESP32_truma_cooler_example.yaml) (C44) and [`ESP32_truma_cooler_C69_example.yaml`](ESP32_truma_cooler_C69_example.yaml) (C69), via MQTT: [`ESP32_truma_cooler_MQTT_example.yaml`](ESP32_truma_cooler_MQTT_example.yaml) and [`ESP32_truma_cooler_C69_MQTT_example.yaml`](ESP32_truma_cooler_C69_MQTT_example.yaml).
 
-### TPMS — Tire Pressure Monitoring via BLE
+</details>
+
+<details>
+<summary><b>Tire pressure (TPMS)</b> · four sensors via BLE</summary>
 
 The ESP32 doubles as a Bluetooth Low Energy (BLE) receiver for aftermarket TPMS sensors, eliminating the need for a separate gateway. Four sensors are monitored simultaneously (FL, FR, RR, RL), each reporting:
 
@@ -193,7 +179,10 @@ To adapt this for your own sensors, replace the four MAC addresses in the `on_bl
 
 Example configuration: [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml)
 
-### Onboard RGB LED — visual status indicator (ESP32-S3)
+</details>
+
+<details>
+<summary><b>Status LED (ESP32-S3)</b> · CP Plus link and sent commands on the onboard LED</summary>
 
 The [Waveshare ESP32-S3-DEV-KIT-N8R8](https://www.waveshare.com/wiki/ESP32-S3-DEV-KIT-N8R8) and many other ESP32-S3 development boards include an onboard WS2812 RGB LED (GPIO38) that can be used as a visual status indicator for the LIN bus without any additional hardware.
 
@@ -215,7 +204,10 @@ The example configuration drives this LED with two signals:
 
 The implementation uses two ESPHome globals (`led_color`, `led_ticks`) and a 100 ms interval as LED driver, so that other intervals (alive indication) and switch actions (TX commands) can control the LED simply by setting these variables.
 
-### Fine-tuning, Monitoring & Stability
+</details>
+
+<details>
+<summary><b>Fine-tuning, monitoring, stability</b> · Wi-Fi, diagnostic sensors, bus capture</summary>
 
 The example configuration includes a number of production-hardened settings that are not part of the basic example:
 
@@ -255,6 +247,8 @@ truma_inetbox:
 
 Use `observer_mode: true` when a real iNet box is already on the bus and the ESP must not interfere. The fan stage is in `PID 07`, byte 0: `01` is Eco, `02` is High (captured on a Combi D6E; the CP Plus emits nothing beyond Eco/High there). VERBOSE is very chatty, so turn it on only while measuring.
 
+</details>
+
 ### Home Assistant API or MQTT — choose the connection
 
 > **New:** The components `truma_inetbox` and `truma_cooler` run either over the native ESPHome API or over MQTT. The code stays the same, the choice is made in the YAML only. Tested on the bench (ESP32-S3, ESPHome 2026.11.3, Mosquitto), not yet confirmed with a CP Plus attached.
@@ -278,7 +272,8 @@ The examples without `_MQTT_` in the file name use the API. If you want to conne
 
 If you only use Home Assistant, stay with the API. MQTT pays off when several systems read or switch, or a broker is running anyway. `api:` and `mqtt:` can also be used together; `ota` then goes back to `encryption: {}` or uses the same key as `api`.
 
-#### Switching to MQTT
+<details>
+<summary><b>Switching to MQTT</b></summary>
 
 Every example comes with a ready MQTT variant with `_MQTT_` in its file name, e.g. [`ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml`](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml). To convert your own configuration, change four places:
 
@@ -326,7 +321,10 @@ ota_encryption_key: "32-byte base64 key"
 
 > **Notes:** Without `reboot_timeout: 0s` the ESP32 restarts every 15 minutes while no broker is reachable. Without Home Assistant (Node-RED, ioBroker) set `discovery: false`. With the heater off the target is `nan` unless `publish_nan_as_none: true` is set, and Home Assistant cannot handle `nan`.
 
-#### MQTT topics
+</details>
+
+<details>
+<summary><b>MQTT topics</b></summary>
 
 All topics start with the device name from `esphome: name:`, in the examples `truma` (heater,
 air conditioner) or `truma-cooler` (cooler). A different prefix is set with `topic_prefix:` under
@@ -351,7 +349,10 @@ truma/climate/room/mode/command
 
 Watch all topics live: `mosquitto_sub -h <broker> -u <user> -P <password> -v -t 'truma/#'`
 
-#### Without Home Assistant in the vehicle
+</details>
+
+<details>
+<summary><b>Without Home Assistant in the vehicle</b></summary>
 
 The vehicle needs neither Home Assistant nor ESPHome. ESPHome only builds the firmware, which works
 on any computer. After that the ESP32 only needs a WiFi network and a broker it can reach. It opens
@@ -367,7 +368,7 @@ the analysis, the broker only keeps the last value.
 | at home, reachable via VPN (e.g. WireGuard on the router) | no open ports, OTA works too |
 | on the internet | only with TLS, otherwise password and values travel in plain text |
 
----
+</details>
 
 ## Example configurations
 
@@ -570,7 +571,8 @@ This project contains the following ESPHome components:
 
 Requires ESPHome 2026.12.1 or higher.
 
-### Binary sensor
+<details>
+<summary><b>Binary sensor</b></summary>
 
 Binary sensors are read-only.
 
@@ -599,7 +601,10 @@ The following `type` values are available:
 - `TIMER_WATER`
 - `AIRCON_AUTO_ACTIVE` — AUTO selected on the CP Plus (Aventa)
 
-### Climate
+</details>
+
+<details>
+<summary><b>Climate</b></summary>
 
 Climate components support read and write.
 
@@ -623,7 +628,10 @@ The following `type` values are available:
 Over MQTT: With the heater off the target is `nan`. For HA to handle that, set `publish_nan_as_none: true`
 under `mqtt:`.
 
-### Number
+</details>
+
+<details>
+<summary><b>Number</b></summary>
 
 Number components support read and write.
 
@@ -643,7 +651,10 @@ The following `type` values are available:
 - `AIRCON_LIGHT` — Aventa light level, 0 = off, 1–5
 - `AIRCON_AUTO_TEMPERATURE` — AUTO target on the CP Plus 18–25 °C, below AUTO off (Aventa)
 
-### Select
+</details>
+
+<details>
+<summary><b>Select</b></summary>
 
 Select components support read and write.
 
@@ -663,7 +674,10 @@ The following `type` values are available:
 - `AIRCON_MODE` — Aventa operating mode (Off / Ventilation / Cooling / Heating / Auto)
 - `AIRCON_VENT_MODE` — Aventa fan speed (Low / Mid / High / Night / Auto)
 
-### Sensor
+</details>
+
+<details>
+<summary><b>Sensor</b></summary>
 
 Sensors are read-only.
 
@@ -734,7 +748,10 @@ value is only right while heater or boiler are running: a Combi that is switched
 last message, so the sensor then shows the old state. Whether the Combi also sets the bit when
 running on diesel only has not been measured. Feedback from Combi D owners is welcome as an issue.
 
-### Text Sensor
+</details>
+
+<details>
+<summary><b>Text Sensor</b></summary>
 
 Exposes the installed component version in the ESPHome web interface and Home Assistant.
 
@@ -746,7 +763,10 @@ text_sensor:
 
 Defaults: `entity_category: diagnostic`, `icon: mdi:tag`. No further parameters required.
 
-### Actions
+</details>
+
+<details>
+<summary><b>Actions</b></summary>
 
 The following [ESP Home actions](https://esphome.io/automations/actions/) are available:
 
@@ -797,6 +817,16 @@ interval:
 
 SNTP (as in the MQTT examples), GPS or a DS1307 RTC also work as a clock source instead of Home Assistant Time. The example configurations already include the call via `on_time_sync`.
 
+</details>
+
+## Acknowledgements
+
+A heartfelt thank you goes to **[Fabian Schmidt](https://github.com/Fabian-Schmidt)**, whose outstanding work on the original [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) repository made all of this possible in the first place. This project is a fork of his work, and without his dedication and expertise none of this would exist. Thank you, Fabian!
+
+This project also builds on the groundwork laid by the [WomoLIN project](https://github.com/muccc/WomoLIN) and [Daniel Fett's inetbox.py](https://github.com/danielfett/inetbox.py), as well as [mc0110's inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) — their protocol research, log files and documentation have been invaluable.
+
+Thanks also to **[Marco (@magior)](https://github.com/magior)**, who contributed the support for the CP Plus C3 and tested it on his own setup (PR #30).
+
 ## Feedback & Testing
 
 If you give this component a try, your feedback is very welcome!
@@ -804,6 +834,10 @@ If you give this component a try, your feedback is very welcome!
 Please test it with your setup and let us know how it goes — whether everything works smoothly
 or you run into any issues. Feel free to open an [issue](https://github.com/havanti/esphome-truma/issues) with your findings,
 bug reports, or suggestions for improvement. Every report helps make this project better for everyone.
+
+Contributions are welcome. Please [open an issue](../../issues) before submitting a PR, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
+
+If the ongoing maintenance of this fork helps you (new features, fixes, docs and support all happen in my spare time), feel free to buy me a coffee: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. No obligation, a star ⭐ is just as appreciated.
 
 ---
 

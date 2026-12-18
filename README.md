@@ -1,67 +1,45 @@
-> [!TIP]
-> ### ☕ Unterstützung
-> Wem die Weiterpflege dieses Forks hilft (neue Features, Fixes, Doku und Support laufen in meiner Freizeit), der darf mir gern einen Kaffee ausgeben:
-> **[paypal.me/rzaenger](https://paypal.me/rzaenger)** (kein Muss, ein Stern ⭐ freut genauso).
+# <img src="img/logo.svg" width="48" align="top" alt=""> esphome-truma
 
-<div align="center">
+Truma-Heizung, Aventa und Cooler im Wohnmobil mit einem ESP32 in Home Assistant.<br>
+*Why freeze in campervan when ESP32 fix everything for you?*
 
-# ESPHOME-TRUMA UND MEHR
-
-**Why freeze in campervan when ESP32 fix everything for you?**
-
-[![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
-
-[Funktionen](#was-dieser-fork-ergänzt) • [Beispiele](#beispielkonfigurationen) • [Hardware](hardware/) • [Entkokung](#diesel-entkokung-bzw-rückstandsverbrennung) • [Aventa AC](#truma-aventa-gen-2--klimaanlage) • [Cooler](#truma-cooler-cxx--kühlbox) • [TPMS](#tpms--reifendrucküberwachung-via-ble) • [MQTT](#home-assistant-api-oder-mqtt--anbindung-wählen) • [Fehlersuche](TROUBLESHOOTING.md) • [Contributing](CONTRIBUTING.md)
-
-🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
-
-*Beiträge willkommen — bitte zuerst ein [Issue öffnen](../../issues), bevor du einen PR erstellst. Siehe [CONTRIBUTING.md](CONTRIBUTING.md).*
-
-</div>
+**ESPHome** ≥ 2026.12.1 · [Releases](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Fehlersuche](TROUBLESHOOTING.md) · 🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
 
 > [!IMPORTANT]
 > **Neu:** Wahlweise Home Assistant API oder MQTT. [Was passt zu wem?](#home-assistant-api-oder-mqtt--anbindung-wählen)
 
+<p align="center"><img src="img/system.svg" width="880" alt="Home Assistant oder andere Systeme über API bzw. MQTT, der ESP32 spricht per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Cooler und TPMS-Sensoren"></p>
+
+## Unterstützte Geräte
+
+| Gerät | Weg | Was geht | ESP32 | ESP32-S3 |
+|---|---|---|---|---|
+| **Combi 4/6 Gas** | LIN | Raum, Boiler, Energiemix, Timer, Uhr | [API](ESP32_truma_4-6_Gas_example.yaml) · [MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml) · [MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
+| **Combi 6 DE Diesel** | LIN | wie Gas, dazu Diesel-Entkokung und Landstrom | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
+| **Aventa Gen 2** | LIN | alle Modi, Lüfter, Licht, AUTO der CP Plus | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
+| **Cooler C44** | BLE | Ein/Aus, Sollwert, Turbo, Kompressor-Status | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
+| **Cooler C69 / C96 DZ** | BLE | zwei Zonen, je Soll- und Ist-Temperatur | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
+| **TPMS-Sensoren** | BLE | vier Reifen: Druck, Temperatur, Batterie | | in den Beispielen [Gas](ESP32-S3_truma_4-6_Gas_example.yaml) und [Diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
+
+API für Home Assistant, MQTT für Node-RED, ioBroker, openHAB oder einen vorhandenen Broker.
+
 ## Schnellstart
 
 1. **Hardware** → [Verdrahtung & Teileliste](hardware/README.md)
-2. **Variante wählen** → passende YAML aus der [Tabelle unten](#beispielkonfigurationen)
+2. **Beispiel wählen** → passende YAML aus der [Tabelle oben](#unterstützte-geräte)
 3. **`secrets.yaml` anlegen** → [Vorlage](#voraussetzungen-1)
 4. **Flashen** → `esphome run <config>.yaml`
-
-**Welche Datei?**
-
-| | ESP32 | ESP32-S3 |
-|---|---|---|
-| **Gas** | [API](ESP32_truma_4-6_Gas_example.yaml) · [MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml) · [MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
-| **Diesel** | [API](ESP32_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml) · [MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
-| **Aventa** | | [API](ESP32-S3_truma_Aventa_example.yaml) · [MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
-| **Kühlbox C44** | [API](ESP32_truma_cooler_example.yaml) · [MQTT](ESP32_truma_cooler_MQTT_example.yaml) | |
-| **Kühlbox C69 / C96 DZ** | [API](ESP32_truma_cooler_C69_example.yaml) · [MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | |
-
-API für Home Assistant, MQTT für Node-RED, ioBroker, openHAB oder einen vorhandenen Broker.
 
 Minimalbeispiel für den schnellen Einstieg → [direkt hier](#minimalbeispiel)
 
 Probleme bei der Inbetriebnahme? → [Fehlersuche (TROUBLESHOOTING.md)](TROUBLESHOOTING.md)
 
----
-
-## Danksagungen
-
-Ein herzliches Dankeschön gilt **[Fabian Schmidt](https://github.com/Fabian-Schmidt)**, dessen herausragende Arbeit am originalen [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox)-Repository überhaupt erst alles möglich gemacht hat. Dieses Projekt ist ein Fork seiner Arbeit, und ohne sein Engagement und seine Fachkenntnis wäre nichts davon entstanden. Danke, Fabian!
-
-Dieses Projekt baut außerdem auf der Vorarbeit des [WomoLIN-Projekts](https://github.com/muccc/WomoLIN) und [Daniel Fetts inetbox.py](https://github.com/danielfett/inetbox.py) sowie [mc0110s inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) auf — ihre Protokollforschung, Log-Dateien und Dokumentation waren von unschätzbarem Wert.
-
-Danke auch an **[Marco (@magior)](https://github.com/magior)**, der die Unterstützung der CP Plus C3 beigesteuert und an seiner eigenen Anlage getestet hat (PR #30).
-
----
-
 ## Was dieser Fork ergänzt
 
 Dieser Fork erweitert die ursprüngliche Komponente um mehrere praxiserprobte Funktionen, die im täglichen Betrieb in einem Wohnmobil mit einer Truma Combi 6DE und einem ESP32-S3-Board entwickelt wurden. Die vollständige, funktionsfähige Konfiguration findet sich in [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml).
 
-### Diesel-„Entkokung" bzw. Rückstandsverbrennung
+<details>
+<summary><b>Diesel-Entkokung</b> · 45-Minuten-Zyklus, Knöpfe in Home Assistant, Restzeit</summary>
 
 Wenn eine Truma Combi längere Zeit mit Diesel betrieben wird, können sich Rußablagerungen am bzw. im Brennervlies (Edelstahlsintermaterial) und am Glühstiftsieb ansammeln. Empfohlene Pflegemaßnahmen:
 
@@ -85,7 +63,10 @@ In Home Assistant werden zwei Schaltflächen bereitgestellt:
 
 Ein Template-Sensor (Diesel De-coking Remaining Time, Einheit: min) zeigt die verbleibende Zeit an und ist im Home-Assistant-Dashboard sowie, falls eingeschaltet, in der Web-UI sichtbar.
 
-### Truma Aventa Gen 2 — Klimaanlage
+</details>
+
+<details>
+<summary><b>Aventa Gen 2</b> · Modi, Lüfter, AUTO der CP Plus, Licht</summary>
 
 <img src="img/Aventa.png" width="500" alt="Truma Aventa Gen 2 Klimaanlage">
 
@@ -111,7 +92,10 @@ Licht: Die Number `AIRCON_LIGHT` zeigt die Lichtstufe der Aventa (0 = aus, 1–5
 
 Beispielkonfiguration: [`ESP32-S3_truma_Aventa_example.yaml`](ESP32-S3_truma_Aventa_example.yaml), über MQTT: [`ESP32-S3_truma_Aventa_MQTT_example.yaml`](ESP32-S3_truma_Aventa_MQTT_example.yaml)
 
-### Truma Cooler C(XX) — Kühlbox
+</details>
+
+<details>
+<summary><b>Kühlbox C-Serie</b> · Modelle, Einrichtung, Funktionen</summary>
 
 Der Truma Cooler C(XX) wird über BLE direkt gesteuert — kein separates Gateway nötig. Die Komponente `truma_cooler` liegt parallel zu den anderen Komponenten in `components/` dieses Repos:
 
@@ -174,7 +158,10 @@ truma_cooler:
 
 Vollständige Beispielkonfigurationen: [`ESP32_truma_cooler_example.yaml`](ESP32_truma_cooler_example.yaml) (C44) und [`ESP32_truma_cooler_C69_example.yaml`](ESP32_truma_cooler_C69_example.yaml) (C69), über MQTT: [`ESP32_truma_cooler_MQTT_example.yaml`](ESP32_truma_cooler_MQTT_example.yaml) und [`ESP32_truma_cooler_C69_MQTT_example.yaml`](ESP32_truma_cooler_C69_MQTT_example.yaml).
 
-### TPMS — Reifendrucküberwachung via BLE
+</details>
+
+<details>
+<summary><b>Reifendruck (TPMS)</b> · vier Sensoren über BLE</summary>
 
 Der ESP32 fungiert gleichzeitig als Bluetooth Low Energy (BLE)-Empfänger für handelsübliche TPMS-Sensoren und macht ein separates Gateway überflüssig. Vier Sensoren werden gleichzeitig überwacht (FL, FR, RR, RL), jeder meldet:
 
@@ -192,7 +179,10 @@ Um dies für eigene Sensoren anzupassen, sind die vier MAC-Adressen in den `on_b
 
 Beispielkonfiguration: [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml)
 
-### Onboard RGB-LED — visuelle Statusanzeige (ESP32-S3)
+</details>
+
+<details>
+<summary><b>Status-LED (ESP32-S3)</b> · CP-Plus-Verbindung und gesendete Befehle auf der Onboard-LED</summary>
 
 Das [Waveshare ESP32-S3-DEV-KIT-N8R8](https://www.waveshare.com/wiki/ESP32-S3-DEV-KIT-N8R8) und viele weitere ESP32-S3-Entwicklerboards verfügen über eine integrierte WS2812-RGB-LED (GPIO38), die ohne zusätzliche Hardware als visuelle Statusanzeige für den LIN-Bus genutzt werden kann.
 
@@ -214,7 +204,10 @@ Die Beispielkonfiguration nutzt diese LED mit zwei Signalen:
 
 Die Implementierung verwendet zwei ESPHome-Globals (`led_color`, `led_ticks`) und ein 100-ms-Intervall als LED-Treiber, sodass andere Intervalle (Alive-Anzeige) und Switch-Aktionen (TX-Kommandos) die LED durch einfaches Setzen dieser Variablen ansteuern können.
 
-### Feinabstimmung, Überwachung & Stabilität
+</details>
+
+<details>
+<summary><b>Feinabstimmung, Überwachung, Stabilität</b> · WLAN, Diagnose-Sensoren, Busverkehr mitschneiden</summary>
 
 Die Beispielkonfiguration enthält eine Reihe produktionserprobter Einstellungen, die im Basisbeispiel nicht enthalten sind:
 
@@ -254,6 +247,8 @@ truma_inetbox:
 
 `observer_mode: true` passt, wenn schon eine echte iNet Box am Bus hängt und der ESP nicht dazwischenfunken soll. Die Lüfterstufe steht in `PID 07`, Byte 0: `01` ist Eco, `02` ist High (an einer Combi D6E mitgeschnitten; mehr als Eco/High gibt das CP Plus dort nicht aus). VERBOSE ist sehr gesprächig, also nur zum Messen einschalten.
 
+</details>
+
 ### Home Assistant API oder MQTT — Anbindung wählen
 
 > **Neu:** Die Komponenten `truma_inetbox` und `truma_cooler` laufen wahlweise über die native ESPHome-API oder über MQTT. Am Code ändert sich dabei nichts, die Wahl steckt allein in der YAML. Am Prüfaufbau getestet (ESP32-S3, ESPHome 2026.11.3, Mosquitto), mit angeschlossener CP Plus noch nicht bestätigt.
@@ -277,7 +272,8 @@ Die Beispiele ohne `_MQTT_` im Dateinamen nutzen die API. Wer andere Systeme wie
 
 Wer nur Home Assistant nutzt, bleibt bei der API. MQTT lohnt sich, wenn mehrere Systeme mitlesen oder schalten sollen oder ohnehin ein Broker läuft. `api:` und `mqtt:` lassen sich auch gleichzeitig verwenden, `ota` nimmt dann wieder `encryption: {}` oder denselben Schlüssel wie `api`.
 
-#### Umstellen auf MQTT
+<details>
+<summary><b>Umstellen auf MQTT</b></summary>
 
 Zu jedem Beispiel gibt es eine fertige MQTT-Variante mit `_MQTT_` im Dateinamen, etwa [`ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml`](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml). Wer eine eigene Konfiguration umstellt, ändert vier Stellen:
 
@@ -325,7 +321,10 @@ ota_encryption_key: "32-Byte-Base64-Schlüssel"
 
 > **Hinweise:** Ohne `reboot_timeout: 0s` startet der ESP32 alle 15 Minuten neu, solange kein Broker erreichbar ist. Ohne Home Assistant (Node-RED, ioBroker) `discovery: false` setzen. Bei ausgeschalteter Heizung ist der Sollwert ohne `publish_nan_as_none: true` ein `nan`, mit dem Home Assistant nichts anfangen kann.
 
-#### MQTT-Topics
+</details>
+
+<details>
+<summary><b>MQTT-Topics</b></summary>
 
 Alle Topics beginnen mit dem Gerätenamen aus `esphome: name:`, in den Beispielen `truma` (Heizung,
 Klimaanlage) bzw. `truma-cooler` (Kühlbox). Ein anderes Präfix setzt `topic_prefix:` unter `mqtt:`.
@@ -350,7 +349,10 @@ truma/climate/room/mode/command
 
 Alle Topics live mitlesen: `mosquitto_sub -h <broker> -u <benutzer> -P <passwort> -v -t 'truma/#'`
 
-#### Ohne Home Assistant im Fahrzeug
+</details>
+
+<details>
+<summary><b>Ohne Home Assistant im Fahrzeug</b></summary>
 
 Im Fahrzeug braucht es weder Home Assistant noch ESPHome. ESPHome baut nur die Firmware, das geht
 auf jedem Rechner. Der ESP32 braucht danach nur ein WLAN und einen Broker, den er erreicht. Die
@@ -366,7 +368,7 @@ Auswertung, am Broker bleibt nur der letzte Wert stehen.
 | zu Hause, per VPN erreichbar (z. B. WireGuard am Router) | ohne offene Ports, OTA funktioniert mit |
 | im Internet | nur mit TLS, sonst gehen Passwort und Werte im Klartext durchs Netz |
 
----
+</details>
 
 ## Beispielkonfigurationen
 
@@ -572,7 +574,8 @@ Dieses Projekt enthält die folgenden ESPHome-Komponenten:
 
 Erfordert ESPHome 2026.12.1 oder höher.
 
-### Binary Sensor
+<details>
+<summary><b>Binary Sensor</b></summary>
 
 Binary Sensors sind schreibgeschützt.
 
@@ -601,7 +604,10 @@ Folgende `type`-Werte sind verfügbar:
 - `TIMER_WATER`
 - `AIRCON_AUTO_ACTIVE` — AUTO am CP Plus gewählt (Aventa)
 
-### Climate
+</details>
+
+<details>
+<summary><b>Climate</b></summary>
 
 Climate-Komponenten unterstützen Lesen und Schreiben.
 
@@ -625,7 +631,10 @@ Folgende `type`-Werte sind verfügbar:
 Über MQTT: Bei ausgeschalteter Heizung ist der Sollwert `nan`. Damit HA das versteht, unter `mqtt:` die Option
 `publish_nan_as_none: true` setzen.
 
-### Number
+</details>
+
+<details>
+<summary><b>Number</b></summary>
 
 Number-Komponenten unterstützen Lesen und Schreiben.
 
@@ -645,7 +654,10 @@ Folgende `type`-Werte sind verfügbar:
 - `AIRCON_LIGHT` — Lichtstufe Aventa, 0 = aus, 1–5
 - `AIRCON_AUTO_TEMPERATURE` — AUTO-Soll am CP Plus 18–25 °C, darunter AUTO aus (Aventa)
 
-### Select
+</details>
+
+<details>
+<summary><b>Select</b></summary>
 
 Select-Komponenten unterstützen Lesen und Schreiben.
 
@@ -665,7 +677,10 @@ Folgende `type`-Werte sind verfügbar:
 - `AIRCON_MODE` — Betriebsmodus Aventa (Off / Ventilation / Cooling / Heating / Auto)
 - `AIRCON_VENT_MODE` — Lüftergeschwindigkeit Aventa (Low / Mid / High / Night / Auto)
 
-### Sensor
+</details>
+
+<details>
+<summary><b>Sensor</b></summary>
 
 Sensoren sind schreibgeschützt.
 
@@ -737,7 +752,10 @@ stimmt nur, solange Heizung oder Boiler laufen: Eine ausgeschaltete Combi wieder
 Meldung, der Sensor zeigt dann den alten Stand. Ob die Combi das Bit auch im reinen Dieselbetrieb
 setzt, ist nicht gemessen. Rückmeldungen mit einer Combi D gern als Issue.
 
-### Text Sensor
+</details>
+
+<details>
+<summary><b>Text Sensor</b></summary>
 
 Zeigt die installierte Komponentenversion im ESPHome-Webinterface und Home Assistant an.
 
@@ -749,7 +767,10 @@ text_sensor:
 
 Standardwerte: `entity_category: diagnostic`, `icon: mdi:tag`. Keine weiteren Parameter erforderlich.
 
-### Aktionen
+</details>
+
+<details>
+<summary><b>Aktionen</b></summary>
 
 Folgende [ESPHome-Aktionen](https://esphome.io/automations/actions/) sind verfügbar:
 
@@ -800,11 +821,25 @@ interval:
 
 Statt Home Assistant Time funktioniert auch SNTP (so in den MQTT-Beispielen), GPS oder eine DS1307-RTC als Zeitquelle. Die Beispiel-Konfigurationen enthalten den Aufruf per `on_time_sync` bereits.
 
+</details>
+
+## Danksagungen
+
+Ein herzliches Dankeschön gilt **[Fabian Schmidt](https://github.com/Fabian-Schmidt)**, dessen herausragende Arbeit am originalen [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox)-Repository überhaupt erst alles möglich gemacht hat. Dieses Projekt ist ein Fork seiner Arbeit, und ohne sein Engagement und seine Fachkenntnis wäre nichts davon entstanden. Danke, Fabian!
+
+Dieses Projekt baut außerdem auf der Vorarbeit des [WomoLIN-Projekts](https://github.com/muccc/WomoLIN) und [Daniel Fetts inetbox.py](https://github.com/danielfett/inetbox.py) sowie [mc0110s inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) auf — ihre Protokollforschung, Log-Dateien und Dokumentation waren von unschätzbarem Wert.
+
+Danke auch an **[Marco (@magior)](https://github.com/magior)**, der die Unterstützung der CP Plus C3 beigesteuert und an seiner eigenen Anlage getestet hat (PR #30).
+
 ## Feedback & Tests
 
 Wer diese Komponente ausprobiert, dessen Feedback ist sehr willkommen!
 
 Bitte mit dem eigenen Setup testen und mitteilen, wie es läuft — ob alles reibungslos funktioniert oder Probleme auftreten. Einfach ein [Issue](https://github.com/havanti/esphome-truma/issues) mit den Ergebnissen, Fehlerberichten oder Verbesserungsvorschlägen öffnen. Jeder Bericht hilft, dieses Projekt für alle besser zu machen.
+
+Beiträge sind willkommen. Bitte zuerst ein [Issue öffnen](../../issues), bevor du einen PR erstellst, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Wem die Weiterpflege dieses Forks hilft (neue Features, Fixes, Doku und Support laufen in meiner Freizeit), der darf mir gern einen Kaffee ausgeben: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. Kein Muss, ein Stern ⭐ freut genauso.
 
 ---
 
