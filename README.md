@@ -16,13 +16,13 @@ Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistan
 
 ## Unterstützte Geräte
 
-| Gerät | Weg | Was geht | ESP32 | ESP32-S3 |
+| Gerät | Weg | Was geht | Beispiel<br>ESP32 | Beispiel<br>ESP32-S3 |
 |:---|:---:|:---|:---:|:---:|
 | **Combi 4/6 Gas** | LIN | Raum, Boiler, Energiemix, Timer, Uhr | [API](ESP32_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
-| **Combi 6 DE Diesel** | LIN | wie Gas, dazu Entkokung und Landstrom | [API](ESP32_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
+| **Combi 6 DE Diesel** | LIN | wie Gas, dazu Landstrom (Entkokung nur S3) | [API](ESP32_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
 | **Aventa Gen 2** | LIN | alle Modi, Lüfter, Licht, AUTO der CP Plus | – | [API](ESP32-S3_truma_Aventa_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
 | **Kühlbox C44** | BLE | Ein/Aus, Sollwert, Turbo, Kompressor | [API](ESP32_truma_cooler_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_MQTT_example.yaml) | – |
-| **Kühlbox C69 / C96 DZ** | BLE | zwei Zonen, je Soll- und Ist-Temperatur | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
+| **Kühlbox C69&nbsp;/&nbsp;C96&nbsp;DZ** | BLE | zwei Zonen, je Soll- und Ist-Temperatur | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
 | **Reifendrucksensoren** | BLE | vier Reifen: Druck, Temperatur, Batterie | – | [Gas](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[Diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
 
 API für Home Assistant, MQTT für Node-RED, ioBroker, openHAB oder einen vorhandenen Broker.

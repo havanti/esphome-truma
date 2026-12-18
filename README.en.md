@@ -16,13 +16,13 @@ Truma heater, Aventa and Cooler in your campervan, in Home Assistant with one ES
 
 ## Supported devices
 
-| Device | Link | What works | ESP32 | ESP32-S3 |
+| Device | Link | What works | Example<br>ESP32 | Example<br>ESP32-S3 |
 |:---|:---:|:---|:---:|:---:|
 | **Combi 4/6 Gas** | LIN | room, water, energy mix, timer, clock | [API](ESP32_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_4-6_Gas_MQTT_example.yaml) | [API](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_4-6_Gas_MQTT_example.yaml) |
-| **Combi 6 DE Diesel** | LIN | as gas, plus de-coking and shore power | [API](ESP32_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
+| **Combi 6 DE Diesel** | LIN | as gas, plus shore power (de-coking S3 only) | [API](ESP32_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_6DE_Diesel_MQTT_example.yaml) | [API](ESP32-S3_truma_6DE_Diesel_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_6DE_Diesel_MQTT_example.yaml) |
 | **Aventa Gen 2** | LIN | all modes, fan, light, CP Plus AUTO | – | [API](ESP32-S3_truma_Aventa_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32-S3_truma_Aventa_MQTT_example.yaml) |
 | **Cooler C44** | BLE | on/off, setpoint, turbo, compressor | [API](ESP32_truma_cooler_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_MQTT_example.yaml) | – |
-| **Cooler C69 / C96 DZ** | BLE | two zones, setpoint and temperature each | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
+| **Cooler C69&nbsp;/&nbsp;C96&nbsp;DZ** | BLE | two zones, setpoint and temperature each | [API](ESP32_truma_cooler_C69_example.yaml)&nbsp;·&nbsp;[MQTT](ESP32_truma_cooler_C69_MQTT_example.yaml) | – |
 | **TPMS sensors** | BLE | four tires: pressure, temperature, battery | – | [gas](ESP32-S3_truma_4-6_Gas_example.yaml)&nbsp;·&nbsp;[diesel](ESP32-S3_truma_6DE_Diesel_example.yaml) |
 
 API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
