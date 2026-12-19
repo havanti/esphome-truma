@@ -42,7 +42,7 @@ Probleme bei der Inbetriebnahme? → [Fehlersuche (TROUBLESHOOTING.md)](TROUBLES
 
 ## Was dieser Fork ergänzt
 
-Dieser Fork erweitert die ursprüngliche Komponente um mehrere praxiserprobte Funktionen, die im täglichen Betrieb in einem Wohnmobil mit einer Truma Combi 6DE und einem ESP32-S3-Board entwickelt wurden. Die vollständige, funktionsfähige Konfiguration findet sich in [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml).
+Dieser Fork erweitert die ursprüngliche Komponente um mehrere Funktionen, die im täglichen Betrieb in einem Wohnmobil mit einer Truma Combi 6DE und einem ESP32-S3-Board entwickelt wurden. Die vollständige, funktionsfähige Konfiguration findet sich in [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml).
 
 <details>
 <summary><b>Diesel-Entkokung</b> · 45-Minuten-Zyklus, Knöpfe in Home Assistant, Restzeit</summary>
@@ -169,7 +169,7 @@ Vollständige Beispielkonfigurationen: [`ESP32_truma_cooler_example.yaml`](ESP32
 <details>
 <summary><b>Reifendruck (TPMS)</b> · vier Sensoren über BLE</summary>
 
-Der ESP32 fungiert gleichzeitig als Bluetooth Low Energy (BLE)-Empfänger für handelsübliche TPMS-Sensoren und macht ein separates Gateway überflüssig. Vier Sensoren werden gleichzeitig überwacht (FL, FR, RR, RL), jeder meldet:
+Der ESP32 ist zugleich Bluetooth-Low-Energy-Empfänger (BLE) für handelsübliche TPMS-Sensoren und macht ein separates Gateway überflüssig. Vier Sensoren werden gleichzeitig überwacht (FL, FR, RR, RL), jeder meldet:
 
 - Reifendruck in bar
 - Reifentemperatur in °C
@@ -215,7 +215,7 @@ Die Implementierung verwendet zwei ESPHome-Globals (`led_color`, `led_ticks`) un
 <details>
 <summary><b>Feinabstimmung, Überwachung, Stabilität</b> · WLAN, Diagnose-Sensoren, Busverkehr mitschneiden</summary>
 
-Die Beispielkonfiguration enthält eine Reihe produktionserprobter Einstellungen, die im Basisbeispiel nicht enthalten sind:
+Die Beispielkonfiguration enthält eine Reihe im Alltag bewährter Einstellungen, die im Basisbeispiel nicht enthalten sind:
 
 WLAN-Ausfallsicherheit — Ein 5-Minuten-Intervall prüft auf unterbrochene Verbindung und führt einen Soft-Reconnect durch (`wifi.disable` → Verzögerung → `wifi.enable`), ohne den ESP neu zu starten. `reboot_timeout` ist auf `0s` gesetzt, um unerwartete Neustarts während Heizzyklen zu verhindern.
 
@@ -227,7 +227,7 @@ Systemdiagnose — Folgende Sensoren sind in Home Assistant immer verfügbar:
 |---|---|
 | ESP32 Internal Temperature | Interne Chip-Temperatur |
 | WiFi Signal dB | Roh-RSSI in dBm (alle 60 s aktualisiert) |
-| WiFi Signal | RSSI auf 0–100 % abgebildet für einfaches Dashboarding |
+| WiFi Signal | RSSI auf 0–100 % abgebildet für Dashboards |
 | Uptime | Zeit seit dem letzten Neustart |
 
 Home-Assistant-Zeitsynchronisation — Die ESP-Uhr wird über die Home-Assistant-Zeitplattform synchron gehalten, was für das korrekte Funktionieren der Timer-Aktionen erforderlich ist. Die MQTT-Beispiele nutzen stattdessen SNTP.
@@ -835,15 +835,15 @@ Dieses Projekt baut außerdem auf der Vorarbeit des [WomoLIN-Projekts](https://g
 
 Danke auch an **[Marco (@magior)](https://github.com/magior)**, der die Unterstützung der CP Plus C3 beigesteuert und an seiner eigenen Anlage getestet hat (PR #30).
 
-## Feedback & Tests
+## Rückmeldungen & Tests
 
-Wer diese Komponente ausprobiert, dessen Feedback ist sehr willkommen!
+Rückmeldungen von allen, die diese Komponente ausprobieren, sind sehr willkommen.
 
-Bitte mit dem eigenen Setup testen und mitteilen, wie es läuft — ob alles reibungslos funktioniert oder Probleme auftreten. Einfach ein [Issue](https://github.com/havanti/esphome-truma/issues) mit den Ergebnissen, Fehlerberichten oder Verbesserungsvorschlägen öffnen. Jeder Bericht hilft, dieses Projekt für alle besser zu machen.
+Bitte mit dem eigenen Aufbau testen und mitteilen, wie es läuft — ob alles reibungslos funktioniert oder Probleme auftreten. Einfach ein [Issue](https://github.com/havanti/esphome-truma/issues) mit den Ergebnissen, Fehlerberichten oder Verbesserungsvorschlägen öffnen. Jeder Bericht hilft, dieses Projekt für alle besser zu machen.
 
 Beiträge sind willkommen. Vor einem PR bitte zuerst ein [Issue öffnen](https://github.com/havanti/esphome-truma/issues), siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Wem die Weiterpflege dieses Forks hilft (neue Features, Fixes, Doku und Support laufen in meiner Freizeit), der darf mir gern einen Kaffee ausgeben: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. Kein Muss, ein Stern ⭐ freut genauso.
+Wem die Weiterpflege dieses Forks hilft (neue Funktionen, Fehlerbehebungen, Doku und Support laufen in meiner Freizeit), der darf mir gern einen Kaffee ausgeben: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. Kein Muss, ein Stern ⭐ freut genauso.
 
 ---
 

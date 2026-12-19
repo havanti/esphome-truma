@@ -42,7 +42,7 @@ Commissioning problems? → [Troubleshooting guide (TROUBLESHOOTING.en.md)](TROU
 
 ## What this fork adds
 
-This fork extends the original component with several real-world features developed during daily use in a motorhome with a Truma Combi 6DE and an ESP32-S3 board. The full working configuration is provided in [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml).
+This fork extends the original component with several features developed during daily use in a motorhome with a Truma Combi 6DE and an ESP32-S3 board. The full working configuration is provided in [`ESP32-S3_truma_6DE_Diesel_example.yaml`](ESP32-S3_truma_6DE_Diesel_example.yaml).
 
 <details>
 <summary><b>Diesel de-coking</b> · 45-minute cycle, buttons in Home Assistant, remaining time</summary>
@@ -92,9 +92,9 @@ Fan speeds: Auto / Low / Medium / High, Night only via the `AIRCON_VENT_MODE` se
 
 Temperature range: 16–31 °C, step 1 °C
 
-The climate automatic of the CP Plus (AUTO with ACC = ON in the service menu) is a separate thing. The CP Plus reports it in a separate frame (0x37). The Aventa frame stays on off, so the climate entity and the selects still show "Off". Whether AUTO is running on the CP Plus and with which target is shown by the binary sensor `AIRCON_AUTO_ACTIVE` and the sensor `AIRCON_AUTO_TARGET_TEMPERATURE`. This is based on logs of an Aventa Compact Plus 2nd Gen (issue #28), after switching on the frame holds the target, after switching off 0, and the sensor then shows "unknown". On this Aventa the display is confirmed by now. Since 1.0.46 AUTO can be set from HA again, with the climate entity `AIRCON_AUTO` (off/auto, target 18–25 °C) or the number `AIRCON_AUTO_TEMPERATURE` (below 18 = AUTO off). The format is taken from captures of an original iNet Box (issue #32). The version from 1.0.40 used a wrong format and was rejected by the CP Plus. Setting AUTO is confirmed on the same Aventa (issue #32). Both entities are commented out in the Aventa example.
+The CP Plus also has its own automatic climate mode (AUTO with ACC = ON in the service menu), separate from the Aventa modes. The CP Plus reports it in a frame of its own (0x37). The Aventa frame stays off meanwhile, so the climate entity and the selects keep showing "Off". The binary sensor `AIRCON_AUTO_ACTIVE` shows whether AUTO is running on the CP Plus, the sensor `AIRCON_AUTO_TARGET_TEMPERATURE` shows its target. This is based on logs of an Aventa Compact Plus 2nd Gen (issue #28): after switching on, the frame holds the target; after switching off it holds 0 and the sensor shows "unknown". The display has since been confirmed on this Aventa. Since 1.0.46 AUTO can be set from HA again, with the climate entity `AIRCON_AUTO` (off/auto, target 18–25 °C) or the number `AIRCON_AUTO_TEMPERATURE` (below 18 = AUTO off). The format is taken from captures of an original iNet Box (issue #32). The version from 1.0.40 used a wrong format and was rejected by the CP Plus. Setting AUTO is confirmed on the same Aventa (issue #32). Both entities are commented out in the Aventa example.
 
-Light: The number `AIRCON_LIGHT` shows the light level of the Aventa (0 = off, 1–5) and sets it, using bytes 6–7 of the Aventa frame. Every write command to the Aventa sends the last reported light level along, up to 1.0.37 there was 0. According to feedback in issue #28 the light works on a first generation Aventa.
+Light: The number `AIRCON_LIGHT` shows the light level of the Aventa (0 = off, 1–5) and sets it, using bytes 6–7 of the Aventa frame. Every write command to the Aventa sends the last reported light level along, up to 1.0.37 it sent 0. According to feedback in issue #28 the light works on a first generation Aventa.
 
 Example configuration: [`ESP32-S3_truma_Aventa_example.yaml`](ESP32-S3_truma_Aventa_example.yaml), via MQTT: [`ESP32-S3_truma_Aventa_MQTT_example.yaml`](ESP32-S3_truma_Aventa_MQTT_example.yaml)
 
@@ -149,7 +149,7 @@ truma_cooler:
 - **Compressor status** — indicates whether the compressor is currently running
 - **Device status** — indicates whether the cooler is powered on
 - **BLE connection status** — current BLE connection state to the ESP
-- **OTA update** — wireless firmware updates over WiFi
+- **OTA update** — wireless firmware updates over Wi-Fi
 - **Web portal (optional)** — local UI on port 80 (ESPHome Web Server v3), no Home Assistant required; off in the examples, see [Web server (optional)](#web-server-optional)
 - **ESP restart** — button to restart the ESP from Home Assistant
 
@@ -203,7 +203,7 @@ The example configuration drives this LED with two signals:
 **Advantages over a Home Assistant-only indicator:**
 
 - Immediate visual feedback directly on the device, without any app or dashboard
-- Shows whether the ESP is communicating at all, before WiFi or HA is available
+- Shows whether the ESP is communicating at all, before Wi-Fi or HA is available
 - Useful during initial setup and on-site troubleshooting
 
 **Note on the 90-second timeout:** The `CP_PLUS_CONNECTED` sensor reports `false` only 90 seconds after the last received LIN packet. If the CP Plus is physically disconnected, the LED therefore stays green for up to 90 seconds — the sensor is designed this way so that brief interruptions do not count as a disconnect.
@@ -215,11 +215,11 @@ The implementation uses two ESPHome globals (`led_color`, `led_ticks`) and a 100
 <details>
 <summary><b>Fine-tuning, monitoring, stability</b> · Wi-Fi, diagnostic sensors, bus capture</summary>
 
-The example configuration includes a number of production-hardened settings that are not part of the basic example:
+The example configuration includes a number of settings proven in daily use that are not part of the basic example:
 
-WiFi resilience — A 5-minute interval checks for lost connectivity and performs a soft reconnect (`wifi.disable` → delay → `wifi.enable`) without rebooting the ESP. `reboot_timeout` is set to `0s` to prevent unexpected reboots during heating cycles.
+Wi-Fi resilience — A 5-minute interval checks for lost connectivity and performs a soft reconnect (`wifi.disable` → delay → `wifi.enable`) without rebooting the ESP. `reboot_timeout` is set to `0s` to prevent unexpected reboots during heating cycles.
 
-WiFi RF tuning — Output power is fixed at `17 dB` and power-save mode is set to `light` (ESP32-S3) or `none` (ESP32, cooler) for a reliable connection in a metal vehicle body.
+Wi-Fi RF tuning — Output power is fixed at `17 dB` and power-save mode is set to `light` (ESP32-S3) or `none` (ESP32, cooler) for a reliable connection in a metal vehicle body.
 
 System diagnostics — The following sensors are always available in Home Assistant:
 
@@ -361,7 +361,7 @@ Watch all topics live: `mosquitto_sub -h <broker> -u <user> -P <password> -v -t 
 <summary><b>Without Home Assistant in the vehicle</b></summary>
 
 The vehicle needs neither Home Assistant nor ESPHome. ESPHome only builds the firmware, which works
-on any computer. After that the ESP32 only needs a WiFi network and a broker it can reach. It opens
+on any computer. After that the ESP32 only needs a Wi-Fi network and a broker it can reach. It opens
 the connection itself, so no port has to be open in the vehicle.
 
 If the connection drops, the heater keeps running with the last values set, but new commands do not
@@ -450,7 +450,7 @@ The UART pins have been moved away from GPIO16/17, which are reserved for PSRAM 
 
 ### Prerequisites
 
-All configurations use `secrets.yaml` for WiFi credentials and the `api` key. Create a
+All configurations use `secrets.yaml` for Wi-Fi credentials and the `api` key. Create a
 `secrets.yaml` in the same directory with:
 
 ```yaml
@@ -490,7 +490,7 @@ For OTA the computer connects directly to the ESP32 (port 3232). That works on t
 through a VPN into the vehicle, there with a fixed IP (`esphome upload <file>.yaml --device <IP>`).
 If the ESP32 is only on mobile data without a VPN, it is usually not reachable from outside. If new
 firmware crashes on startup, the ESP32 boots the old one again. If it runs but cannot find the
-network (wrong WiFi, wrong broker), only USB is left.
+network (wrong Wi-Fi, wrong broker), only USB is left.
 
 ### Web server (optional)
 
@@ -772,11 +772,11 @@ Defaults: `entity_category: diagnostic`, `icon: mdi:tag`. No further parameters 
 <details>
 <summary><b>Actions</b></summary>
 
-The following [ESP Home actions](https://esphome.io/automations/actions/) are available:
+The following [ESPHome actions](https://esphome.io/automations/actions/) are available:
 
 - `truma_inetbox.heater.set_target_room_temperature`
-  - `temperature` - Temperature between 5 °C and 30 °C. Below 5 °C will disable the Heater.
-  - `heating_mode` - Optional set heating mode: `"OFF"`, `ECO`, `HIGH`, `BOOST`, on a Vario Heat `NIGHT`, `AUTO`.
+  - `temperature` - Temperature between 5 °C and 30 °C. Below 5 °C the heater is switched off.
+  - `heating_mode` - Optional: Set heating mode: `"OFF"`, `ECO`, `HIGH`, `BOOST`, on a Vario Heat `NIGHT`, `AUTO`.
 - `truma_inetbox.heater.set_target_water_temperature`
   - `temperature` - Set water temp as number: `0`, `40`, `60`, `80`.
 - `truma_inetbox.heater.set_target_water_temperature_enum`
@@ -785,9 +785,9 @@ The following [ESP Home actions](https://esphome.io/automations/actions/) are av
   - `watt` - Set electricity level to `0`, `900`, `1800`.
 - `truma_inetbox.heater.set_energy_mix`
   - `energy_mix` - Set energy mix to: `GAS` (or `DIESEL`), `MIX`, `ELECTRICITY`.
-  - `watt` - Optional: Set electricity level to `0`, `900`, `1800`
+  - `watt` - Optional: Set electricity level to `0`, `900`, `1800`.
 - `truma_inetbox.aircon.manual.set_target_temperature`
-  - `temperature` - Temperature between 16 °C and 31 °C. Below 16 °C will disable the Aircon.
+  - `temperature` - Temperature between 16 °C and 31 °C. Below 16 °C the air conditioner is switched off.
 - `truma_inetbox.timer.disable` - Disable the timer configuration.
 - `truma_inetbox.timer.activate` - Set a new timer configuration.
   - `start` - Start time.
@@ -797,7 +797,7 @@ The following [ESP Home actions](https://esphome.io/automations/actions/) are av
   - `water_temperature` - Optional: Set water temp as number: `0`, `40`, `60`, `80`.
   - `energy_mix` - Optional: Set energy mix to: `GAS` (or `DIESEL`), `MIX`, `ELECTRICITY`.
   - `watt` - Optional: Set electricity level to `0`, `900`, `1800`.
-- `truma_inetbox.clock.set` - Update CP Plus from ESP Home. You *must* have another [clock source](https://esphome.io/components/time/) configured like Home Assistant Time, SNTP, GPS or DS1307 RTC.
+- `truma_inetbox.clock.set` - Update the CP Plus clock from ESPHome. You *must* have another [clock source](https://esphome.io/components/time/) configured like Home Assistant Time, SNTP, GPS or DS1307 RTC.
 
 **Set the Truma clock automatically (e.g. after a power loss / blown fuse):** Wire a clock source as `time_id` into the `truma_inetbox` block and call `truma_inetbox.clock.set` via `on_time_sync` (right after boot/reconnect) and optionally hourly — the CP Plus clock then corrects itself without manual re-setting:
 
