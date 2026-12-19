@@ -1,6 +1,6 @@
 # <img src="img/logo.svg" width="48" align="top" alt=""> esphome-truma
 
-Truma heater, Aventa and Cooler in your campervan, in Home Assistant with one ESP32.
+Truma heater, Aventa and Cooler in your campervan, in Home Assistant with an ESP32.
 
 **ESPHome** ≥ 2026.12.1 · [Releases](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Troubleshooting](TROUBLESHOOTING.en.md) · [🇩🇪 Deutsch](README.md) | 🇬🇧 English
 
@@ -136,7 +136,7 @@ truma_cooler:
 | C69 DZ | 69 l (24 l + 45 l) | 2     | `c69`    | ✅ tested      |
 | C96 DZ | 95 l (40 l + 55 l) | 2     | `c69`    | ✅ tested      |
 
-> **Models:** The **C44** (single zone) is fully supported. The dual-zone **C69** is included since v1.0.21 (`model: c69`) — both zones with their own setpoint and interior temperature, verified on real hardware (including compressor status). The dual-zone **C96 DZ** has been tested and works with `model: c69` ([#48](../../issues/48)). On the C69 **power is global** (there is no per-zone on/off): a single **master `power` switch** turns the whole box on/off, and the zone climates are **cool-only**, setting just each zone's target temperature. **Turbo is not implemented on the C69.** On the C44, turbo has been checked on real hardware since v1.0.34. For the other single-zone models `model: c44` is worth a try, but this is not confirmed. More models: see [**SNIFFING.en.md**](SNIFFING.en.md) and report your model via an [issue](../../issues/new/choose).
+> **Models:** The **C44** (single zone) is fully supported. The dual-zone **C69** is included since v1.0.21 (`model: c69`) — both zones with their own setpoint and interior temperature, verified on real hardware (including compressor status). The dual-zone **C96 DZ** has been tested and works with `model: c69` ([#48](https://github.com/havanti/esphome-truma/issues/48)). On the C69 **power is global** (there is no per-zone on/off): a single **master `power` switch** turns the whole box on/off, and the zone climates are **cool-only**, setting just each zone's target temperature. **Turbo is not implemented on the C69.** On the C44, turbo has been checked on real hardware since v1.0.34. For the other single-zone models `model: c44` is worth a try, but this is not confirmed. More models: see [**SNIFFING.en.md**](SNIFFING.en.md) and report your model via an [issue](https://github.com/havanti/esphome-truma/issues/new/choose).
 
 #### Features
 
@@ -155,7 +155,7 @@ truma_cooler:
 
 #### Requirements
 
-- **Microcontroller** with BLE — recommended: [ESP32-S3 DevKitC-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html)
+- **Microcontroller**: ESP32 with BLE, e.g. M5Stack Atom Lite (as in the examples)
 - **Framework**: ESP-IDF (mandatory for BLE Secure Connections / Bonding — Arduino is not supported)
 - **ESPHome** ≥ 2026.12.1
 - **MAC address** of the cooler — look up once via nRF Connect or the Truma app (unpair from app afterwards: only one BT connection allowed)
@@ -206,7 +206,7 @@ The example configuration drives this LED with two signals:
 - Shows whether the ESP is communicating at all, before WiFi or HA is available
 - Useful during initial setup and on-site troubleshooting
 
-**Note on the 90-second timeout:** The `CP_PLUS_CONNECTED` sensor reports `false` only 90 seconds after the last received LIN packet. If the CP Plus is physically disconnected, the LED therefore stays green for up to 90 seconds — this is the intended behaviour of the LIN bus protocol, designed to tolerate brief connection interruptions.
+**Note on the 90-second timeout:** The `CP_PLUS_CONNECTED` sensor reports `false` only 90 seconds after the last received LIN packet. If the CP Plus is physically disconnected, the LED therefore stays green for up to 90 seconds — the sensor is designed this way so that brief interruptions do not count as a disconnect.
 
 The implementation uses two ESPHome globals (`led_color`, `led_ticks`) and a 100 ms interval as LED driver, so that other intervals (alive indication) and switch actions (TX commands) can control the LED simply by setting these variables.
 
@@ -405,8 +405,6 @@ For the complete hardware setup — parts list, wiring diagram, step-by-step gui
 
 ➜ **[hardware/README.en.md](hardware/README.en.md)**
 
----
-
 ### Step 1: Choose the energy mix variant
 
 Choose the variant that matches your vehicle. The **E variants** (4E / 6E / DE) additionally support electric operation — the relevant entities (`HEATER_ELECTRICITY`, `ELECTRIC_POWER_LEVEL`) are already included in all heater examples.
@@ -432,7 +430,7 @@ The variant determines which ESPHome entities are enabled:
 
 | Feature | ESP32 | ESP32-S3 |
 |---|---|---|
-| Target chip | ESP32 (classic, rev ≥ 3) | ESP32-S3 |
+| Target chip | ESP32 (classic) | ESP32-S3 |
 | Board | `esp32dev` | `esp32-s3-devkitc-1` |
 | PSRAM | not used | OctalSPI PSRAM enabled (e.g. N8R8, 8 MB) |
 | BLE stack | in internal RAM | offloaded to PSRAM |
@@ -841,7 +839,7 @@ Please test it with your setup and let us know how it goes — whether everythin
 or you run into any issues. Feel free to open an [issue](https://github.com/havanti/esphome-truma/issues) with your findings,
 bug reports, or suggestions for improvement. Every report helps make this project better for everyone.
 
-Contributions are welcome. Please [open an issue](../../issues) before submitting a PR, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
+Contributions are welcome. Please [open an issue](https://github.com/havanti/esphome-truma/issues) before submitting a PR, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
 
 If the ongoing maintenance of this fork helps you (new features, fixes, docs and support all happen in my spare time), feel free to buy me a coffee: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. No obligation, a star ⭐ is just as appreciated.
 

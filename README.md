@@ -92,7 +92,7 @@ Lüftergeschwindigkeiten: Auto / Low / Medium / High, Night nur über den Select
 
 Temperaturbereich: 16–31 °C, Schrittweite 1 °C
 
-Davon getrennt ist die Klimaautomatik des CP Plus (AUTO bei ACC = ON im Servicemenü). Sie meldet der CP Plus in einem eigenen Frame (0x37). Der Aventa-Frame bleibt dabei auf Aus, deshalb zeigen die Klima-Entität und die Selects weiter „Off“. Ob AUTO am CP Plus läuft und mit welchem Soll, zeigen der Binärsensor `AIRCON_AUTO_ACTIVE` und der Sensor `AIRCON_AUTO_TARGET_TEMPERATURE`. Ausgewertet ist das anhand von Logs einer Aventa Compact Plus 2. Generation (Issue #28), nach dem Einschalten steht im Frame das Soll, nach dem Ausschalten 0, der Sensor zeigt dann „Unbekannt“. An dieser Aventa ist die Anzeige inzwischen bestätigt. Seit 1.0.46 lässt sich AUTO wieder aus HA setzen, über die Klima-Entität `AIRCON_AUTO` (Aus/Auto, Soll 18–25 °C) oder die Number `AIRCON_AUTO_TEMPERATURE` (unter 18 = AUTO aus). Das Format stammt aus Mitschnitten einer originalen iNet Box (Issue #32). Die Fassung aus 1.0.40 hatte ein falsches Format, der CP Plus hat sie abgelehnt. Das Setzen ist an derselben Aventa bestätigt (Issue #32). Im Aventa-Beispiel sind beide Entitäten auskommentiert.
+Davon getrennt ist die Klimaautomatik der CP Plus (AUTO bei ACC = ON im Servicemenü). Sie meldet die CP Plus in einem eigenen Frame (0x37). Der Aventa-Frame bleibt dabei auf Aus, deshalb zeigen die Klima-Entität und die Selects weiter „Off“. Ob AUTO an der CP Plus läuft und mit welchem Soll, zeigen der Binärsensor `AIRCON_AUTO_ACTIVE` und der Sensor `AIRCON_AUTO_TARGET_TEMPERATURE`. Ausgewertet ist das anhand von Logs einer Aventa Compact Plus 2. Generation (Issue #28), nach dem Einschalten steht im Frame das Soll, nach dem Ausschalten 0, der Sensor zeigt dann „Unbekannt“. An dieser Aventa ist die Anzeige inzwischen bestätigt. Seit 1.0.46 lässt sich AUTO wieder aus HA setzen, über die Klima-Entität `AIRCON_AUTO` (Aus/Auto, Soll 18–25 °C) oder die Number `AIRCON_AUTO_TEMPERATURE` (unter 18 = AUTO aus). Das Format stammt aus Mitschnitten einer originalen iNet Box (Issue #32). Die Fassung aus 1.0.40 hatte ein falsches Format, der CP Plus hat sie abgelehnt. Das Setzen ist an derselben Aventa bestätigt (Issue #32). Im Aventa-Beispiel sind beide Entitäten auskommentiert.
 
 Licht: Die Number `AIRCON_LIGHT` zeigt die Lichtstufe der Aventa (0 = aus, 1–5) und stellt sie ein, ausgewertet wird dafür Byte 6–7 des Aventa-Frames. Jeder Schreibbefehl an die Aventa schickt die zuletzt gemeldete Lichtstufe mit, bis 1.0.37 stand dort 0. Laut Rückmeldung aus Issue #28 funktioniert das Licht an einer Aventa der ersten Generation.
 
@@ -136,9 +136,9 @@ truma_cooler:
 | C69 DZ | 69 l (24 l + 45 l) | 2     | `c69`    | ✅ getestet      |
 | C96 DZ | 95 l (40 l + 55 l) | 2     | `c69`    | ✅ getestet      |
 
-> **Modelle:** Die **C44** (einzonig) ist vollständig unterstützt. Die zweizonige **C69** ist seit v1.0.21 dabei (`model: c69`) — beide Zonen mit eigener Solltemperatur und Ist-Temperatur, auf echter Hardware verifiziert (inkl. Kompressor-Status). Die zweizonige **C96 DZ** ist getestet und läuft ebenfalls mit `model: c69` ([#48](../../issues/48)). Bei der C69 ist die **Power global** (es gibt kein Ein/Aus je Zone): ein einzelner **Master-Schalter `power`** schaltet die ganze Box ein/aus, die Zonen-Climates sind **nur Kühlen** und setzen je Zone nur die Solltemperatur. **Turbo ist bei der C69 nicht implementiert.** An der C44 ist Turbo seit v1.0.34 an echter Hardware geprüft. Bei den übrigen Einzonen-Modellen ist `model: c44` einen Versuch wert, bestätigt ist das aber nicht. Weitere Modelle: siehe [**SNIFFING.md**](SNIFFING.md) und melde dein Modell per [Issue](../../issues/new/choose).
+> **Modelle:** Die **C44** (einzonig) ist vollständig unterstützt. Die zweizonige **C69** ist seit v1.0.21 dabei (`model: c69`) — beide Zonen mit eigener Solltemperatur und Ist-Temperatur, auf echter Hardware verifiziert (inkl. Kompressor-Status). Die zweizonige **C96 DZ** ist getestet und läuft ebenfalls mit `model: c69` ([#48](https://github.com/havanti/esphome-truma/issues/48)). Bei der C69 ist die **Power global** (es gibt kein Ein/Aus je Zone): ein einzelner **Master-Schalter `power`** schaltet die ganze Box ein/aus, die Zonen-Climates sind **nur Kühlen** und setzen je Zone nur die Solltemperatur. **Turbo ist bei der C69 nicht implementiert.** An der C44 ist Turbo seit v1.0.34 an echter Hardware geprüft. Bei den übrigen Einzonen-Modellen ist `model: c44` einen Versuch wert, bestätigt ist das aber nicht. Weitere Modelle: siehe [**SNIFFING.md**](SNIFFING.md) und das eigene Modell bitte per [Issue](https://github.com/havanti/esphome-truma/issues/new/choose) melden.
 
-#### Features
+#### Funktionen
 
 - **Klimasteuerung** — Ein/Aus und Solltemperatur (−22 °C bis +10 °C) direkt aus Home Assistant oder dem optionalen Web-Portal
 - **Turbo-Schalter** — Turbo-Modus ein/ausschalten (Gerät muss eingeschaltet sein); wird beim Einschalten automatisch zurückgesetzt
@@ -155,7 +155,7 @@ truma_cooler:
 
 #### Voraussetzungen
 
-- **Mikrocontroller** mit BLE — empfohlen: [ESP32-S3 DevKitC-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html)
+- **Mikrocontroller**: ESP32 mit BLE, z. B. M5Stack Atom Lite (wie in den Beispielen)
 - **Framework**: ESP-IDF (zwingend für BLE Secure Connections / Bonding — Arduino nicht unterstützt)
 - **ESPHome** ≥ 2026.12.1
 - **MAC-Adresse** der Kühlbox — einmalig via nRF Connect oder Truma App (aus App danach entfernen: nur eine BT-Verbindung möglich)
@@ -203,10 +203,10 @@ Die Beispielkonfiguration nutzt diese LED mit zwei Signalen:
 **Vorteile gegenüber einer reinen Home-Assistant-Anzeige:**
 
 - Sofortige visuelle Rückmeldung direkt am Gerät, ohne App oder Dashboard
-- Erkennbar ob der ESP überhaupt kommuniziert, bevor WiFi oder HA verfügbar ist
+- Erkennbar ob der ESP überhaupt kommuniziert, bevor WLAN oder HA verfügbar ist
 - Hilfreich bei der Erstinbetriebnahme und Fehlersuche vor Ort
 
-**Hinweis zum 90-Sekunden-Timeout:** Der `CP_PLUS_CONNECTED`-Sensor meldet `false` erst 90 Sekunden nach dem letzten empfangenen LIN-Paket. Wird das CP Plus physisch getrennt, bleibt die LED daher noch bis zu 90 Sekunden grün — das ist das designierte Verhalten des LIN-Bus-Protokolls, das kurze Verbindungsunterbrechungen tolerieren soll.
+**Hinweis zum 90-Sekunden-Timeout:** Der `CP_PLUS_CONNECTED`-Sensor meldet `false` erst 90 Sekunden nach dem letzten empfangenen LIN-Paket. Wird die CP Plus physisch getrennt, bleibt die LED daher noch bis zu 90 Sekunden grün — so ist der Sensor ausgelegt, damit kurze Unterbrechungen nicht gleich als Trennung gelten.
 
 Die Implementierung verwendet zwei ESPHome-Globals (`led_color`, `led_ticks`) und ein 100-ms-Intervall als LED-Treiber, sodass andere Intervalle (Alive-Anzeige) und Switch-Aktionen (TX-Kommandos) die LED durch einfaches Setzen dieser Variablen ansteuern können.
 
@@ -217,9 +217,9 @@ Die Implementierung verwendet zwei ESPHome-Globals (`led_color`, `led_ticks`) un
 
 Die Beispielkonfiguration enthält eine Reihe produktionserprobter Einstellungen, die im Basisbeispiel nicht enthalten sind:
 
-WiFi-Ausfallsicherheit — Ein 5-Minuten-Intervall prüft auf unterbrochene Verbindung und führt einen Soft-Reconnect durch (`wifi.disable` → Verzögerung → `wifi.enable`), ohne den ESP neu zu starten. `reboot_timeout` ist auf `0s` gesetzt, um unerwartete Neustarts während Heizzyklen zu verhindern.
+WLAN-Ausfallsicherheit — Ein 5-Minuten-Intervall prüft auf unterbrochene Verbindung und führt einen Soft-Reconnect durch (`wifi.disable` → Verzögerung → `wifi.enable`), ohne den ESP neu zu starten. `reboot_timeout` ist auf `0s` gesetzt, um unerwartete Neustarts während Heizzyklen zu verhindern.
 
-WiFi-HF-Optimierung — Die Sendeleistung ist auf `17 dB` festgelegt und der Energiesparmodus auf `light` (ESP32-S3) bzw. `none` (ESP32, Kühlbox) gesetzt, für eine zuverlässige Verbindung in einem Metallfahrzeugkörper.
+WLAN-HF-Optimierung — Die Sendeleistung ist auf `17 dB` festgelegt und der Energiesparmodus auf `light` (ESP32-S3) bzw. `none` (ESP32, Kühlbox) gesetzt, für eine zuverlässige Verbindung in einem Metallfahrzeugkörper.
 
 Systemdiagnose — Folgende Sensoren sind in Home Assistant immer verfügbar:
 
@@ -236,11 +236,11 @@ Optionale Web-UI — Ein lokaler Webserver auf Port 80 (ESPHome Web Server v3) m
 
 Template-Schalter — Fertige Ein/Aus-Schalter für die Raumheizung, den Wasserboiler und den integrierten Timer sind enthalten, was die Automatisierung und Dashboard-Integration vereinfacht.
 
-Timer im Dashboard — In den Heizungs-Beispielen lassen sich Start, Stopp, Raumtemperatur, Heizmodus und Warmwasser des Timers einstellen. Ist der Timer aktiv, gehen Änderungen sofort an das CP Plus. Die Werte kommen aus Home Assistant, am CP Plus geänderte Timer-Werte werden nicht zurückgelesen.
+Timer im Dashboard — In den Heizungs-Beispielen lassen sich Start, Stopp, Raumtemperatur, Heizmodus und Warmwasser des Timers einstellen. Ist der Timer aktiv, gehen Änderungen sofort an die CP Plus. Die Werte kommen aus Home Assistant, an der CP Plus geänderte Timer-Werte werden nicht zurückgelesen.
 
 Neustart-Schaltfläche — Eine Ein-Klick-ESP-Neustart-Schaltfläche ist in Home Assistant für die Fernwartung verfügbar.
 
-Busverkehr mitschneiden — esphome-truma liest den gesamten LIN-Bus mit, nicht nur die eigenen Frames. Wer sehen will, was das CP Plus sendet, etwa beim Umschalten der Umluft, hebt das Log-Level an:
+Busverkehr mitschneiden — esphome-truma liest den gesamten LIN-Bus mit, nicht nur die eigenen Frames. Wer sehen will, was die CP Plus sendet, etwa beim Umschalten der Umluft, hebt das Log-Level an:
 
 ```yaml
 logger:
@@ -251,7 +251,7 @@ truma_inetbox:
   observer_mode: true     # nur mithören, nichts auf den Bus senden
 ```
 
-`observer_mode: true` passt, wenn schon eine echte iNet Box am Bus hängt und der ESP nicht dazwischenfunken soll. Die Lüfterstufe steht in `PID 07`, Byte 0: `01` ist Eco, `02` ist High (an einer Combi D6E mitgeschnitten; mehr als Eco/High gibt das CP Plus dort nicht aus). VERBOSE ist sehr gesprächig, also nur zum Messen einschalten.
+`observer_mode: true` passt, wenn schon eine echte iNet Box am Bus hängt und der ESP nicht dazwischenfunken soll. Die Lüfterstufe steht in `PID 07`, Byte 0: `01` ist Eco, `02` ist High (an einer Combi D6E mitgeschnitten; mehr als Eco/High gibt die CP Plus dort nicht aus). VERBOSE ist sehr gesprächig, also nur zum Messen einschalten.
 
 </details>
 
@@ -405,8 +405,6 @@ Für den vollständigen Hardware-Aufbau — Teileliste, Verdrahtungsplan, Schrit
 
 ➜ **[hardware/README.md](hardware/README.md)**
 
----
-
 ### Schritt 1: Energiemix-Variante wählen
 
 Je nach Fahrzeugausstattung die passende Variante wählen. Die **E-Varianten** (4E / 6E / DE) unterstützen zusätzlich Elektrobetrieb — die entsprechenden Entitäten (`HEATER_ELECTRICITY`, `ELECTRIC_POWER_LEVEL`) sind in allen Heizungsbeispielen bereits enthalten.
@@ -424,7 +422,7 @@ Die Variante bestimmt, welche ESPHome-Entitäten aktiviert werden:
 |---|---|---|
 | Binary Sensor (Brennstoff) | `HEATER_GAS` | `HEATER_DIESEL` |
 | Energy-Mix-Select | `HEATER_ENERGY_MIX_GAS` | `HEATER_ENERGY_MIX_DIESEL` |
-| Diesel-„Entkokung" bzw. Rückstandsverbrennung (nur ESP32-S3) | nicht enthalten | enthalten |
+| Diesel-„Entkokung“ bzw. Rückstandsverbrennung (nur ESP32-S3) | nicht enthalten | enthalten |
 
 > Hinweis: Nur **eine** Energy-Mix-Select-Entität pro Konfiguration verwenden — entweder Gas oder Diesel, nicht beide gleichzeitig.
 
@@ -432,7 +430,7 @@ Die Variante bestimmt, welche ESPHome-Entitäten aktiviert werden:
 
 | Merkmal | ESP32 | ESP32-S3 |
 |---|---|---|
-| Ziel-Chip | ESP32 (klassisch, Rev ≥ 3) | ESP32-S3 |
+| Ziel-Chip | ESP32 (klassisch) | ESP32-S3 |
 | Board | `esp32dev` | `esp32-s3-devkitc-1` |
 | PSRAM | nicht verwendet | OctalSPI-PSRAM aktiviert (z. B. N8R8, 8 MB) |
 | BLE-Stack | im internen RAM | in PSRAM ausgelagert |
@@ -440,7 +438,7 @@ Die Variante bestimmt, welche ESPHome-Entitäten aktiviert werden:
 | LIN UART RX-Pin | GPIO16 | GPIO8 (vermeidet PSRAM-Pin-Konflikt) |
 | Mindest-Chip-Revision | optional (`CONFIG_ESP32_REV_MIN`, auskommentiert) | keine Einschränkung |
 | Onboard RGB-LED | nicht vorhanden | WS2812, GPIO38, LIN-Bus-Statusanzeige |
-| Diesel-„Entkokung" bzw. Rückstandsverbrennung | nicht enthalten | enthalten (nur Diesel-Variante) |
+| Diesel-„Entkokung“ bzw. Rückstandsverbrennung | nicht enthalten | enthalten (nur Diesel-Variante) |
 | Log-Level | `DEBUG` | `DEBUG` |
 
 ESP32-Variante verwenden, wenn ein Standard-ESP32 (WROOM-32, DevKit usw.) ohne PSRAM vorhanden ist.
@@ -576,7 +574,7 @@ Dieses Projekt enthält die folgenden ESPHome-Komponenten:
   - `observer_mode` (optional) nur mitlesen, nichts senden.
   - `cs_pin` (optional) wenn der Pin des LIN-Treiber-Chips verbunden ist.
   - `fault_pin` (optional) wenn der Pin des LIN-Treiber-Chips verbunden ist.
-  - `on_heater_message` (optional) [ESPHome-Trigger](https://esphome.io/automations/) wenn eine Nachricht vom CP Plus empfangen wird.
+  - `on_heater_message` (optional) [ESPHome-Trigger](https://esphome.io/automations/) wenn eine Nachricht von der CP Plus empfangen wird.
 
 Erfordert ESPHome 2026.12.1 oder höher.
 
@@ -608,7 +606,7 @@ Folgende `type`-Werte sind verfügbar:
 - `TIMER_ACTIVE`
 - `TIMER_ROOM`
 - `TIMER_WATER`
-- `AIRCON_AUTO_ACTIVE` — AUTO am CP Plus gewählt (Aventa)
+- `AIRCON_AUTO_ACTIVE` — AUTO an der CP Plus gewählt (Aventa)
 
 </details>
 
@@ -632,7 +630,7 @@ Folgende `type`-Werte sind verfügbar:
 - `ROOM`
 - `WATER`
 - `AIRCON` — Truma Aventa Gen 2
-- `AIRCON_AUTO` — AUTO am CP Plus, Aus/Auto und Soll (Aventa)
+- `AIRCON_AUTO` — AUTO an der CP Plus, Aus/Auto und Soll (Aventa)
 
 Über MQTT: Bei ausgeschalteter Heizung ist der Sollwert `nan`. Damit HA das versteht, unter `mqtt:` die Option
 `publish_nan_as_none: true` setzen.
@@ -658,7 +656,7 @@ Folgende `type`-Werte sind verfügbar:
 - `ELECTRIC_POWER_LEVEL`
 - `AIRCON_MANUAL_TEMPERATURE`
 - `AIRCON_LIGHT` — Lichtstufe Aventa, 0 = aus, 1–5
-- `AIRCON_AUTO_TEMPERATURE` — AUTO-Soll am CP Plus 18–25 °C, darunter AUTO aus (Aventa)
+- `AIRCON_AUTO_TEMPERATURE` — AUTO-Soll an der CP Plus 18–25 °C, darunter AUTO aus (Aventa)
 
 </details>
 
@@ -711,7 +709,7 @@ Folgende `type`-Werte sind verfügbar:
 - `PID22_BYTE0` (experimentell)
 - `PID22_BYTE1` (experimentell)
 - `VENT_MODE`
-- `AIRCON_AUTO_TARGET_TEMPERATURE` — AUTO-Soll vom CP Plus, „Unbekannt“ bei AUTO aus (Aventa)
+- `AIRCON_AUTO_TARGET_TEMPERATURE` — AUTO-Soll von der CP Plus, „Unbekannt“ bei AUTO aus (Aventa)
 
 `OPERATING_STATUS` gibt den Betriebszustand weiter, den die Heizung selbst meldet: 0 heißt aus,
 1 ist eine Warnung, 4 kommt beim Anlauf und beim Nachlauf. Die Werte darüber hängen vom Modell ab:
@@ -733,8 +731,8 @@ Experimentell und nur für die Combi 4: Die Sensoren `PID22_BYTE0` und `PID22_BY
 ersten beiden Bytes des LIN-Frames mit der PID 0x22 als Rohwert aus, der Binärsensor
 `HEATING_DEMAND` wertet Bit 7 von Byte 1 aus. In Mitschnitten einer Combi D6E kommt dieser Frame
 nicht vor, dort bleiben die Entitäten ohne Wert. Bei Tests an einer Combi 4 Gas (Issue #25) stand
-Byte 1 auf 0xD0 (208), solange die Heizung heizen soll, auf 0x50 (80), sobald die Temperatur
-erreicht ist, und auf 0x00 bei ausgeschalteter Heizung. Das passt zum Blinken der Anzeige am
+Byte 1 auf 0xD0 (208), solange die Heizung heizen soll. Mit erreichter Temperatur
+stand es auf 0x50 (80), bei ausgeschalteter Heizung auf 0x00. Das passt zum Blinken der Anzeige an der
 CP Plus. Der Brenner zündet erst einige Sekunden nach dem Wechsel auf 0xD0 und geht mit dem
 Wechsel auf 0x50 aus. Im reinen Boilerbetrieb (Eco, Hot, Boost) wird Bit 7 nicht gesetzt, auch wenn
 der Brenner kurz für das Wasser läuft. `HEATING_DEMAND` zeigt also die Heizanforderung,
@@ -752,7 +750,7 @@ Bus nicht vor, bleibt der Sensor ohne Wert. In den Mitschnitten einer Combi D6 E
 0x20 bis 0x22 ganz. Eine weitere Auswertung dieser PIDs ist nicht geplant.
 
 Nur für die Combi D: Der Binärsensor `HEATER_MAINS_POWER` zeigt, ob an der Heizung 230 V Landstrom
-anliegen. Ausgewertet wird Bit 1 von Byte 1 im LIN-Frame 0x16, den die Combi D an den CP Plus
+anliegen. Ausgewertet wird Bit 1 von Byte 1 im LIN-Frame 0x16, den die Combi D an die CP Plus
 schickt. Am Bus einer Combi D6E folgte das Bit dem Einstecken und Abziehen des Landstroms. Der Wert
 stimmt nur, solange Heizung oder Boiler laufen: Eine ausgeschaltete Combi wiederholt ihre letzte
 Meldung, der Sensor zeigt dann den alten Stand. Ob die Combi das Bit auch im reinen Dieselbetrieb
@@ -831,7 +829,7 @@ Statt Home Assistant Time funktioniert auch SNTP (so in den MQTT-Beispielen), GP
 
 ## Danksagungen
 
-Ein herzliches Dankeschön gilt **[Fabian Schmidt](https://github.com/Fabian-Schmidt)**, dessen herausragende Arbeit am originalen [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox)-Repository überhaupt erst alles möglich gemacht hat. Dieses Projekt ist ein Fork seiner Arbeit, und ohne sein Engagement und seine Fachkenntnis wäre nichts davon entstanden. Danke, Fabian!
+Ein herzliches Dankeschön gilt **[Fabian Schmidt](https://github.com/Fabian-Schmidt)**, dessen herausragende Arbeit am originalen [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox)-Repository überhaupt erst alles möglich gemacht hat. Dieses Projekt ist ein Fork seiner Arbeit. Ohne sein Engagement und seine Fachkenntnis wäre nichts davon entstanden. Danke, Fabian!
 
 Dieses Projekt baut außerdem auf der Vorarbeit des [WomoLIN-Projekts](https://github.com/muccc/WomoLIN) und [Daniel Fetts inetbox.py](https://github.com/danielfett/inetbox.py) sowie [mc0110s inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) auf — ihre Protokollforschung, Log-Dateien und Dokumentation waren von unschätzbarem Wert.
 
@@ -843,7 +841,7 @@ Wer diese Komponente ausprobiert, dessen Feedback ist sehr willkommen!
 
 Bitte mit dem eigenen Setup testen und mitteilen, wie es läuft — ob alles reibungslos funktioniert oder Probleme auftreten. Einfach ein [Issue](https://github.com/havanti/esphome-truma/issues) mit den Ergebnissen, Fehlerberichten oder Verbesserungsvorschlägen öffnen. Jeder Bericht hilft, dieses Projekt für alle besser zu machen.
 
-Beiträge sind willkommen. Bitte zuerst ein [Issue öffnen](../../issues), bevor du einen PR erstellst, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+Beiträge sind willkommen. Vor einem PR bitte zuerst ein [Issue öffnen](https://github.com/havanti/esphome-truma/issues), siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Wem die Weiterpflege dieses Forks hilft (neue Features, Fixes, Doku und Support laufen in meiner Freizeit), der darf mir gern einen Kaffee ausgeben: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. Kein Muss, ein Stern ⭐ freut genauso.
 
@@ -857,12 +855,12 @@ Die Komponente `uart` ist eine angepasste Kopie der gleichnamigen ESPHome-Kompon
 
 ## Markenhinweis
 
-TRUMA ist eine eingetragene Marke der Truma Gerätetechnik GmbH & Co. KG mit Sitz in Putzbrunn. Dieses Projekt ist eine unabhängige, von der Community getriebene Open-Source-Initiative und steht in keiner Verbindung zur Truma Gerätetechnik GmbH & Co. KG, wird von ihr weder empfohlen noch unterstützt. Die Verwendung des Namens „Truma" in diesem Repository dient ausschließlich der technischen Identifikation und Kompatibilitätsbeschreibung.
+TRUMA ist eine eingetragene Marke der Truma Gerätetechnik GmbH & Co. KG mit Sitz in Putzbrunn. Dieses Projekt ist eine unabhängige, von der Community getriebene Open-Source-Initiative und steht in keiner Verbindung zur Truma Gerätetechnik GmbH & Co. KG, wird von ihr weder empfohlen noch unterstützt. Die Verwendung des Namens „Truma“ in diesem Repository dient ausschließlich der technischen Identifikation und Kompatibilitätsbeschreibung.
 
 ## Haftungsausschluss
 
 Die Nutzung dieses Projekts erfolgt vollständig freiwillig und auf eigene Gefahr.
 
-Diese Software wird „wie besehen" ohne jegliche ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Die Autor(en) übernehmen keinerlei Haftung für Schäden an Personen, Eigentum, Fahrzeugen, Heizgeräten oder sonstigen Vermögenswerten, die durch die Nutzung, missbräuchliche Verwendung oder Nichtnutzbarkeit dieser Software oder der hierin enthaltenen Konfigurationen entstehen. Dies schließt unter anderem Schäden ein, die auf fehlerhafte Konfiguration, unerwartetes Geräteverhalten, Software-Fehler oder Hardware-Ausfälle zurückzuführen sind.
+Diese Software wird „wie besehen“ ohne jegliche ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Die Autor(en) übernehmen keinerlei Haftung für Schäden an Personen, Eigentum, Fahrzeugen, Heizgeräten oder sonstigen Vermögenswerten, die durch die Nutzung, missbräuchliche Verwendung oder Nichtnutzbarkeit dieser Software oder der hierin enthaltenen Konfigurationen entstehen. Dies schließt unter anderem Schäden ein, die auf fehlerhafte Konfiguration, unerwartetes Geräteverhalten, Software-Fehler oder Hardware-Ausfälle zurückzuführen sind.
 
 Vor der Nutzung einer Automatisierung, die ein Gas- oder Dieselheizgerät steuert, ist sicherzustellen, dass das betreffende Gerät vollständig verstanden wird und alle geltenden Sicherheitsvorschriften eingehalten werden. Neue Konfigurationen immer unter Aufsicht testen.
