@@ -8,10 +8,7 @@ Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistan
 > **Neu:** Wahlweise Home Assistant API oder MQTT. [Was passt zu wem?](#home-assistant-api-oder-mqtt--anbindung-wählen)
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/system-dark.de.svg">
-  <img src="img/system-light.de.svg" width="1000" alt="Home Assistant oder andere Systeme über API bzw. MQTT, der ESP32 spricht per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox und Reifendrucksensoren">
-</picture>
+  <img src="img/havanti.png" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
 </p>
 
 ## Unterstützte Geräte

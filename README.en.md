@@ -8,10 +8,7 @@ Truma heater, Aventa and Cooler in your campervan, in Home Assistant with an ESP
 > **New:** Home Assistant API or MQTT, your choice. [Which one fits?](#home-assistant-api-or-mqtt--choose-the-connection)
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/system-dark.svg">
-  <img src="img/system-light.svg" width="1000" alt="Home Assistant or other systems via API or MQTT, the ESP32 talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler and TPMS sensors">
-</picture>
+  <img src="img/havanti_en.png" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
 </p>
 
 ## Supported devices
