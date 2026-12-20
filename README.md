@@ -260,6 +260,25 @@ truma_inetbox:
 
 </details>
 
+<details>
+<summary><b>Ohne Home Assistant im Fahrzeug</b> · MQTT-Broker im Fahrzeug, zu Hause oder im Internet</summary>
+
+Im Fahrzeug braucht es weder Home Assistant noch ESPHome. ESPHome baut nur die Firmware, das geht
+auf jedem Rechner. Der ESP32 braucht danach nur ein WLAN und einen Broker, den er erreicht. Die
+Verbindung baut er selbst auf, im Fahrzeug muss dafür kein Port offen sein.
+
+Fehlt die Verbindung, läuft die Heizung mit den zuletzt gesetzten Werten weiter, neue Befehle kommen
+aber nicht an. Der ESP32 puffert keine Messwerte. Was während eines Funklochs anfällt, fehlt in der
+Auswertung, am Broker bleibt nur der letzte Wert stehen.
+
+| Broker | Hinweis |
+|---|---|
+| im Fahrzeug (z. B. Raspberry Pi) | alles bleibt lokal, auch ohne Internet |
+| zu Hause, per VPN erreichbar (z. B. WireGuard am Router) | ohne offene Ports, OTA funktioniert mit. Tunnel direkt vom ESP: [Fernzugriff per VPN](REMOTE_ACCESS.md) |
+| im Internet | nur mit TLS, sonst gehen Passwort und Werte im Klartext durchs Netz |
+
+</details>
+
 ### Home Assistant API oder MQTT — Anbindung wählen
 
 > **Neu:** Die Komponenten `truma_inetbox` und `truma_cooler` laufen wahlweise über die native ESPHome-API oder über MQTT. Am Code ändert sich dabei nichts, die Wahl steckt allein in der YAML. Am Prüfaufbau getestet (ESP32-S3, ESPHome 2026.11.3, Mosquitto), mit angeschlossener CP Plus noch nicht bestätigt.
@@ -361,25 +380,6 @@ truma/climate/room/mode/command
 ```
 
 Alle Topics live mitlesen: `mosquitto_sub -h <broker> -u <benutzer> -P <passwort> -v -t 'truma/#'`
-
-</details>
-
-<details>
-<summary><b>Ohne Home Assistant im Fahrzeug</b></summary>
-
-Im Fahrzeug braucht es weder Home Assistant noch ESPHome. ESPHome baut nur die Firmware, das geht
-auf jedem Rechner. Der ESP32 braucht danach nur ein WLAN und einen Broker, den er erreicht. Die
-Verbindung baut er selbst auf, im Fahrzeug muss dafür kein Port offen sein.
-
-Fehlt die Verbindung, läuft die Heizung mit den zuletzt gesetzten Werten weiter, neue Befehle kommen
-aber nicht an. Der ESP32 puffert keine Messwerte. Was während eines Funklochs anfällt, fehlt in der
-Auswertung, am Broker bleibt nur der letzte Wert stehen.
-
-| Broker | Hinweis |
-|---|---|
-| im Fahrzeug (z. B. Raspberry Pi) | alles bleibt lokal, auch ohne Internet |
-| zu Hause, per VPN erreichbar (z. B. WireGuard am Router) | ohne offene Ports, OTA funktioniert mit |
-| im Internet | nur mit TLS, sonst gehen Passwort und Werte im Klartext durchs Netz |
 
 </details>
 

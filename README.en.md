@@ -260,6 +260,25 @@ Use `observer_mode: true` when a real iNet box is already on the bus and the ESP
 
 </details>
 
+<details>
+<summary><b>Without Home Assistant in the vehicle</b> · MQTT broker in the vehicle, at home or on the internet</summary>
+
+The vehicle needs neither Home Assistant nor ESPHome. ESPHome only builds the firmware, which works
+on any computer. After that the ESP32 only needs a Wi-Fi network and a broker it can reach. It opens
+the connection itself, so no port has to be open in the vehicle.
+
+If the connection drops, the heater keeps running with the last values set, but new commands do not
+get through. The ESP32 does not buffer readings. Whatever happens during a dead spot is missing from
+the analysis, the broker only keeps the last value.
+
+| Broker | Note |
+|---|---|
+| in the vehicle (e.g. Raspberry Pi) | everything stays local, even without internet |
+| at home, reachable via VPN (e.g. WireGuard on the router) | no open ports, OTA works too. Tunnel straight from the ESP: [Remote access via VPN](REMOTE_ACCESS.en.md) |
+| on the internet | only with TLS, otherwise password and values travel in plain text |
+
+</details>
+
 ### Home Assistant API or MQTT — choose the connection
 
 > **New:** The components `truma_inetbox` and `truma_cooler` run either over the native ESPHome API or over MQTT. The code stays the same, the choice is made in the YAML only. Tested on the bench (ESP32-S3, ESPHome 2026.11.3, Mosquitto), not yet confirmed with a CP Plus attached.
@@ -361,25 +380,6 @@ truma/climate/room/mode/command
 ```
 
 Watch all topics live: `mosquitto_sub -h <broker> -u <user> -P <password> -v -t 'truma/#'`
-
-</details>
-
-<details>
-<summary><b>Without Home Assistant in the vehicle</b></summary>
-
-The vehicle needs neither Home Assistant nor ESPHome. ESPHome only builds the firmware, which works
-on any computer. After that the ESP32 only needs a Wi-Fi network and a broker it can reach. It opens
-the connection itself, so no port has to be open in the vehicle.
-
-If the connection drops, the heater keeps running with the last values set, but new commands do not
-get through. The ESP32 does not buffer readings. Whatever happens during a dead spot is missing from
-the analysis, the broker only keeps the last value.
-
-| Broker | Note |
-|---|---|
-| in the vehicle (e.g. Raspberry Pi) | everything stays local, even without internet |
-| at home, reachable via VPN (e.g. WireGuard on the router) | no open ports, OTA works too |
-| on the internet | only with TLS, otherwise password and values travel in plain text |
 
 </details>
 
