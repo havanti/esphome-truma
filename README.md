@@ -7,7 +7,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" height="36" alt="License: GPL v3"></a>
 </p>
 
-**Truma-Heizung, Aventa, Kühlbox und mehr im Wohnmobil mit einem ESP32 an den Home Assistant anbinden.**
+**Truma-Heizung, Aventa, Kühlbox und mehr vom Handy aus steuern**<br>
+mit einem ESP32 im Wohnmobil, über Home Assistant oder MQTT.
 
 > [!TIP]
 > ### ☕ Unterstützung
