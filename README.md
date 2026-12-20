@@ -6,6 +6,9 @@ Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistan
 
 > [!IMPORTANT]
 > **Neu:** Wahlweise Home Assistant API oder MQTT. [Was passt zu wem?](#home-assistant-api-oder-mqtt--anbindung-wählen)
+>
+> **Neu ab 1.0.56:** Die Heizung läuft auch mit der `uart` von ESPHome, für den ESP32-S3 künftig der Standard.
+> [So wird umgestellt](#uart-von-esphome-optional-ab-1056)
 
 <p align="center">
   <img src="img/havanti.png" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
@@ -558,7 +561,40 @@ sensor:
 > seriellen Anschlüsse des ESP, nicht nur für den LIN-Bus. Sie ist auf die Heizung zugeschnitten und kann weniger als das
 > Original. Wer neben der Heizung ein weiteres serielles Gerät am selben ESP betreibt, kann deshalb Probleme beim Bauen
 > bekommen. `gps` lässt sich ab 1.0.53 bauen (Issue #43), `modbus` funktioniert nicht. Bei anderen Geräten kann das
-> Bauen scheitern.
+> Bauen scheitern. Das gilt nur mit `components: [truma_inetbox, uart]`, ab 1.0.56 geht es auch ohne, siehe nächster
+> Abschnitt.
+
+### `uart` von ESPHome (optional, ab 1.0.56)
+
+Bisher bringt dieses Repo eine eigene, angepasste `uart` mit. Sie muss bei Änderungen in ESPHome jedes Mal nachgezogen
+werden und kann weniger als das Original (siehe Hinweis oben). Damit die Komponente mit ESPHome kompatibel bleibt,
+läuft `truma_inetbox` ab 1.0.56 auch mit der unveränderten `uart` von ESPHome.
+
+Zum Umstellen in `external_components` nur noch `truma_inetbox` laden. Der Block `uart:` bleibt, wie er ist:
+
+```yaml
+external_components:
+  - source:
+      type: git
+      url: https://github.com/havanti/esphome-truma
+    components: [truma_inetbox]   # ohne uart: es gilt die uart von ESPHome
+    refresh: always
+
+uart:
+  - id: lin_uart_bus
+    tx_pin: GPIO18   # ESP32-S3 (klassischer ESP32: 17)
+    rx_pin: GPIO8    # ESP32-S3 (klassischer ESP32: 16)
+    baud_rate: 9600
+    data_bits: 8
+    parity: NONE
+    stop_bits: 2
+```
+
+Weitere serielle Geräte am selben ESP nutzen dann ebenfalls die normale `uart` von ESPHome. Getestet ist das mit
+ESP32-S3 und CP Plus, am klassischen ESP32 noch nicht. Für den ESP32-S3 soll es der Standard werden: In einer der
+nächsten Versionen werden die S3-Beispiele so umgestellt. Wer weiter `components: [truma_inetbox, uart]` einträgt,
+merkt keinen Unterschied. Gibt es mit der `uart` von ESPHome Probleme, `uart` wieder in die Liste aufnehmen, dann ist
+alles wie vorher. Rückmeldungen bitte als Issue.
 
 ## ESPHome-Komponenten
 

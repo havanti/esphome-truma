@@ -44,6 +44,10 @@ class LinBusListener : public PollingComponent, public uart::UARTDevice {
   void dump_config() override;
   void setup() override;
   void update() override;
+#ifdef USE_ESP32_FRAMEWORK_ESP_IDF
+  // Stops the UART task before the uart component deletes the driver (and with it the event queue) on shutdown.
+  void on_shutdown() override;
+#endif  // USE_ESP32_FRAMEWORK_ESP_IDF
 
   void set_lin_checksum(LIN_CHECKSUM val) { this->lin_checksum_ = val; }
   void set_cs_pin(GPIOPin *pin) { this->cs_pin_ = pin; }
@@ -142,6 +146,7 @@ class LinBusListener : public PollingComponent, public uart::UARTDevice {
 #endif  // USE_ESP32
 #ifdef USE_ESP32_FRAMEWORK_ESP_IDF
   TaskHandle_t uartEventTaskHandle_{nullptr};
+  QueueHandle_t uart_event_queue_{nullptr};  // own driver event queue, the stock uart installs the driver without one
   static void uartEventTask_(void *args);
 #endif  // USE_ESP32_FRAMEWORK_ESP_IDF
 };

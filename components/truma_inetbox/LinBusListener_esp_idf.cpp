@@ -4,16 +4,27 @@
 #include "soc/uart_reg.h"
 #ifdef CUSTOM_ESPHOME_UART
 #include "esphome/components/uart/truma_uart_component_esp_idf.h"
-#endif // CUSTOM_ESPHOME_UART
+#endif  // CUSTOM_ESPHOME_UART
 #include "esphome/components/uart/uart_component_esp_idf.h"
 
 namespace esphome {
 namespace truma_inetbox {
 
 #ifdef CUSTOM_ESPHOME_UART
+// The uart component of this repository installs the driver with an event queue and hands it out.
 using EsphomeUart = uart::truma_IDFUARTComponent;
 #else
 using EsphomeUart = uart::IDFUARTComponent;
+#endif  // CUSTOM_ESPHOME_UART
+
+#ifndef CUSTOM_ESPHOME_UART
+// The stock uart keeps its pins in protected members. Reading them needs this accessor; if ESPHome renames them the build fails.
+struct StockUartPins : public uart::UARTComponent {
+  static int tx(uart::UARTComponent *c) { auto p = c->*(&StockUartPins::tx_pin_); return p != nullptr ? p->get_pin() : -1; }
+  static int rx(uart::UARTComponent *c) { auto p = c->*(&StockUartPins::rx_pin_); return p != nullptr ? p->get_pin() : -1; }
+  static bool tx_inverted(uart::UARTComponent *c) { auto p = c->*(&StockUartPins::tx_pin_); return p != nullptr && p->is_inverted(); }
+  static bool rx_inverted(uart::UARTComponent *c) { auto p = c->*(&StockUartPins::rx_pin_); return p != nullptr && p->is_inverted(); }
+};
 #endif  // CUSTOM_ESPHOME_UART
 
 static const char *const TAG = "truma_inetbox.LinBusListener";
@@ -36,12 +47,56 @@ static constexpr uint8_t UART_RX_TIMEOUT_THRESH = 10;
 static constexpr uint8_t UART_TXFIFO_EMPTY_THRESH = 10;  // UART_EMPTY_THRESH_DEFAULT
 // How long uartEventTask_ waits for the UART driver's event queue before giving up.
 static constexpr uint32_t UART_QUEUE_WAIT_MAX_MS = 5000;
+static constexpr int UART_EVENT_QUEUE_SIZE = 20;
 
 void LinBusListener::setup_framework() {
   // uartSetFastReading
   auto uartComp = static_cast<EsphomeUart *>(this->parent_);
 
   auto uart_num = uartComp->get_hw_serial_number();
+
+  esp_err_t err = ESP_OK;
+#ifndef CUSTOM_ESPHOME_UART
+  // The stock ESPHome uart installs the driver without an event queue, but BREAK detection needs one. Install the driver
+  // again with a queue. The reinstall resets the UART peripheral and drops the pin routing, so the line settings and the
+  // pins are applied again from the uart component's configuration.
+  err = uart_driver_delete((uart_port_t) uart_num);
+  if (err == ESP_OK) {
+    err = uart_driver_install((uart_port_t) uart_num, uartComp->get_rx_buffer_size(), 0, UART_EVENT_QUEUE_SIZE,
+                              &this->uart_event_queue_, 0);
+  }
+  if (err == ESP_OK) {
+    uart_config_t line = {};
+    line.baud_rate = uartComp->get_baud_rate();
+    line.data_bits = (uart_word_length_t) (uartComp->get_data_bits() - 5);  // UART_DATA_5_BITS = 0
+    line.parity = uartComp->get_parity() == uart::UART_CONFIG_PARITY_NONE   ? UART_PARITY_DISABLE
+                  : uartComp->get_parity() == uart::UART_CONFIG_PARITY_EVEN ? UART_PARITY_EVEN
+                                                                            : UART_PARITY_ODD;
+    line.stop_bits = uartComp->get_stop_bits() == 2 ? UART_STOP_BITS_2 : UART_STOP_BITS_1;
+    line.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
+    line.source_clk = UART_SCLK_DEFAULT;
+    err = uart_param_config((uart_port_t) uart_num, &line);
+  }
+  if (err == ESP_OK) {
+    err = uart_set_pin((uart_port_t) uart_num, StockUartPins::tx(uartComp), StockUartPins::rx(uartComp),
+                       UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+  }
+  if (err == ESP_OK) {
+    uint32_t invert = UART_SIGNAL_INV_DISABLE;
+    if (StockUartPins::tx_inverted(uartComp))
+      invert |= UART_SIGNAL_TXD_INV;
+    if (StockUartPins::rx_inverted(uartComp))
+      invert |= UART_SIGNAL_RXD_INV;
+    if (invert != UART_SIGNAL_INV_DISABLE)
+      err = uart_set_line_inverse((uart_port_t) uart_num, invert);
+  }
+  if (err != ESP_OK) {
+    ESP_LOGE(TAG, " -- UART%d reinstall with event queue failed: %s", uart_num, esp_err_to_name(err));
+    this->mark_failed();
+    return;
+  }
+
+#endif  // CUSTOM_ESPHOME_UART
 
   // Tweak the fifo settings so data is available as soon as the first byte is received.
   // If not it will wait either until fifo is filled or a certain time has passed.
@@ -52,7 +107,7 @@ void LinBusListener::setup_framework() {
   uart_intr.rxfifo_full_thresh = UART_RXFIFO_FULL_THRESH;
   uart_intr.rx_timeout_thresh = UART_RX_TIMEOUT_THRESH;
   uart_intr.txfifo_empty_intr_thresh = UART_TXFIFO_EMPTY_THRESH;
-  esp_err_t err = uart_intr_config((uart_port_t) uart_num, &uart_intr);
+  err = uart_intr_config((uart_port_t) uart_num, &uart_intr);
   if (err != ESP_OK) {
     ESP_LOGE(TAG, " -- UART%d interrupt config failed: %s", uart_num, esp_err_to_name(err));
   }
@@ -85,11 +140,25 @@ void LinBusListener::setup_framework() {
   }
 }
 
+void LinBusListener::on_shutdown() {
+#ifndef CUSTOM_ESPHOME_UART
+  // The stock uart's on_shutdown() runs after this one (reverse setup order) and deletes the driver with its queue.
+  if (this->uartEventTaskHandle_ != nullptr) {
+    vTaskDelete(this->uartEventTaskHandle_);
+    this->uartEventTaskHandle_ = nullptr;
+  }
+#endif  // CUSTOM_ESPHOME_UART
+}
+
 void LinBusListener::uartEventTask_(void *args) {
   LinBusListener *instance = (LinBusListener *) args;
   auto uartComp = static_cast<EsphomeUart *>(instance->parent_);
   auto uart_num = uartComp->get_hw_serial_number();
+#ifdef CUSTOM_ESPHOME_UART
   auto uartEventQueue = uartComp->get_uart_event_queue();
+#else
+  auto uartEventQueue = &instance->uart_event_queue_;
+#endif  // CUSTOM_ESPHOME_UART
   // Wait for UART event queue to be initialized.
   // On dual-core ESP32 the task may start on core 0 before core 1 has finished
   // calling uart_driver_install(), leaving the queue handle momentarily NULL.

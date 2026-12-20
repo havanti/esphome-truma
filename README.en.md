@@ -6,6 +6,9 @@ Truma heater, Aventa and Cooler in your campervan, in Home Assistant with an ESP
 
 > [!IMPORTANT]
 > **New:** Home Assistant API or MQTT, your choice. [Which one fits?](#home-assistant-api-or-mqtt--choose-the-connection)
+>
+> **New in 1.0.56:** The heater also runs with ESPHome's own `uart`, the future default on the ESP32-S3.
+> [How to switch](#esphomes-uart-optional-since-1056)
 
 <p align="center">
   <img src="img/havanti_en.png" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
@@ -555,7 +558,40 @@ sensor:
 > **Other serial devices on the same ESP:** The `uart` component from this repo replaces the one from ESPHome for all
 > serial ports of the ESP, not only for the LIN bus. It is tailored to the heater and can do less than the original. If
 > you run another serial device on the same ESP next to the heater, you can therefore run into build problems. `gps`
-> builds since 1.0.53 (issue #43), `modbus` does not work. Other devices may fail to build.
+> builds since 1.0.53 (issue #43), `modbus` does not work. Other devices may fail to build. This only applies with
+> `components: [truma_inetbox, uart]`; since 1.0.56 it also works without, see the next section.
+
+### ESPHome's `uart` (optional, since 1.0.56)
+
+So far this repo ships its own, adapted `uart`. It has to be updated whenever ESPHome changes, and it can do less than
+the original (see the note above). To keep the component compatible with ESPHome, `truma_inetbox` also runs with the
+unchanged `uart` from ESPHome since 1.0.56.
+
+To switch, load only `truma_inetbox` in `external_components`. The `uart:` block stays as it is:
+
+```yaml
+external_components:
+  - source:
+      type: git
+      url: https://github.com/havanti/esphome-truma
+    components: [truma_inetbox]   # without uart: ESPHome's uart is used
+    refresh: always
+
+uart:
+  - id: lin_uart_bus
+    tx_pin: GPIO18   # ESP32-S3 (classic ESP32: 17)
+    rx_pin: GPIO8    # ESP32-S3 (classic ESP32: 16)
+    baud_rate: 9600
+    data_bits: 8
+    parity: NONE
+    stop_bits: 2
+```
+
+Other serial devices on the same ESP then also use ESPHome's regular `uart`. This is tested with an ESP32-S3 and a
+CP Plus, not yet on the classic ESP32. For the ESP32-S3 it is meant to become the default: one of the next releases
+will switch the S3 examples over. If you keep `components: [truma_inetbox, uart]`, nothing changes for you. If you run
+into problems with ESPHome's `uart`, add `uart` back to the list and everything is as before. Please report your
+results in an issue.
 
 ## ESPHome components
 
