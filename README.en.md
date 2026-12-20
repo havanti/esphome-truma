@@ -4,7 +4,7 @@ Truma heater, Aventa and Cooler in your campervan, in Home Assistant with an ESP
 
 **ESPHome** ≥ 2026.12.1 · [Releases](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Troubleshooting](TROUBLESHOOTING.en.md) · [🇩🇪 Deutsch](README.md) | 🇬🇧 English
 
-> [!IMPORTANT]
+> [!CAUTION]
 > **New:** Home Assistant API or MQTT, your choice. [Which one fits?](#home-assistant-api-or-mqtt--choose-the-connection)
 >
 > **New in 1.0.56:** The heater also runs with ESPHome's own `uart`, the future default on the ESP32-S3.
