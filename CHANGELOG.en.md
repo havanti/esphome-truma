@@ -15,6 +15,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.0.56: ESPHome's `uart` on the classic ESP32
 - MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
 - 1.0.55: commands in quick succession, more than three devices, cooler target without connection
 - 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
@@ -34,6 +35,13 @@ Tested against:
 
 ---
 
+
+## [1.0.56] — 2026-12-20 — ESPHome's `uart` optional
+
+### Changed
+- `truma_inetbox`: For compatibility with ESPHome, it can run with ESPHome's own `uart`; drop `uart` from
+  `components:` (README, "ESPHome's uart"). Tested with an ESP32-S3 and a CP Plus, meant to become the default on the
+  S3. With `components: [truma_inetbox, uart]` everything stays as before.
 
 ## [1.0.55] — 2026-12-14 — Commands no longer get lost
 
