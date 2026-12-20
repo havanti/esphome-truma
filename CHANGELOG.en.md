@@ -23,6 +23,7 @@ Tested against:
 
 ### Confirmed by users
 
+- 1.1.0: ESP32-S3 with ESPHome's `uart`, LIN and GPS together (issue #52)
 - 1.0.53: `gps` together with the custom `uart` (issue #43)
 - MQTT: `nan` target of a switched-off heater, from ESPHome 2026.11.0 on with `publish_nan_as_none: true`
   (PR #40, see README, Climate)

@@ -23,6 +23,7 @@ Getestet mit:
 
 ### Von Nutzern bestätigt
 
+- 1.1.0: ESP32-S3 mit der `uart` von ESPHome, LIN und GPS zusammen (Issue #52)
 - 1.0.53: `gps` zusammen mit der eigenen `uart` (Issue #43)
 - MQTT: Sollwert `nan` der ausgeschalteten Heizung, ab ESPHome 2026.11.0 mit `publish_nan_as_none: true`
   (PR #40, siehe README, Climate)
