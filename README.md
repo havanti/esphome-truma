@@ -1,8 +1,10 @@
 # <img src="img/logo.svg" width="48" align="top" alt=""> esphome-truma
 
+[![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
+
 Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistant.
 
-**ESPHome** ≥ 2026.12.1 · [Versionen](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Fehlersuche](TROUBLESHOOTING.md) · 🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
+[Fehlersuche](TROUBLESHOOTING.md) · 🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
 
 > 🔴 **Hinweis**
 >
