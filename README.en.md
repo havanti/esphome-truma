@@ -7,7 +7,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" height="36" alt="License: GPL v3"></a>
 </p>
 
-**Truma heater, Aventa and Cooler and more in your campervan, in Home Assistant with an ESP32.**
+**Connect the Truma heater, Aventa, cooler and more in your campervan to Home Assistant with an ESP32.**
 
 > [!TIP]
 > ### ☕ Support
