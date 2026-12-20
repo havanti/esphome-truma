@@ -4,7 +4,8 @@ Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistan
 
 **ESPHome** ≥ 2026.12.1 · [Versionen](https://github.com/havanti/esphome-truma/releases) · [GPL-3.0](LICENSE) · [Fehlersuche](TROUBLESHOOTING.md) · 🇩🇪 Deutsch | [🇬🇧 English](README.en.md)
 
-> [!CAUTION]
+> 🔴 **Hinweis**
+>
 > **Neu:** Wahlweise Home Assistant API oder MQTT. [Was passt zu wem?](#home-assistant-api-oder-mqtt--anbindung-wählen)
 >
 > **Neu ab 1.0.56:** Die Heizung läuft auch mit der `uart` von ESPHome, für den ESP32-S3 künftig der Standard.
