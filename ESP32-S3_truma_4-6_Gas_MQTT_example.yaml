@@ -17,7 +17,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/havanti/esphome-truma
-    components: [truma_inetbox, uart]
+    components: [truma_inetbox]   # uses ESPHome's own uart; [truma_inetbox, uart] for the bundled one
     refresh: always
 
 esp32:

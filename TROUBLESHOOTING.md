@@ -32,6 +32,7 @@ esphome logs <config>.yaml
 | CP Plus zeigt die iNet Box nie „grün" / verbindet nicht | Checksum, fehlender Slave-Slot oder Verdrahtung | [1](#1-cp-plus-verbindet-nicht-nie-grün) |
 | Log voller `Cannot update Truma`-Warnungen | UART/LIN-Bus tot | [2](#2-cannot-update-truma--uart-marked-failed) |
 | `Component uart marked FAILED` beim Start | Bug in Versionen < 1.0.23 | [2](#2-cannot-update-truma--uart-marked-failed) |
+| `reinstall with event queue failed` beim Start | `uart` von ESPHome: UART-Treiber nicht neu installiert | [2](#2-cannot-update-truma--uart-marked-failed) |
 | Boot-Schleife mit `flash read err, 1000` | Warm-Reset-Artefakt, kein Hardware-Defekt | [3](#3-boot-schleife-mit-flash-read-err-1000) |
 | Crash-Schleife beim Start (esp32dev-Config) | ESP32-PICO-D4: GPIO16/17 sind Flash-Pins | [4](#4-esp32-pico-d4-gpio1617-nicht-nutzbar) |
 | Home Assistant verliert die Verbindung / `aioesphomeapi`-Fehler | Entity-Namenskollision | [5](#5-entity-namenskollision-api-absturz) |
@@ -80,6 +81,7 @@ Dauerhafte `Cannot update Truma`-Warnungen bedeuten: Die App-Logik läuft, aber 
 
 - **Versionen vor 1.0.23:** Bug — die UART-Konfiguration wurde uninitialisiert angelegt; je nach Build schlug `uart_param_config()` fehl und die UART-Komponente wurde beim Start `marked FAILED`. Das Verhalten war build-abhängig (identischer Code konnte in einem Build laufen, im nächsten nicht). **Fix: auf ≥ 1.0.23 aktualisieren.**
 - Der eigentliche Fehlergrund (`uart_param_config failed: ...`) steht **nur im seriellen Boot-Log** — siehe [Grundregel](#grundregel-immer-zuerst-das-serielle-debug-log).
+- **Mit der `uart` von ESPHome** (`components: [truma_inetbox]`, Standard in den S3-Beispielen ab 1.1.0): Kann `truma_inetbox` den UART-Treiber nicht mit Event-Queue neu installieren, steht im seriellen Log `UART… reinstall with event queue failed` und `truma_inetbox` wird `marked FAILED`. Abhilfe: `uart` wieder in die Liste aufnehmen (`components: [truma_inetbox, uart]`) und ein Issue mit dem seriellen Log öffnen.
 - `setup() finished successfully!` im Log schließt einen toten UART **nicht** aus.
 
 ---

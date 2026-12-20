@@ -32,6 +32,7 @@ esphome logs <config>.yaml
 | CP Plus never shows the iNet Box as "green" / does not connect | Checksum, missing slave slot, or wiring | [1](#1-cp-plus-does-not-connect-never-green) |
 | Log full of `Cannot update Truma` warnings | UART/LIN bus dead | [2](#2-cannot-update-truma--uart-marked-failed) |
 | `Component uart marked FAILED` at startup | Bug in versions < 1.0.23 | [2](#2-cannot-update-truma--uart-marked-failed) |
+| `reinstall with event queue failed` at startup | ESPHome's `uart`: UART driver not reinstalled | [2](#2-cannot-update-truma--uart-marked-failed) |
 | Boot loop with `flash read err, 1000` | Warm-reset artifact, not a hardware defect | [3](#3-boot-loop-with-flash-read-err-1000) |
 | Crash loop at startup (esp32dev config) | ESP32-PICO-D4: GPIO16/17 are flash pins | [4](#4-esp32-pico-d4-gpio1617-not-usable) |
 | Home Assistant loses the connection / `aioesphomeapi` errors | Entity name collision | [5](#5-entity-name-collision-api-crash) |
@@ -80,6 +81,7 @@ Persistent `Cannot update Truma` warnings mean: the app logic is running, but th
 
 - **Versions before 1.0.23:** bug — the UART configuration struct was created uninitialized; depending on the build, `uart_param_config()` failed and the UART component was `marked FAILED` at startup. The behavior was build-dependent (identical code could work in one build and fail in the next). **Fix: update to ≥ 1.0.23.**
 - The actual error reason (`uart_param_config failed: ...`) appears **only in the serial boot log** — see the [golden rule](#golden-rule-always-start-with-a-serial-debug-log).
+- **With ESPHome's `uart`** (`components: [truma_inetbox]`, default in the S3 examples since 1.1.0): if `truma_inetbox` cannot reinstall the UART driver with an event queue, the serial log shows `UART… reinstall with event queue failed` and `truma_inetbox` is `marked FAILED`. Fix: add `uart` back to the list (`components: [truma_inetbox, uart]`) and open an issue with the serial log.
 - `setup() finished successfully!` in the log does **not** rule out a dead UART.
 
 ---

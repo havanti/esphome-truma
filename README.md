@@ -8,8 +8,8 @@ Truma-Heizung, Aventa und Kühlbox im Wohnmobil mit einem ESP32 in Home Assistan
 >
 > **Neu:** Wahlweise Home Assistant API oder MQTT. [Was passt zu wem?](#home-assistant-api-oder-mqtt--anbindung-wählen)
 >
-> **Neu ab 1.0.56:** Die Heizung läuft auch mit der `uart` von ESPHome, für den ESP32-S3 künftig der Standard.
-> [So wird umgestellt](#uart-von-esphome-optional-ab-1056)
+> **Neu ab 1.1.0:** Die ESP32-S3-Beispiele nutzen die `uart` von ESPHome. Bestehende Konfigurationen laufen unverändert
+> weiter. [Was das bedeutet](#uart-von-esphome-optional-ab-1056)
 
 <p align="center">
   <img src="img/havanti.png" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
@@ -592,8 +592,8 @@ uart:
 ```
 
 Weitere serielle Geräte am selben ESP nutzen dann ebenfalls die normale `uart` von ESPHome. Getestet ist das mit
-ESP32-S3 und CP Plus, am klassischen ESP32 noch nicht. Für den ESP32-S3 soll es der Standard werden: In einer der
-nächsten Versionen werden die S3-Beispiele so umgestellt. Wer weiter `components: [truma_inetbox, uart]` einträgt,
+ESP32-S3 und CP Plus, am klassischen ESP32 noch nicht. Seit 1.1.0 nutzen die S3-Beispiele die `uart` von ESPHome,
+die Beispiele für den klassischen ESP32 weiter die eigene. Wer weiter `components: [truma_inetbox, uart]` einträgt,
 merkt keinen Unterschied. Gibt es mit der `uart` von ESPHome Probleme, `uart` wieder in die Liste aufnehmen, dann ist
 alles wie vorher. Rückmeldungen bitte als Issue.
 
