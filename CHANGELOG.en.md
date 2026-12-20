@@ -21,8 +21,9 @@ Tested against:
 - 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
 - 1.0.51 and 1.0.52: fixes to the climate automatic, rounded target for `AIRCON` (Aventa)
 
-### Confirmed by users
+### Confirmed (by users)
 
+- 1.1.1: Remote access via VPN with API and MQTT, ESP32-S3 over mobile data
 - 1.1.0: ESP32-S3 with ESPHome's `uart`, LIN and GPS together (issue #52)
 - 1.0.53: `gps` together with the custom `uart` (issue #43)
 - MQTT: `nan` target of a switched-off heater, from ESPHome 2026.11.0 on with `publish_nan_as_none: true`
@@ -36,6 +37,13 @@ Tested against:
 
 ---
 
+
+## [1.1.1] — 2026-12-20 — Remote access via VPN
+
+### Documentation
+- New guide [Remote access via VPN](REMOTE_ACCESS.en.md) with the ESPHome component `wireguard`: Home Assistant at home
+  reaches the ESP in the vehicle, with API and MQTT.
+- Troubleshooting: messages about the VPN tunnel.
 
 ## [1.1.0] — 2026-12-20 — S3 examples with ESPHome's `uart`
 

@@ -21,8 +21,9 @@ Getestet mit:
 - 1.0.54: Wasser-Soll bei `AIRCON`, Aus und Lüfterstufe im selben Aufruf, Kühlbox ohne Verbindung
 - 1.0.51 und 1.0.52: Korrekturen an der Klimaautomatik, gerundeter Sollwert bei `AIRCON` (Aventa)
 
-### Von Nutzern bestätigt
+### (Von Nutzern) bestätigt
 
+- 1.1.1: Fernzugriff per VPN mit API und MQTT, ESP32-S3 über Mobilfunk
 - 1.1.0: ESP32-S3 mit der `uart` von ESPHome, LIN und GPS zusammen (Issue #52)
 - 1.0.53: `gps` zusammen mit der eigenen `uart` (Issue #43)
 - MQTT: Sollwert `nan` der ausgeschalteten Heizung, ab ESPHome 2026.11.0 mit `publish_nan_as_none: true`
@@ -36,6 +37,13 @@ Getestet mit:
 
 ---
 
+
+## [1.1.1] — 2026-12-20 — Fernzugriff per VPN
+
+### Dokumentation
+- Neue Anleitung [Fernzugriff per VPN](REMOTE_ACCESS.md) mit dem ESPHome-Baustein `wireguard`: Home Assistant zu Hause
+  erreicht den ESP im Fahrzeug, mit API und MQTT.
+- Fehlersuche: Meldungen zum VPN-Tunnel.
 
 ## [1.1.0] — 2026-12-20 — S3-Beispiele mit `uart` von ESPHome
 
