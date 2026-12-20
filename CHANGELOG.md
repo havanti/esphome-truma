@@ -36,6 +36,16 @@ Getestet mit:
 ---
 
 
+## [1.1.0] — 2026-12-20 — S3-Beispiele mit `uart` von ESPHome
+
+### Geändert
+- Die ESP32-S3-Beispiele nutzen die `uart` von ESPHome (`components: [truma_inetbox]`). Bestehende Konfigurationen
+  laufen unverändert weiter.
+- `truma_inetbox`: Baut mit der `uart` von ESPHome auch ab ESPHome 2027.3.
+
+### Dokumentation
+- Fehlersuche: Meldung, wenn der UART-Treiber nicht neu installiert werden kann.
+
 ## [1.0.56] — 2026-12-20 — `uart` von ESPHome optional
 
 ### Geändert
