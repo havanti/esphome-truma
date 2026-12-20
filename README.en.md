@@ -266,6 +266,8 @@ Use `observer_mode: true` when a real iNet box is already on the bus and the ESP
 
 The examples without `_MQTT_` in the file name use the API. If you want to connect other systems such as Node-RED, ioBroker or openHAB, instead of Home Assistant or in addition to it, switch to MQTT. Via MQTT discovery Home Assistant creates the same entities as via the API, 56 of 56 in the test, with the same limits and steps. Commands from Home Assistant (targets, fan mode, selects) arrive over MQTT just the same.
 
+If Home Assistant or the MQTT broker are at home and the ESP is in the vehicle, a VPN tunnel connects the two. The guide is in [Remote access via VPN](REMOTE_ACCESS.en.md).
+
 #### Which one fits?
 
 | | Native API | MQTT |
@@ -892,6 +894,8 @@ The `uart` component is a modified copy of the ESPHome component of the same nam
 ## Trademark Notice
 
 TRUMA is a registered trademark owned by Truma Gerätetechnik GmbH & Co. KG, a Putzbrunn-based entity. This project is an independent, community-driven open-source effort and is neither affiliated with, endorsed by, nor supported by Truma Gerätetechnik GmbH & Co. KG. The use of the name "Truma" in this repository is solely for the purpose of technical identification and compatibility description.
+
+"WireGuard" and the "WireGuard" logo are registered trademarks of Jason A. Donenfeld. This project is not affiliated with the WireGuard project. The name only refers to the ESPHome component `wireguard` in the guide [Remote access via VPN](REMOTE_ACCESS.en.md), more at [wireguard.com](https://www.wireguard.com/).
 
 ## Disclaimer
 

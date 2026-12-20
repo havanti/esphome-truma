@@ -36,6 +36,9 @@ esphome logs <config>.yaml
 | Boot loop with `flash read err, 1000` | Warm-reset artifact, not a hardware defect | [3](#3-boot-loop-with-flash-read-err-1000) |
 | Crash loop at startup (esp32dev config) | ESP32-PICO-D4: GPIO16/17 are flash pins | [4](#4-esp32-pico-d4-gpio1617-not-usable) |
 | Home Assistant loses the connection / `aioesphomeapi` errors | Entity name collision | [5](#5-entity-name-collision-api-crash) |
+| VPN: `Waiting for endpoint IP address to be available` without end | DDNS address with a short TTL | [6](#6-remote-access-via-vpn) |
+| VPN: `Remote peer is offline`, no tunnel | Keys, port, DDNS or DS-Lite | [6](#6-remote-access-via-vpn) |
+| VPN: API works, MQTT reports `esp-tls error: 0x8006` | `netmask` does not cover the home network | [6](#6-remote-access-via-vpn) |
 
 ---
 
@@ -107,6 +110,20 @@ On the **ESP32-PICO-D4**, GPIO16/17 are internally wired to the embedded flash. 
 A `sensor:` and a `number:`/`select:` with an **identical name** produce the same hash key — `aioesphomeapi` (Home Assistant) crashes on connect.
 
 **Solution:** Name sensor readbacks with the suffix `Status` (e.g. `Target Room Temperature Status`), as done in the example YAMLs since version 1.0.11.
+
+---
+
+## 6. Remote access via VPN
+
+Applies to the ESPHome component `wireguard`, see [Remote access via VPN](REMOTE_ACCESS.en.md). Most messages only appear in the log with `logger: level: DEBUG`. With `logs: wireguard: INFO` set they are missing.
+
+| Message in the log | Cause | Fix |
+|---|---|---|
+| `Waiting for system time to be synchronized` | The time is still missing. The tunnel only starts with a valid time. | Add an `sntp` source under `time:` and set it as `time_id` under `wireguard:`. The first 60 seconds or so after start-up are normal. |
+| `Waiting for endpoint IP address to be available`, every few seconds without end | The DDNS address has a short TTL and has already expired by the next attempt. | Add `update_interval: 2s` under `wireguard:`. |
+| `Remote peer is offline` although the time is there | The router at home does not answer. | Compare the keys, `peer_endpoint` and `peer_port` with the `.conf`. Check that the line at home has a public IPv4. With DS-Lite it usually does not work. |
+| `Remote peer is online`, but Home Assistant cannot reach the ESP | The vehicle and home use the same network, or Home Assistant does not know the tunnel IP. | Use different networks. Enter the tunnel IP as host in Home Assistant. If the tunnel IP is in the home network, some routers need proxy ARP. |
+| MQTT: `Error transport connect`, `esp-tls error: 0x8006`, but the API works | The connection to the broker bypasses the tunnel. | Choose the `netmask` so that it includes the home network, see [The right netmask](REMOTE_ACCESS.en.md#the-right-netmask). |
 
 ---
 

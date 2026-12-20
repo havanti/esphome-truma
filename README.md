@@ -266,6 +266,8 @@ truma_inetbox:
 
 Die Beispiele ohne `_MQTT_` im Dateinamen nutzen die API. Wer andere Systeme wie Node-RED, ioBroker oder openHAB anbinden will, statt Home Assistant oder zusätzlich, stellt auf MQTT um. Home Assistant legt über MQTT-Discovery dieselben Entitäten an wie über die API, im Test 56 von 56, mit denselben Grenzen und Schrittweiten. Befehle aus Home Assistant (Sollwerte, Lüfterstufe, Auswahlfelder) kommen über MQTT genauso an.
 
+Stehen Home Assistant oder der MQTT-Broker zu Hause und der ESP im Fahrzeug, verbindet ein VPN-Tunnel die beiden. Die Anleitung steht in [Fernzugriff per VPN](REMOTE_ACCESS.md).
+
 #### Was passt zu wem?
 
 | | Native API | MQTT |
@@ -894,6 +896,8 @@ Die Komponente `uart` ist eine angepasste Kopie der gleichnamigen ESPHome-Kompon
 ## Markenhinweis
 
 TRUMA ist eine eingetragene Marke der Truma Gerätetechnik GmbH & Co. KG mit Sitz in Putzbrunn. Dieses Projekt ist eine unabhängige, von der Community getriebene Open-Source-Initiative und steht in keiner Verbindung zur Truma Gerätetechnik GmbH & Co. KG, wird von ihr weder empfohlen noch unterstützt. Die Verwendung des Namens „Truma“ in diesem Repository dient ausschließlich der technischen Identifikation und Kompatibilitätsbeschreibung.
+
+"WireGuard" and the "WireGuard" logo are registered trademarks of Jason A. Donenfeld. Dieses Projekt steht in keiner Verbindung zum WireGuard-Projekt. Der Name bezeichnet nur den ESPHome-Baustein `wireguard` in der Anleitung [Fernzugriff per VPN](REMOTE_ACCESS.md), mehr unter [wireguard.com](https://www.wireguard.com/).
 
 ## Haftungsausschluss
 
