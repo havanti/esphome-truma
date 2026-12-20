@@ -1,16 +1,24 @@
 # <img src="img/logo.svg" width="48" align="top" alt=""> esphome-truma
 
-[![Release](https://img.shields.io/github/v/release/havanti/esphome-truma?style=flat-square&color=blue)](https://github.com/havanti/esphome-truma/releases) [![Stars](https://img.shields.io/github/stars/havanti/esphome-truma?style=flat-square&color=yellow)](https://github.com/havanti/esphome-truma) [![ESPHome](https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=flat-square)](https://esphome.io) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
+<p>
+  <a href="https://github.com/havanti/esphome-truma/releases"><img src="https://img.shields.io/github/v/release/havanti/esphome-truma?style=for-the-badge&color=blue" height="36" alt="Release"></a>
+  <a href="https://github.com/havanti/esphome-truma"><img src="https://img.shields.io/github/stars/havanti/esphome-truma?style=for-the-badge&color=yellow" height="36" alt="Stars"></a>
+  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" height="36" alt="License: GPL v3"></a>
+</p>
 
-Truma heater, Aventa and Cooler and more in your campervan, in Home Assistant with an ESP32.
+**Truma heater, Aventa and Cooler and more in your campervan, in Home Assistant with an ESP32.**
+
+> [!TIP]
+> ### ☕ Support
+> If the ongoing maintenance of this fork helps you (new features, fixes, docs and support all happen in my spare time), feel free to buy me a coffee: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. No obligation, a star ⭐ makes me just as happy.
 
 [🇩🇪 Deutsch](README.md) | 🇬🇧 English
 
-[Troubleshooting](TROUBLESHOOTING.en.md)
-
 > 🔴 **Note**
 >
-> **New:** Home Assistant API or MQTT, your choice. [Which one fits?](#home-assistant-api-or-mqtt--choose-the-connection)
+> **New in 1.1.1:** Guide [Remote access via VPN](REMOTE_ACCESS.en.md). Home Assistant at home reaches the ESP in the
+> vehicle, with API and MQTT.
 >
 > **New in 1.1.0:** The ESP32-S3 examples use ESPHome's own `uart`. Existing configurations keep working unchanged.
 > [What this means](#esphomes-uart-optional-since-1056)
@@ -880,8 +888,6 @@ or you run into any issues. Feel free to open an [issue](https://github.com/hava
 bug reports, or suggestions for improvement. Every report helps make this project better for everyone.
 
 Contributions are welcome. Please [open an issue](https://github.com/havanti/esphome-truma/issues) before submitting a PR, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
-
-If the ongoing maintenance of this fork helps you (new features, fixes, docs and support all happen in my spare time), feel free to buy me a coffee: **[paypal.me/rzaenger](https://paypal.me/rzaenger)**. No obligation, a star ⭐ is just as appreciated.
 
 ---
 
