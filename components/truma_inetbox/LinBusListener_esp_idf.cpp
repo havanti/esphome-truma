@@ -38,8 +38,6 @@ static constexpr TickType_t QUEUE_WAIT_BLOCKING = portMAX_DELAY;
 
 // Default stack size of 2048 is not enough for the LIN processing.
 static constexpr uint32_t LIN_TASK_STACK_SIZE = 4096;
-// Run the UART and LIN tasks on core 0, ESPHome runs on core 1.
-static constexpr BaseType_t LIN_TASK_CORE = 0;
 // RX interrupt tuning: fire on the first byte instead of the driver default (120) and after a short
 // idle, so the LIN state machine sees every byte without delay.
 static constexpr uint8_t UART_RXFIFO_FULL_THRESH = 1;
@@ -112,6 +110,11 @@ void LinBusListener::setup_framework() {
     ESP_LOGE(TAG, " -- UART%d interrupt config failed: %s", uart_num, esp_err_to_name(err));
   }
 
+  // The UART interrupt runs on the core that installed the driver, which is the core running setup() (ESPHome's loop
+  // task, core 1 on dual-core chips). Keeping both LIN tasks there saves the cross-core wake-up per byte and leaves
+  // core 0 to Wi-Fi and Bluetooth, which ESPHome pins to core 0.
+  const BaseType_t lin_task_core = xPortGetCoreID();
+
   // Creating UART event Task
   BaseType_t task_created = xTaskCreatePinnedToCore(LinBusListener::uartEventTask_,
                           "uart_event_task",                      // name
@@ -119,7 +122,7 @@ void LinBusListener::setup_framework() {
                           this,                                   // input params
                           UART_EVENT_TASK_PRIORITY,               // priority
                           &this->uartEventTaskHandle_,            // handle
-                          LIN_TASK_CORE                           // core
+                          lin_task_core                           // core
   );
   if (task_created != pdPASS) {
     ESP_LOGE(TAG, " -- UART%d Event Task not created!", uart_num);
@@ -132,7 +135,7 @@ void LinBusListener::setup_framework() {
                           this,                                   // input params
                           LIN_EVENT_TASK_PRIORITY,                // priority
                           &this->eventTaskHandle_,                // handle
-                          LIN_TASK_CORE                           // core
+                          lin_task_core                           // core
   );
 
   if (task_created != pdPASS) {
@@ -159,9 +162,8 @@ void LinBusListener::uartEventTask_(void *args) {
 #else
   auto uartEventQueue = &instance->uart_event_queue_;
 #endif  // CUSTOM_ESPHOME_UART
-  // Wait for UART event queue to be initialized.
-  // On dual-core ESP32 the task may start on core 0 before core 1 has finished
-  // calling uart_driver_install(), leaving the queue handle momentarily NULL.
+  // Wait for UART event queue to be initialized. Defensive: the driver is normally installed before this task
+  // starts, a missing queue means the UART setup failed.
   uint32_t waited_ms = 0;
   while (*uartEventQueue == nullptr) {
     vTaskDelay(pdMS_TO_TICKS(1));
