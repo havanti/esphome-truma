@@ -13,15 +13,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Tested against:
 - ESPHome **2026.12.1** — ESP-IDF ✅
 
-### Not confirmed yet
-
-- 1.1.2: LIN processing on core 1 with the UART interrupt, on the classic ESP32
-- 1.0.56: ESPHome's `uart` on the classic ESP32
-- MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
-- 1.0.55: commands in quick succession, more than three devices, cooler target without connection
-- 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
-- 1.0.51 and 1.0.52: fixes to the climate automatic, rounded target for `AIRCON` (Aventa)
-
 ### Confirmed (by users)
 
 - 1.1.2: LIN processing on core 1 with the UART interrupt, ESP32-S3
@@ -36,6 +27,15 @@ Tested against:
 - 1.0.42: CP Plus C3 (issue #29, PR #30), fan mode select on the Combi 6 Gas
 - 1.0.39: shore power sensor of the Combi D, only while heater or boiler are running
 - Aventa: AUTO display and light (issue #28)
+
+### Not confirmed yet
+
+- 1.1.2: LIN processing on core 1 with the UART interrupt, on the classic ESP32
+- 1.0.56: ESPHome's `uart` on the classic ESP32
+- MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
+- 1.0.55: commands in quick succession, more than three devices, cooler target without connection
+- 1.0.54: water target with `AIRCON`, off and fan mode in one call, cooler without connection
+- 1.0.51 and 1.0.52: fixes to the climate automatic, rounded target for `AIRCON` (Aventa)
 
 ---
 

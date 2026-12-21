@@ -13,15 +13,6 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Getestet mit:
 - ESPHome **2026.12.1** — ESP-IDF ✅
 
-### Noch nicht bestätigt
-
-- 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, am klassischen ESP32
-- 1.0.56: `uart` von ESPHome am klassischen ESP32
-- MQTT statt API: eigene Beispiele `…_MQTT_example.yaml`, am Prüfaufbau getestet (README, „Home Assistant API oder MQTT“)
-- 1.0.55: Befehle kurz hintereinander, mehr als drei Geräte, Kühlbox-Sollwert ohne Verbindung
-- 1.0.54: Wasser-Soll bei `AIRCON`, Aus und Lüfterstufe im selben Aufruf, Kühlbox ohne Verbindung
-- 1.0.51 und 1.0.52: Korrekturen an der Klimaautomatik, gerundeter Sollwert bei `AIRCON` (Aventa)
-
 ### (Von Nutzern) bestätigt
 
 - 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, ESP32-S3
@@ -36,6 +27,15 @@ Getestet mit:
 - 1.0.42: CP Plus C3 (Issue #29, PR #30), Lüfterauswahl an der Combi 6 Gas
 - 1.0.39: Landstrom-Sensor der Combi D, nur bei laufender Heizung oder laufendem Boiler
 - Aventa: AUTO-Anzeige und Licht (Issue #28)
+
+### Noch nicht bestätigt
+
+- 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, am klassischen ESP32
+- 1.0.56: `uart` von ESPHome am klassischen ESP32
+- MQTT statt API: eigene Beispiele `…_MQTT_example.yaml`, am Prüfaufbau getestet (README, „Home Assistant API oder MQTT“)
+- 1.0.55: Befehle kurz hintereinander, mehr als drei Geräte, Kühlbox-Sollwert ohne Verbindung
+- 1.0.54: Wasser-Soll bei `AIRCON`, Aus und Lüfterstufe im selben Aufruf, Kühlbox ohne Verbindung
+- 1.0.51 und 1.0.52: Korrekturen an der Klimaautomatik, gerundeter Sollwert bei `AIRCON` (Aventa)
 
 ---
 
