@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/havanti/esphome-truma/releases"><img src="https://img.shields.io/github/v/release/havanti/esphome-truma?style=for-the-badge&color=blue" height="36" alt="Release"></a>
   <a href="https://github.com/havanti/esphome-truma"><img src="https://img.shields.io/github/stars/havanti/esphome-truma?style=for-the-badge&color=yellow" height="36" alt="Stars"></a>
-  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.1"></a>
+  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.2-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" height="36" alt="License: GPL v3"></a>
 </p>
 
@@ -171,7 +171,7 @@ truma_cooler:
 
 - **Microcontroller**: ESP32 with BLE, e.g. M5Stack Atom Lite (as in the examples)
 - **Framework**: ESP-IDF (mandatory for BLE Secure Connections / Bonding — Arduino is not supported)
-- **ESPHome** ≥ 2026.12.1
+- **ESPHome** ≥ 2026.12.2
 - **MAC address** of the cooler — look up once via nRF Connect or the Truma app (unpair from app afterwards: only one BT connection allowed)
 
 > **Recommendation:** If you only have the Truma Cooler without a heater or air conditioner, consider running it on a dedicated **M5Stack Atom Lite**. It's compact, affordable, and supports ESP-IDF — a standalone BLE node just for the cooler. The M5Stack Atom also works excellently as an [ESPHome Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/), making additional BLE devices accessible via Home Assistant — no extra hardware needed. The proxy needs the API; with the MQTT examples it is not available.
@@ -396,7 +396,7 @@ Watch all topics live: `mosquitto_sub -h <broker> -u <user> -P <password> -v -t 
 
 This repository provides four ready-to-use example configurations for the Truma Combi heater family, each also available as an MQTT variant.
 All use the ESP-IDF framework and pull the component directly from this repository.
-Requires ESPHome >= 2026.12.1.
+Requires ESPHome >= 2026.12.2.
 
 **Supported models:**
 
@@ -622,7 +622,7 @@ This project contains the following ESPHome components:
   - `fault_pin` (optional) if you connect the pin of your lin driver chip.
   - `on_heater_message` (optional) [ESPHome Trigger](https://esphome.io/automations/) when a message from CP Plus is received.
 
-Requires ESPHome 2026.12.1 or higher.
+Requires ESPHome 2026.12.2 or higher.
 
 <details>
 <summary><b>Binary sensor</b></summary>

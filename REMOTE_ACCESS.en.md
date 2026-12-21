@@ -22,7 +22,7 @@ You do not need it in these cases:
 | Public IPv4 address at home | The ESP has to reach the router from outside. With DS-Lite (reachable from outside only via IPv6) this usually does not work, because the component only supports IPv4. Whether you have DS-Lite is shown in your router's overview or in your contract. |
 | DDNS name | The address at home changes, for example with the daily forced reconnect. A DDNS name (MyFRITZ!, ipv64, DuckDNS …) always points to the current address. |
 | Different networks at home and in the vehicle | If both routers use the same network, for example both `192.168.1.x`, the ESP cannot find the home network. Move one of the two routers to another network. |
-| ESPHome 2026.12.1 or newer | as for the examples |
+| ESPHome 2026.12.2 or newer | as for the examples |
 
 ## Step 1: Create an access on the router
 

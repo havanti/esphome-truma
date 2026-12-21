@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/havanti/esphome-truma/releases"><img src="https://img.shields.io/github/v/release/havanti/esphome-truma?style=for-the-badge&color=blue" height="36" alt="Release"></a>
   <a href="https://github.com/havanti/esphome-truma"><img src="https://img.shields.io/github/stars/havanti/esphome-truma?style=for-the-badge&color=yellow" height="36" alt="Stars"></a>
-  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.1-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.1"></a>
+  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.2-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" height="36" alt="License: GPL v3"></a>
 </p>
 
@@ -171,7 +171,7 @@ truma_cooler:
 
 - **Mikrocontroller**: ESP32 mit BLE, z. B. M5Stack Atom Lite (wie in den Beispielen)
 - **Framework**: ESP-IDF (zwingend für BLE Secure Connections / Bonding — Arduino nicht unterstützt)
-- **ESPHome** ≥ 2026.12.1
+- **ESPHome** ≥ 2026.12.2
 - **MAC-Adresse** der Kühlbox — einmalig via nRF Connect oder Truma App (aus App danach entfernen: nur eine BT-Verbindung möglich)
 
 > **Empfehlung:** Wer ausschließlich den Truma Cooler ohne Heizung oder Klimaanlage betreibt, kann einen **M5Stack Atom Lite** als dedizierten ESP32 nutzen. Das Gerät ist kompakt, günstig und unterstützt ESP-IDF — ideal als eigenständiger BLE-Knoten nur für die Kühlbox. Der M5Stack Atom eignet sich gleichzeitig hervorragend als [ESPHome Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/), sodass weitere BLE-Geräte über Home Assistant erreichbar werden — ohne zusätzliche Hardware. Der Proxy braucht die API, mit den MQTT-Beispielen entfällt er.
@@ -396,7 +396,7 @@ Alle Topics live mitlesen: `mosquitto_sub -h <broker> -u <benutzer> -P <passwort
 
 Dieses Repository stellt vier gebrauchsfertige Beispielkonfigurationen für die Truma Combi-Heizgerätefamilie bereit, jede zusätzlich als MQTT-Variante.
 Alle verwenden das ESP-IDF-Framework und beziehen die Komponente direkt aus diesem Repository.
-Erfordert ESPHome >= 2026.12.1.
+Erfordert ESPHome >= 2026.12.2.
 
 **Unterstützte Modelle:**
 
@@ -625,7 +625,7 @@ Dieses Projekt enthält die folgenden ESPHome-Komponenten:
   - `fault_pin` (optional) wenn der Pin des LIN-Treiber-Chips verbunden ist.
   - `on_heater_message` (optional) [ESPHome-Trigger](https://esphome.io/automations/) wenn eine Nachricht von der CP Plus empfangen wird.
 
-Erfordert ESPHome 2026.12.1 oder höher.
+Erfordert ESPHome 2026.12.2 oder höher.
 
 <details>
 <summary><b>Binary Sensor</b></summary>

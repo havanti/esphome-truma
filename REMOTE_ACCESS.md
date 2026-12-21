@@ -22,7 +22,7 @@ Nicht nötig ist er in diesen Fällen:
 | Öffentliche IPv4-Adresse zu Hause | Der ESP muss den Router von außen erreichen. Mit DS-Lite (von außen nur über IPv6 erreichbar) klappt das in der Regel nicht, denn der Baustein kann nur IPv4. Ob du DS-Lite hast, steht in der Übersicht deines Routers oder im Vertrag. |
 | DDNS-Name | Die Adresse zu Hause ändert sich, zum Beispiel bei der täglichen Zwangstrennung. Ein DDNS-Name (MyFRITZ!, ipv64, DuckDNS …) zeigt immer auf die aktuelle Adresse. |
 | Verschiedene Netze zu Hause und im Fahrzeug | Nutzen beide Router dasselbe Netz, zum Beispiel beide `192.168.1.x`, findet der ESP das Heimnetz nicht. Dann einen der beiden Router auf ein anderes Netz umstellen. |
-| ESPHome 2026.12.1 oder neuer | wie bei den Beispielen |
+| ESPHome 2026.12.2 oder neuer | wie bei den Beispielen |
 
 ## Schritt 1: Zugang am Router anlegen
 

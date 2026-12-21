@@ -11,7 +11,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Kompatibilitätsstatus
 
 Getestet mit:
-- ESPHome **2026.12.1** — ESP-IDF ✅
+- ESPHome **2026.12.2** — ESP-IDF ✅
 
 ### (Von Nutzern) bestätigt
 
