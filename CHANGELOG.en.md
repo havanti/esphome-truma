@@ -15,6 +15,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.1.2: LIN processing on core 1 with the UART interrupt, on the classic ESP32
 - 1.0.56: ESPHome's `uart` on the classic ESP32
 - MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
 - 1.0.55: commands in quick succession, more than three devices, cooler target without connection
@@ -23,6 +24,7 @@ Tested against:
 
 ### Confirmed (by users)
 
+- 1.1.2: LIN processing on core 1 with the UART interrupt, ESP32-S3
 - 1.1.1: Remote access via VPN with API and MQTT, ESP32-S3 over mobile data
 - 1.1.0: ESP32-S3 with ESPHome's `uart`, LIN and GPS together (issue #52)
 - 1.0.53: `gps` together with the custom `uart` (issue #43)
@@ -37,6 +39,18 @@ Tested against:
 
 ---
 
+
+## [1.1.2] — 2026-12-21 — LIN on core 1 with the UART interrupt
+
+### Changed
+- `truma_inetbox`: The LIN tasks run on core 1.
+  - Before: The UART interrupt ran on core 1, but the two LIN tasks for receiving and evaluating ran on core 0 next to
+    Wi-Fi and Bluetooth. Every received byte woke a task on the other core. At boot the evaluation of LIN messages
+    was delayed by up to 0.2 s.
+  - Now: Both LIN tasks run on the same core as the UART interrupt, core 1 on the ESP32 and ESP32-S3. Wi-Fi and
+    Bluetooth stay on core 0. At boot and under load from Wi-Fi, Bluetooth and a second UART, LIN messages are
+    evaluated faster and more evenly.
+  - Tested thoroughly and successfully on the ESP32-S3.
 
 ## [1.1.1] — 2026-12-20 — Remote access via VPN
 

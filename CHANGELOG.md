@@ -15,6 +15,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, am klassischen ESP32
 - 1.0.56: `uart` von ESPHome am klassischen ESP32
 - MQTT statt API: eigene Beispiele `…_MQTT_example.yaml`, am Prüfaufbau getestet (README, „Home Assistant API oder MQTT“)
 - 1.0.55: Befehle kurz hintereinander, mehr als drei Geräte, Kühlbox-Sollwert ohne Verbindung
@@ -23,6 +24,7 @@ Getestet mit:
 
 ### (Von Nutzern) bestätigt
 
+- 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, ESP32-S3
 - 1.1.1: Fernzugriff per VPN mit API und MQTT, ESP32-S3 über Mobilfunk
 - 1.1.0: ESP32-S3 mit der `uart` von ESPHome, LIN und GPS zusammen (Issue #52)
 - 1.0.53: `gps` zusammen mit der eigenen `uart` (Issue #43)
@@ -37,6 +39,18 @@ Getestet mit:
 
 ---
 
+
+## [1.1.2] — 2026-12-21 — LIN auf dem Kern 1 beim UART-Interrupt
+
+### Geändert
+- `truma_inetbox`: Die LIN-Tasks laufen auf dem Kern 1.
+  - Vorher: Der UART-Interrupt lief auf dem Kern 1, die beiden LIN-Tasks für Empfang und Auswertung aber auf dem
+    Kern 0 bei WLAN und Bluetooth. Jedes empfangene Byte weckte einen Task auf dem anderen Kern. Beim Start
+    verzögerte sich die Auswertung der LIN-Nachrichten um bis zu 0,2 s.
+  - Jetzt: Beide LIN-Tasks laufen auf demselben Kern wie der UART-Interrupt, beim ESP32 und ESP32-S3 auf dem Kern 1.
+    WLAN und Bluetooth bleiben auf dem Kern 0. Beim Start und bei Last durch WLAN, Bluetooth und eine zweite UART
+    werden LIN-Nachrichten schneller und gleichmäßiger ausgewertet.
+  - Am ESP32-S3 ausführlich und erfolgreich getestet.
 
 ## [1.1.1] — 2026-12-20 — Fernzugriff per VPN
 

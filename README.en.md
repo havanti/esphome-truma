@@ -18,11 +18,11 @@ with an ESP32 in your campervan, via Home Assistant or MQTT.
 
 > 🔴 **Note**
 >
+> **New in 1.1.2:** LIN processing now runs on core 1 with the UART interrupt, apart from Wi-Fi and Bluetooth, which
+> keep running on core 0. LIN messages are evaluated faster, especially at boot.
+>
 > **New in 1.1.1:** Guide [Remote access via VPN](REMOTE_ACCESS.en.md). Home Assistant at home reaches the ESP in the
 > vehicle, with API and MQTT.
->
-> **New in 1.1.0:** The ESP32-S3 examples use ESPHome's own `uart`. Existing configurations keep working unchanged.
-> [What this means](#esphomes-uart-optional-since-1056)
 
 <p align="center">
   <img src="img/havanti_en.png" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
