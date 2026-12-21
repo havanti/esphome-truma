@@ -168,6 +168,6 @@ Fehlermeldungen und ihre Ursachen stehen in der [Fehlersuche](TROUBLESHOOTING.md
 
 ## Markenhinweis
 
-"WireGuard" and the "WireGuard" logo are registered trademarks of Jason A. Donenfeld.
+„WireGuard“ und das „WireGuard“-Logo sind eingetragene Marken von Jason A. Donenfeld.
 
 Dieses Projekt steht in keiner Verbindung zum WireGuard-Projekt und wird von ihm weder empfohlen noch unterstützt. Der Name bezeichnet hier nur den ESPHome-Baustein `wireguard` und die Art des VPN-Servers. Mehr zu WireGuard: [wireguard.com](https://www.wireguard.com/)
