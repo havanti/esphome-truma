@@ -20,7 +20,7 @@ Getestet mit:
 - 1.1.0: ESP32-S3 mit der `uart` von ESPHome, LIN und GPS zusammen (Issue #52)
 - 1.0.53: `gps` zusammen mit der eigenen `uart` (Issue #43)
 - MQTT: Sollwert `nan` der ausgeschalteten Heizung, ab ESPHome 2026.11.0 mit `publish_nan_as_none: true`
-  (PR #40, siehe README, Climate)
+  (PR #40, siehe [CONFIGURATION.md](CONFIGURATION.md#climate))
 - 1.0.49: Timer im Dashboard (Issue #39)
 - 1.0.48: Ist-Temperatur „Unbekannt“ statt 0 °C ohne Daten, Ausreißer der Combi 6 gefiltert (Issue #37, PR #41)
 - 1.0.46: Klimaautomatik am CP Plus aus HA setzen (Issue #32)
@@ -73,8 +73,8 @@ Getestet mit:
 
 ### Geändert
 - `truma_inetbox`: Läuft für die Kompatibilität mit ESPHome wahlweise mit der `uart` von ESPHome, dafür `uart` aus
-  `components:` streichen (README, „uart von ESPHome“). Getestet mit ESP32-S3 und CP Plus, für den S3 als künftiger
-  Standard vorgesehen. Mit `components: [truma_inetbox, uart]` bleibt alles wie bisher.
+  `components:` streichen ([CONFIGURATION.md](CONFIGURATION.md#uart-von-esphome-optional-ab-1056)).
+  Getestet mit ESP32-S3 und CP Plus, für den S3 als künftiger Standard vorgesehen. Mit `components: [truma_inetbox, uart]` bleibt alles wie bisher.
 
 ## [1.0.55] — 2026-12-14 — Befehle gehen nicht mehr verloren
 
@@ -333,8 +333,8 @@ Getestet mit:
 ### Geändert
 - Beispiel-YAMLs: Der API-Schlüssel kommt aus `!secret api_encryption_key`, ESPHome 2026.9.0 lehnt
   den leeren Schlüssel ab.
-- Beispiel-YAMLs: OTA nutzt die API-Verschlüsselung statt eines Passworts. Umstieg siehe README,
-  Abschnitt OTA.
+- Beispiel-YAMLs: OTA nutzt die API-Verschlüsselung statt eines Passworts. Umstieg siehe
+  [CONFIGURATION.md](CONFIGURATION.md#ota-over-the-air-update).
 - Beispiel-YAMLs: Kürzeres BLE-Scanfenster gegen WLAN-Abbrüche, `channel_colors` statt `rgb_order`.
 
 ### Dokumentation

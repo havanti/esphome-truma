@@ -76,6 +76,7 @@ Der Konverter wandelt die 12V Bordspannung auf die 5V um, die der ESP32-S3 benö
 | Schwarz | GND | GND |
 
 > TX und RX aus Sicht des ESP32: **TX = senden**, **RX = empfangen**.
+> Beim klassischen ESP32 nutzen die Beispiele GPIO17 (TX) und GPIO16 (RX).
 
 > ⚠️ **Beschriftung prüfen:** Manche als T151 verkaufte Module beschriften TX und RX aus Sicht des
 > Transceivers. Dort ist die Klemme „TX“ der Ausgang des Moduls und gehört an den RX-Pin des ESP, die

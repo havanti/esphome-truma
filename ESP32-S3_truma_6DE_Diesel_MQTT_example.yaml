@@ -150,8 +150,8 @@ interval:
 
 uart:
   - id: lin_uart_bus
-    tx_pin: GPIO18   # moved from GPIO17 (PSRAM conflict)
-    rx_pin: GPIO8    # moved from GPIO16 (PSRAM conflict)
+    tx_pin: GPIO18   # classic ESP32: GPIO17
+    rx_pin: GPIO8    # classic ESP32: GPIO16
     baud_rate: 9600
     data_bits: 8
     parity: NONE

@@ -11,7 +11,7 @@
 # Dual-zone Truma Cooler C69. Set `model: c69`. Power is global (there is no
 # per-zone power in the protocol) — a single master `power` switch turns the whole
 # box on/off; the zone climates are COOL-only and just set each zone's target
-# temperature. Turbo is not supported on the C69 (see README).
+# temperature. Turbo is not supported on the C69 (see FEATURES.en.md).
 
 esphome:
   name: "truma-cooler"

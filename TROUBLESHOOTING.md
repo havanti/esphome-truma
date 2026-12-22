@@ -101,7 +101,7 @@ Sieht dramatisch aus, ist aber in der Regel **kein defekter Flash** und kein Spa
 
 Beim **ESP32-PICO-D4** sind GPIO16/17 intern mit dem eingebetteten Flash verbunden. Die Standard-UART-Pins der `esp32dev`-Beispiele (`tx: 17` / `rx: 16`) führen dort zu einer Crash-Schleife in `setup()`.
 
-**Lösung:** Ein Board mit **WROOM- oder WROVER-Modul** verwenden (GPIO16/17 frei) — darauf sind die Beispiele verifiziert. Alternativ auf ESP32-S3 ausweichen (`tx: 18` / `rx: 8`).
+**Lösung:** Ein Board mit **WROOM-32-Modul ohne PSRAM** verwenden (GPIO16/17 frei). Beim WROVER belegt der PSRAM GPIO16/17, dort für den LIN-Bus andere Pins wählen. Alternativ auf ESP32-S3 ausweichen (`tx: 18` / `rx: 8`).
 
 ---
 

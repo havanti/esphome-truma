@@ -101,7 +101,7 @@ Looks dramatic, but is usually **not a defective flash** and not a power problem
 
 On the **ESP32-PICO-D4**, GPIO16/17 are internally wired to the embedded flash. The default UART pins of the `esp32dev` examples (`tx: 17` / `rx: 16`) cause a crash loop in `setup()` on this chip.
 
-**Solution:** Use a board with a **WROOM or WROVER module** (GPIO16/17 free) — the examples are verified on those. Alternatively switch to an ESP32-S3 (`tx: 18` / `rx: 8`).
+**Solution:** Use a board with a **WROOM-32 module without PSRAM** (GPIO16/17 free). On the WROVER the PSRAM uses GPIO16/17, choose other pins for the LIN bus there. Alternatively switch to an ESP32-S3 (`tx: 18` / `rx: 8`).
 
 ---
 

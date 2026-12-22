@@ -76,6 +76,7 @@ The converter steps the 12V supply down to the 5V required by the ESP32-S3.
 | Black | GND | GND |
 
 > TX and RX from the ESP32 perspective: **TX = transmit**, **RX = receive**.
+> On the classic ESP32 the examples use GPIO17 (TX) and GPIO16 (RX).
 
 > ⚠️ **Check the labels:** Some modules sold as T151 label TX and RX from the transceiver's point of
 > view. On those, the terminal "TX" is the module's output and goes to the ESP's RX pin, the terminal
