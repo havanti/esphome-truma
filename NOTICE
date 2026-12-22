@@ -1,0 +1,31 @@
+esphome-truma
+https://github.com/havanti/esphome-truma
+
+Copyright 2026 Havanti and contributors
+Licensed under the GNU General Public License, version 3, see LICENSE.
+
+Origin
+------
+
+- components/truma_inetbox is part of a fork of esphome-truma_inetbox by
+  Fabian Schmidt (https://github.com/Fabian-Schmidt/esphome-truma_inetbox),
+  GPL-3.0, modified since March 2026.
+- components/uart is a modified copy of the uart component of ESPHome
+  (https://github.com/esphome/esphome), see components/uart/NOTICE. Its Python
+  files are licensed under the MIT License.
+- components/truma_cooler was written for this project.
+
+Additional term under section 7(b) of the GPL-3.0
+-------------------------------------------------
+
+For the parts of this project written by Havanti and licensed under the
+GPL-3.0, the following author attribution must be preserved in the source files
+and in the documentation or the legal notices of works that contain these parts,
+modified or not:
+
+    Based on esphome-truma by Havanti - https://github.com/havanti/esphome-truma
+
+This term does not apply to the parts written by Fabian Schmidt, by the ESPHome
+authors or by other contributors, nor to the files under the MIT License. Their
+own notices and licenses stay in force. It does not apply to versions published
+before this notice was added.

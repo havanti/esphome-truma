@@ -2,7 +2,7 @@ This component is a modified copy of the "uart" component of ESPHome
 (https://github.com/esphome/esphome). It was taken over from
 esphome-truma_inetbox by Fabian Schmidt
 (https://github.com/Fabian-Schmidt/esphome-truma_inetbox) and has been
-modified by havanti since March 2026.
+modified by Havanti since March 2026.
 
 ESPHome is published under two licenses:
 

@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2019 ESPHome - https://github.com/esphome/esphome, license text in components/uart/NOTICE
+# Taken over from esphome-truma_inetbox by Fabian Schmidt - https://github.com/Fabian-Schmidt/esphome-truma_inetbox
+# Modified since March 2026. Copyright 2026 Havanti and contributors - https://github.com/havanti/esphome-truma
+
 from typing import Optional
 
 import esphome.codegen as cg

@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Havanti and contributors - https://github.com/havanti/esphome-truma
+# Additional term under GPL-3.0 section 7(b) for the parts by Havanti: see NOTICE in the root of the repository above.
+
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome.components import ble_client, sensor, binary_sensor, climate, switch
