@@ -30,6 +30,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.1.3: Reifendruck bis 0 bar und Temperatur unter 0 °C, S3-Beispiele
 - 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, am klassischen ESP32
 - 1.0.56: `uart` von ESPHome am klassischen ESP32
 - MQTT statt API: eigene Beispiele `…_MQTT_example.yaml`, am Prüfaufbau getestet (README, „Home Assistant API oder MQTT“)
@@ -39,6 +40,15 @@ Getestet mit:
 
 ---
 
+
+## [1.1.3] — 2026-12-22 — Reifendruck und Lizenzhinweise
+
+### Geändert
+- S3-Beispiele Gas und Diesel: Der Reifendruck wird bis 0 bar gemeldet, die Temperatur auch unter 0 °C. Wer die
+  Beispiele kopiert hat, übernimmt den Block `on_ble_advertise:` neu.
+
+### Dokumentation
+- Copyright-Hinweise in allen Komponenten, Zusatz zur Namensnennung in [NOTICE](NOTICE).
 
 ## [1.1.2] — 2026-12-21 — LIN auf dem Kern 1 beim UART-Interrupt
 

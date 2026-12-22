@@ -18,11 +18,11 @@ with an ESP32 in your campervan, via Home Assistant or MQTT.
 
 > 🔴 **Note**
 >
+> **New in 1.1.3:** The S3 examples report the tire pressure down to 0 bar and temperatures below 0 °C. If you copied them,
+> take over the `on_ble_advertise:` block again.
+>
 > **New in 1.1.2:** LIN processing now runs on core 1 with the UART interrupt, apart from Wi-Fi and Bluetooth, which
 > keep running on core 0. LIN messages are evaluated faster, especially at boot.
->
-> **New in 1.1.1:** Guide [Remote access via VPN](REMOTE_ACCESS.en.md). Home Assistant at home reaches the ESP in the
-> vehicle, with API and MQTT.
 
 <p align="center">
   <img src="img/havanti_en.webp" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
@@ -154,9 +154,11 @@ Contributions are welcome. Please [open an issue](https://github.com/havanti/esp
 
 ## License
 
-This project is licensed under GPL-3.0, see [LICENSE](LICENSE). It is a fork of [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) by Fabian Schmidt (also GPL-3.0) and has been modified by havanti since March 2026. The changes are listed in the [CHANGELOG](CHANGELOG.en.md).
+This project is licensed under GPL-3.0, see [LICENSE](LICENSE). It is a fork of [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) by Fabian Schmidt (also GPL-3.0) and has been modified by Havanti since March 2026. The changes are listed in the [CHANGELOG](CHANGELOG.en.md).
 
 The `uart` component is a modified copy of the ESPHome component of the same name. Its C++ files are licensed under GPL-3.0, its Python files under the MIT license of ESPHome, see [NOTICE](components/uart/NOTICE).
+
+An additional term under section 7(b) of the GPL-3.0 applies to the GPL parts written by Havanti: anyone who passes them on, modified or not, must preserve the notice "Based on esphome-truma by Havanti" with a link to this repository, see [NOTICE](NOTICE).
 
 ## Trademark Notice
 

@@ -18,11 +18,11 @@ mit einem ESP32 im Wohnmobil, über Home Assistant oder MQTT.
 
 > 🔴 **Hinweis**
 >
+> **Neu in 1.1.3:** Die S3-Beispiele melden den Reifendruck bis 0 bar und Temperaturen unter 0 °C. Wer sie kopiert hat,
+> übernimmt den Block `on_ble_advertise:` neu.
+>
 > **Neu in 1.1.2:** Die LIN-Verarbeitung läuft ab jetzt auf dem Kern 1 beim UART-Interrupt, getrennt von WLAN und
 > Bluetooth, die weiterhin auf dem Kern 0 laufen. LIN-Nachrichten werden schneller ausgewertet, besonders beim Start.
->
-> **Neu in 1.1.1:** Anleitung [Fernzugriff per VPN](REMOTE_ACCESS.md). Home Assistant zu Hause erreicht den ESP im
-> Fahrzeug, mit API und MQTT.
 
 <p align="center">
   <img src="img/havanti.webp" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
@@ -152,9 +152,11 @@ Beiträge sind willkommen. Bitte dafür ein [Issue öffnen](https://github.com/h
 
 ## Lizenz
 
-Dieses Projekt steht unter der GPL-3.0, siehe [LICENSE](LICENSE). Es ist ein Fork von [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) von Fabian Schmidt (ebenfalls GPL-3.0) und wird seit März 2026 von havanti verändert. Die Änderungen stehen im [CHANGELOG](CHANGELOG.md).
+Dieses Projekt steht unter der GPL-3.0, siehe [LICENSE](LICENSE). Es ist ein Fork von [esphome-truma_inetbox](https://github.com/Fabian-Schmidt/esphome-truma_inetbox) von Fabian Schmidt (ebenfalls GPL-3.0) und wird seit März 2026 von Havanti verändert. Die Änderungen stehen im [CHANGELOG](CHANGELOG.md).
 
 Die Komponente `uart` ist eine angepasste Kopie der gleichnamigen ESPHome-Komponente. Ihre C++-Dateien stehen unter der GPL-3.0, ihre Python-Dateien unter der MIT-Lizenz von ESPHome, siehe [NOTICE](components/uart/NOTICE).
+
+Für die von Havanti geschriebenen GPL-Teile gilt eine Zusatzbedingung nach Abschnitt 7(b) der GPL-3.0: Wer sie weitergibt, auch verändert, muss den Hinweis „Based on esphome-truma by Havanti“ mit Link auf dieses Repository erhalten, siehe [NOTICE](NOTICE).
 
 ## Markenhinweis
 

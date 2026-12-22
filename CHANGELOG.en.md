@@ -30,6 +30,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.1.3: tire pressure down to 0 bar and temperature below 0 °C, S3 examples
 - 1.1.2: LIN processing on core 1 with the UART interrupt, on the classic ESP32
 - 1.0.56: ESPHome's `uart` on the classic ESP32
 - MQTT instead of the API: separate examples `…_MQTT_example.yaml`, tested on the bench (README, "Home Assistant API or MQTT")
@@ -39,6 +40,15 @@ Tested against:
 
 ---
 
+
+## [1.1.3] — 2026-12-22 — Tire pressure and license notices
+
+### Changed
+- S3 examples gas and diesel: The tire pressure is reported down to 0 bar, the temperature also below 0 °C. If you
+  copied the examples, take over the `on_ble_advertise:` block again.
+
+### Documentation
+- Copyright notices in all components, additional attribution term in [NOTICE](NOTICE).
 
 ## [1.1.2] — 2026-12-21 — LIN on core 1 with the UART interrupt
 
