@@ -170,10 +170,10 @@ esp32_ble_tracker:
               if (data.data.size() >= 3) {
                 uint16_t mfr_id    = data.uuid.get_uuid().uuid.uuid16;
                 float battery      = ((mfr_id >> 8) & 0xFF) * 0.1f;
-                float temperature  = (float)data.data[0];
+                float temperature  = (int8_t) data.data[0];  // signed: below 0 °C
                 uint16_t raw_pres  = (data.data[1] << 8) | data.data[2];
-                float pressure_bar = (raw_pres / 10.0f - 14.696f) / 14.5038f;
-                if (pressure_bar > 0.5f) {
+                float pressure_bar = std::max(0.0f, (raw_pres / 10.0f - 14.696f) / 14.5038f);
+                if (raw_pres >= 70) {  // 7 psi absolute: drops empty packets, a flat tire still reports 0 bar
                   id(tpms_fl_battery).publish_state(battery);
                   id(tpms_fl_temperature).publish_state(temperature);
                   id(tpms_fl_pressure).publish_state(pressure_bar);
@@ -187,10 +187,10 @@ esp32_ble_tracker:
               if (data.data.size() >= 3) {
                 uint16_t mfr_id    = data.uuid.get_uuid().uuid.uuid16;
                 float battery      = ((mfr_id >> 8) & 0xFF) * 0.1f;
-                float temperature  = (float)data.data[0];
+                float temperature  = (int8_t) data.data[0];  // signed: below 0 °C
                 uint16_t raw_pres  = (data.data[1] << 8) | data.data[2];
-                float pressure_bar = (raw_pres / 10.0f - 14.696f) / 14.5038f;
-                if (pressure_bar > 0.5f) {
+                float pressure_bar = std::max(0.0f, (raw_pres / 10.0f - 14.696f) / 14.5038f);
+                if (raw_pres >= 70) {  // 7 psi absolute: drops empty packets, a flat tire still reports 0 bar
                   id(tpms_fr_battery).publish_state(battery);
                   id(tpms_fr_temperature).publish_state(temperature);
                   id(tpms_fr_pressure).publish_state(pressure_bar);
@@ -204,10 +204,10 @@ esp32_ble_tracker:
               if (data.data.size() >= 3) {
                 uint16_t mfr_id    = data.uuid.get_uuid().uuid.uuid16;
                 float battery      = ((mfr_id >> 8) & 0xFF) * 0.1f;
-                float temperature  = (float)data.data[0];
+                float temperature  = (int8_t) data.data[0];  // signed: below 0 °C
                 uint16_t raw_pres  = (data.data[1] << 8) | data.data[2];
-                float pressure_bar = (raw_pres / 10.0f - 14.696f) / 14.5038f;
-                if (pressure_bar > 0.5f) {
+                float pressure_bar = std::max(0.0f, (raw_pres / 10.0f - 14.696f) / 14.5038f);
+                if (raw_pres >= 70) {  // 7 psi absolute: drops empty packets, a flat tire still reports 0 bar
                   id(tpms_rr_battery).publish_state(battery);
                   id(tpms_rr_temperature).publish_state(temperature);
                   id(tpms_rr_pressure).publish_state(pressure_bar);
@@ -221,10 +221,10 @@ esp32_ble_tracker:
               if (data.data.size() >= 3) {
                 uint16_t mfr_id    = data.uuid.get_uuid().uuid.uuid16;
                 float battery      = ((mfr_id >> 8) & 0xFF) * 0.1f;
-                float temperature  = (float)data.data[0];
+                float temperature  = (int8_t) data.data[0];  // signed: below 0 °C
                 uint16_t raw_pres  = (data.data[1] << 8) | data.data[2];
-                float pressure_bar = (raw_pres / 10.0f - 14.696f) / 14.5038f;
-                if (pressure_bar > 0.5f) {
+                float pressure_bar = std::max(0.0f, (raw_pres / 10.0f - 14.696f) / 14.5038f);
+                if (raw_pres >= 70) {  // 7 psi absolute: drops empty packets, a flat tire still reports 0 bar
                   id(tpms_rl_battery).publish_state(battery);
                   id(tpms_rl_temperature).publish_state(temperature);
                   id(tpms_rl_pressure).publish_state(pressure_bar);
