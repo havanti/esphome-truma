@@ -98,12 +98,12 @@ MQTT has been tested on the bench, not yet confirmed with a CP Plus attached.
 
 | Feature | Content |
 |:---|:---|
-| [Diesel de-coking](FEATURES.en.md#diesel-de-coking) | 45-minute cycle, buttons in Home Assistant, remaining time (ESP32-S3 only) |
 | [Aventa Gen 2](FEATURES.en.md#aventa-gen-2) | modes, fan, CP Plus AUTO, light |
 | [Cooler C series](FEATURES.en.md#cooler-c-series) | models, setup, features |
-| [Tire pressure (TPMS)](FEATURES.en.md#tire-pressure-tpms) | four sensors via BLE |
-| [Status LED (ESP32-S3)](FEATURES.en.md#status-led-esp32-s3) | CP Plus link and sent commands on the onboard LED |
+| [Diesel de-coking](FEATURES.en.md#diesel-de-coking) | 45-minute cycle, buttons in Home Assistant, remaining time (ESP32-S3 only) |
 | [Fine-tuning, monitoring, stability](FEATURES.en.md#fine-tuning-monitoring-stability) | Wi-Fi, diagnostic sensors, bus capture |
+| [Status LED (ESP32-S3)](FEATURES.en.md#status-led-esp32-s3) | CP Plus link and sent commands on the onboard LED |
+| [Tire pressure (TPMS)](FEATURES.en.md#tire-pressure-tpms) | four sensors via BLE |
 
 ## Your own configuration
 

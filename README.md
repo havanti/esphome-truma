@@ -98,12 +98,12 @@ MQTT ist am Prüfaufbau getestet, mit angeschlossener CP Plus noch nicht bestät
 
 | Funktion | Inhalt |
 |:---|:---|
-| [Diesel-Entkokung](FEATURES.md#diesel-entkokung) | 45-Minuten-Zyklus, Knöpfe in Home Assistant, Restzeit (nur ESP32-S3) |
 | [Aventa Gen 2](FEATURES.md#aventa-gen-2) | Modi, Lüfter, AUTO der CP Plus, Licht |
+| [Diesel-Entkokung](FEATURES.md#diesel-entkokung) | 45-Minuten-Zyklus, Knöpfe in Home Assistant, Restzeit (nur ESP32-S3) |
+| [Feinabstimmung, Überwachung, Stabilität](FEATURES.md#feinabstimmung-überwachung-stabilität) | WLAN, Diagnose-Sensoren, Busverkehr mitschneiden |
 | [Kühlbox C-Serie](FEATURES.md#kühlbox-c-serie) | Modelle, Einrichtung, Funktionen |
 | [Reifendruck (TPMS)](FEATURES.md#reifendruck-tpms) | vier Sensoren über BLE |
 | [Status-LED (ESP32-S3)](FEATURES.md#status-led-esp32-s3) | CP-Plus-Verbindung und gesendete Befehle auf der Onboard-LED |
-| [Feinabstimmung, Überwachung, Stabilität](FEATURES.md#feinabstimmung-überwachung-stabilität) | WLAN, Diagnose-Sensoren, Busverkehr mitschneiden |
 
 ## Eigene Konfiguration
 
