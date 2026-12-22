@@ -4,7 +4,7 @@
 
 Thanks for your interest! This is a hobby project maintained in spare time.
 
-**Please open an [issue](../../issues) first** before submitting a pull request — this way we can discuss whether and how a change should be implemented before you invest your time.
+Please report bugs, ideas and change requests as an **[issue](../../issues)**. Only collaborators can open pull requests. If you already have a code change, attach it to the issue as a diff or link the branch in your fork there.
 
 Feedback and ideas in issues are very welcome.
 

@@ -4,7 +4,7 @@
 
 Danke für dein Interesse! Dieses Projekt ist ein Hobby-Projekt und wird in der Freizeit gepflegt.
 
-**Bitte öffne zuerst ein [Issue](../../issues)**, bevor du einen Pull Request erstellst — so können wir klären, ob und wie eine Änderung umgesetzt werden soll, bevor du Zeit investierst.
+Fehler, Ideen und Änderungswünsche bitte als **[Issue](../../issues)** melden. Pull Requests können nur Collaborators öffnen. Wer schon eine Änderung am Code hat, hängt sie als Diff an das Issue oder verlinkt dort den Branch im eigenen Fork.
 
 Direktes Feedback und Ideen sind in Issues sehr willkommen.
 

@@ -904,7 +904,7 @@ Please test it with your setup and let us know how it goes — whether everythin
 or you run into any issues. Feel free to open an [issue](https://github.com/havanti/esphome-truma/issues) with your findings,
 bug reports, or suggestions for improvement. Every report helps make this project better for everyone.
 
-Contributions are welcome. Please [open an issue](https://github.com/havanti/esphome-truma/issues) before submitting a PR, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
+Contributions are welcome. Please [open an issue](https://github.com/havanti/esphome-truma/issues) for them, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
 
 ---
 
