@@ -25,7 +25,7 @@ mit einem ESP32 im Wohnmobil, über Home Assistant oder MQTT.
 > Fahrzeug, mit API und MQTT.
 
 <p align="center">
-  <img src="img/havanti.png" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
+  <img src="img/havanti.webp" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
 </p>
 
 ## Unterstützte Geräte
@@ -611,6 +611,22 @@ ESP32-S3 und CP Plus, am klassischen ESP32 noch nicht. Seit 1.1.0 nutzen die S3-
 die Beispiele für den klassischen ESP32 weiter die eigene. Wer weiter `components: [truma_inetbox, uart]` einträgt,
 merkt keinen Unterschied. Gibt es mit der `uart` von ESPHome Probleme, `uart` wieder in die Liste aufnehmen, dann ist
 alles wie vorher. Rückmeldungen bitte als Issue.
+
+### Feste Version verwenden
+
+Die Beispiele laden bei jedem Kompilieren den neuesten Stand aus `main`. Wer lieber bei einer bestimmten Version bleibt,
+trägt sie unter `source` als `ref` ein:
+
+```yaml
+external_components:
+  - source:
+      type: git
+      url: https://github.com/havanti/esphome-truma
+      ref: v1.1.2
+```
+
+Alle Versionen stehen unter [Releases](https://github.com/havanti/esphome-truma/releases). Fehlerbehebungen kommen dann
+erst an, wenn die Version in der YAML geändert wird. Nach einem ESPHome-Update kann eine neuere Version nötig sein.
 
 ## ESPHome-Komponenten
 

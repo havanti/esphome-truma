@@ -37,7 +37,7 @@ Home Assistant in a motorhome.
 
 ## Wiring Diagram
 
-<img src="../img/Wiring.png" width="700" alt="Mounting &amp; wiring diagram">
+<img src="../img/Wiring.webp" width="700" alt="Mounting &amp; wiring diagram">
 
 ---
 
@@ -94,7 +94,7 @@ The converter steps the 12V supply down to the 5V required by the ESP32-S3.
 
 ### Step 4 — LIN transceiver → RJ12 (Truma port)
 
-<img src="../img/PIN.png" width="300" alt="RJ12 pin layout">
+<img src="../img/PIN.webp" width="300" alt="RJ12 pin layout">
 
 | Wire | From | To |
 |---|---|---|

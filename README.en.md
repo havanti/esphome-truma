@@ -25,7 +25,7 @@ with an ESP32 in your campervan, via Home Assistant or MQTT.
 > vehicle, with API and MQTT.
 
 <p align="center">
-  <img src="img/havanti_en.png" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
+  <img src="img/havanti_en.webp" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
 </p>
 
 ## Supported devices
@@ -608,6 +608,22 @@ CP Plus, not yet on the classic ESP32. Since 1.1.0 the S3 examples use ESPHome's
 ESP32 still use the bundled one. If you keep `components: [truma_inetbox, uart]`, nothing changes for you. If you run
 into problems with ESPHome's `uart`, add `uart` back to the list and everything is as before. Please report your
 results in an issue.
+
+### Using a fixed version
+
+The examples load the latest state of `main` on every compile. If you prefer to stay on a specific version, add it as
+`ref` under `source`:
+
+```yaml
+external_components:
+  - source:
+      type: git
+      url: https://github.com/havanti/esphome-truma
+      ref: v1.1.2
+```
+
+All versions are listed under [Releases](https://github.com/havanti/esphome-truma/releases). Fixes then only arrive when
+you change the version in your YAML. After an ESPHome update you may need a newer version.
 
 ## ESPHome components
 
