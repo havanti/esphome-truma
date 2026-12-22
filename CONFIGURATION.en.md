@@ -57,13 +57,11 @@ An existing classic ESP32 can still be used for the Combi. For the cooler alone 
 | BLE stack | in internal RAM | offloaded to PSRAM |
 | LIN UART TX pin | GPIO17 | GPIO18 |
 | LIN UART RX pin | GPIO16 | GPIO8 |
-| Minimum chip revision | optional (`CONFIG_ESP32_REV_MIN`, commented out) | no restriction |
 | Onboard RGB LED | not available | WS2812, GPIO38, LIN bus status indicator |
 | Diesel "de-coking" / residue combustion | not included | included (diesel variant only) |
 | Log level | `DEBUG` | `DEBUG` |
 
 Use the ESP32 variant if you have a standard ESP32 (WROOM-32, DevKit etc.) without PSRAM.
-Uncommenting `CONFIG_ESP32_REV_MIN: "3"` and `version: recommended` can reduce binary size on older toolchains.
 
 Use the ESP32-S3 variant if you have an ESP32-S3 module with OctalSPI PSRAM (e.g. N16R8).
 The PSRAM configuration (OCT mode, 80 MHz) is required for this module variant. Without octal PSRAM

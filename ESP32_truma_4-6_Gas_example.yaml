@@ -20,9 +20,6 @@ esp32:
   board: esp32dev
   framework:
     type: esp-idf
-#    version: recommended # to reduce binary size
-#    sdkconfig_options:
-#      CONFIG_ESP32_REV_MIN: "3"
 
 logger:
   level: DEBUG

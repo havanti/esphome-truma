@@ -57,13 +57,11 @@ Ein vorhandener klassischer ESP32 lässt sich für die Combi weiter nutzen. Für
 | BLE-Stack | im internen RAM | in PSRAM ausgelagert |
 | LIN UART TX-Pin | GPIO17 | GPIO18 |
 | LIN UART RX-Pin | GPIO16 | GPIO8 |
-| Mindest-Chip-Revision | optional (`CONFIG_ESP32_REV_MIN`, auskommentiert) | keine Einschränkung |
 | Onboard RGB-LED | nicht vorhanden | WS2812, GPIO38, LIN-Bus-Statusanzeige |
 | Diesel-„Entkokung“ bzw. Rückstandsverbrennung | nicht enthalten | enthalten (nur Diesel-Variante) |
 | Log-Level | `DEBUG` | `DEBUG` |
 
 ESP32-Variante verwenden, wenn ein Standard-ESP32 (WROOM-32, DevKit usw.) ohne PSRAM vorhanden ist.
-Das Einkommentieren von `CONFIG_ESP32_REV_MIN: "3"` und `version: recommended` kann die Binärgröße bei älteren Toolchains reduzieren.
 
 ESP32-S3-Variante verwenden, wenn ein ESP32-S3-Modul mit OctalSPI-PSRAM (z.B. N16R8) vorhanden ist.
 Die PSRAM-Konfiguration (OCT-Modus, 80 MHz) ist für diese Modulvariante erforderlich. Ohne Octal-PSRAM
