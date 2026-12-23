@@ -78,6 +78,10 @@ globals:
     type: int
     restore_value: false
     initial_value: '0'
+  - id: decoking_active  # kept in flash: still true after a restart in the middle of a cycle
+    type: bool
+    restore_value: true
+    initial_value: 'false'
   - id: led_color  # 1 = green (alive)  2 = blue (TX)
     type: int
     restore_value: no
@@ -147,6 +151,22 @@ interval:
             - lambda: |-
                 id(decoking_remaining) -= 1;
                 id(decoking_timer_sensor).publish_state(id(decoking_remaining));
+
+  # De-coking over, aborted or cut off by a restart: switch the heater off until the CP Plus confirms it
+  - interval: 10s
+    then:
+      - if:
+          condition:
+            lambda: 'return id(decoking_active) && !id(script_diesel_decoking).is_running() && id(HEATER_ROOM).has_state();'
+          then:
+            - if:
+                condition:
+                  binary_sensor.is_on: HEATER_ROOM
+                then:
+                  - truma_inetbox.heater.set_target_room_temperature:
+                      temperature: 0
+                else:
+                  - lambda: 'id(decoking_active) = false;'
 
 uart:
   - id: lin_uart_bus
@@ -488,6 +508,10 @@ sensor:
 script:
   - id: script_diesel_decoking
     then:
+      # Save the running cycle to flash before the burner starts
+      - lambda: 'id(decoking_active) = true;'
+      - delay: 2s
+      - lambda: 'global_preferences->sync();'
       - select.set:
           id: select_energy_mix
           option: "Diesel"

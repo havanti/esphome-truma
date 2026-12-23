@@ -51,6 +51,7 @@ logger:
 api:
   encryption:
     key: !secret api_encryption_key  # 32-byte base64, see README
+  reboot_timeout: 0s   # keep running without Home Assistant instead of rebooting every 15 minutes
 
 ota:
   platform: esphome

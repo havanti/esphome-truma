@@ -103,13 +103,13 @@ time:
     timezone: Europe/Berlin
 ```
 
-Unter `api:` kommt eine Zeile dazu, das gilt nur für die API-Beispiele. Ohne sie startet der ESP neu, wenn sich 15 Minuten lang kein Home Assistant verbunden hat. Mit Home Assistant zu Hause passiert das bei jedem längeren Funkloch. Die MQTT-Beispiele haben unter `mqtt:` schon `reboot_timeout: 0s`.
+Unter `api:` muss `reboot_timeout: 0s` stehen, das gilt nur für die API-Beispiele. Seit 1.1.4 ist die Zeile dort schon enthalten. Ohne sie startet der ESP neu, wenn sich 15 Minuten lang kein Home Assistant verbunden hat. Mit Home Assistant zu Hause passiert das bei jedem längeren Funkloch. Die MQTT-Beispiele haben unter `mqtt:` schon `reboot_timeout: 0s`.
 
 ```yaml
 api:
   encryption:                    # steht schon da
     key: !secret api_encryption_key
-  reboot_timeout: 0s             # neu
+  reboot_timeout: 0s             # in älteren Beispielen ergänzen
 ```
 
 ### Die richtige netmask
