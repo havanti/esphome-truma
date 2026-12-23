@@ -18,14 +18,23 @@ with an ESP32 in your campervan, via Home Assistant or MQTT.
 
 > 🔴 **Note**
 >
+> **New in 1.1.4:** If the ESP32 restarts during diesel de-coking, it switches the heater off afterwards. If you copied an
+> S3 diesel example, please [update it](CHANGELOG.en.md). Also new is the configurator, see below.
+>
 > **New in 1.1.3:** The S3 examples report the tire pressure down to 0 bar and temperatures below 0 °C. If you copied them,
 > take over the `on_ble_advertise:` block again.
->
-> **New in 1.1.2:** LIN processing now runs on core 1 with the UART interrupt, apart from Wi-Fi and Bluetooth, which
-> keep running on core 0. LIN messages are evaluated faster, especially at boot.
 
 <p align="center">
   <img src="img/havanti_en.webp" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
+</p>
+
+## Create your configuration
+
+Pick your devices and functions, download the finished YAML and a matching empty `secrets.yaml`. No YAML knowledge and
+no sign-up needed. The page does not ask for MAC addresses, IP addresses or passwords.
+
+<p align="center">
+  <a href="https://havanti.github.io/esphome-truma/?lang=en"><img src="https://img.shields.io/badge/Open_configurator-0b5cad?style=for-the-badge" height="44" alt="Open configurator"></a>
 </p>
 
 ## Supported devices
@@ -47,6 +56,10 @@ The cooler examples are meant for a separate ESP32 such as the M5Stack Atom Lite
 API for Home Assistant, MQTT for Node-RED, ioBroker, openHAB or an existing broker.
 
 ## Quick start
+
+The [configurator](https://havanti.github.io/esphome-truma/?lang=en) replaces step 2 and creates the files for
+3 and 4. Enter the key, credentials and MAC addresses in `secrets.yaml` yourself, then continue with step 5.
+Without the configurator:
 
 1. **Build the hardware** → [wiring & parts list](hardware/README.en.md)
 2. **Pick an example** → choose the right YAML from the table above, for heater and air conditioner preferably the one
