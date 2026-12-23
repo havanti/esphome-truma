@@ -30,6 +30,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.1.4: Abschalten der Heizung nach einem Neustart während der Entkokung, am Prüfaufbau getestet
 - 1.1.3: Reifendruck bis 0 bar und Temperatur unter 0 °C, S3-Beispiele
 - 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, am klassischen ESP32
 - 1.0.56: `uart` von ESPHome am klassischen ESP32
@@ -40,6 +41,21 @@ Getestet mit:
 
 ---
 
+
+## [1.1.4] — 2026-12-23 — Entkokung und Konfigurator
+
+### Hinzugefügt
+- [Konfigurator](https://havanti.github.io/esphome-truma/?lang=de): Geräte und Funktionen auswählen, YAML und leere
+  `secrets.yaml` herunterladen.
+
+### Behoben
+- S3-Diesel-Beispiele: Startete der ESP32 während der Entkokung neu, blieb die Heizung auf 30 °C an. Jetzt schaltet er
+  sie nach dem Neustart ab und wiederholt das, bis die CP Plus es bestätigt.
+- API-Beispiele: Der ESP32 startet ohne Verbindung zu Home Assistant nicht mehr alle 15 Minuten neu
+  (`reboot_timeout: 0s` unter `api:`).
+
+Wer die Beispiele kopiert hat, übernimmt `reboot_timeout: 0s` und für die Entkokung `globals:`, `interval:` und `script:`
+neu.
 
 ## [1.1.3] — 2026-12-22 — Reifendruck und Lizenzhinweise
 

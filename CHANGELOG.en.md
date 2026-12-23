@@ -30,6 +30,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.1.4: switching the heater off after a restart during de-coking, tested on the bench
 - 1.1.3: tire pressure down to 0 bar and temperature below 0 °C, S3 examples
 - 1.1.2: LIN processing on core 1 with the UART interrupt, on the classic ESP32
 - 1.0.56: ESPHome's `uart` on the classic ESP32
@@ -40,6 +41,20 @@ Tested against:
 
 ---
 
+
+## [1.1.4] — 2026-12-23 — De-coking and configurator
+
+### Added
+- [Configurator](https://havanti.github.io/esphome-truma/?lang=en): pick devices and functions, download the YAML and an
+  empty `secrets.yaml`.
+
+### Fixed
+- S3 diesel examples: If the ESP32 restarted during de-coking, the heater stayed on at 30 °C. Now it switches the heater
+  off after the restart and repeats this until the CP Plus confirms it.
+- API examples: Without a connection to Home Assistant the ESP32 no longer restarts every 15 minutes
+  (`reboot_timeout: 0s` under `api:`).
+
+If you copied the examples, take over `reboot_timeout: 0s` and, for de-coking, `globals:`, `interval:` and `script:` again.
 
 ## [1.1.3] — 2026-12-22 — Tire pressure and license notices
 
