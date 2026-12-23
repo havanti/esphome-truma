@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright 2026 Havanti and contributors - https://github.com/havanti/esphome-truma
+     Additional term under GPL-3.0 section 7(b) for the parts by Havanti: see NOTICE in the root of the repository above.
+     One self-contained file: no external resources, no storage, no network access (enforced by the CSP below). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>esphome-truma Konfigurator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%230e1a2b'/%3E%3Cpath d='M32 20c6 10 15 15 15 28a15 15 0 0 1-30 0c0-7 4-11 8-13 0 6 2 9 5 9 0-9-4-15 2-24z' fill='none' stroke='%23f5a524' stroke-width='4.5'/%3E%3Cpath d='M69 46v30M56 53.5l26 15M82 53.5l-26 15' stroke='%2338bdf8' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;
+  --bg:#eceef1;--panel:#fff;--ink:#171c22;--soft:#56606b;--line:#cdd2d8;--strong:#8b949e;--pick:#f1f5f9;--accent:#0b5cad;--on-accent:#fff;--code:#fafbfc;--warn:#8a5300;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--panel:#171c23;--ink:#dfe4ea;--soft:#98a3af;--line:#2f3740;--strong:#5c6874;--pick:#1f2730;--accent:#6cb2f5;--on-accent:#0f1318;--code:#11161c;--warn:#e0a84a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+.in{max-width:1320px;margin:0 auto;padding:16px max(16px,2.5vw)}
+header{background:#14191f;color:#fff;border-bottom:1px solid #2f3740}
+header .in{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:12px}
+header svg{width:40px;height:40px;flex:none}
+header .t{flex:1 1 250px}
+h1{font-size:20px;font-weight:600;line-height:1.2;margin:0}
+header p{margin:2px 0 0;font-size:14px;color:#a9b4bf}
+.ver{font:13px var(--mono);color:#a9b4bf}
+.lang{display:flex}
+.lang button{background:none;border:1px solid #4a5561;color:#dfe4ea;padding:0 14px;min-height:44px;font:inherit;font-size:14px;cursor:pointer}
+.lang button:first-child{border-radius:3px 0 0 3px}.lang button:last-child{border-radius:0 3px 3px 0;border-left:0}
+.lang button[aria-pressed=true]{background:#dfe4ea;color:#14191f;font-weight:600}
+
+/* live diagram of the selected setup */
+.plan{background:var(--panel);border-bottom:1px solid var(--line)}
+.plan .in{display:flex;align-items:center;padding-block:18px}
+.node{border:1px solid var(--strong);border-radius:3px;background:var(--panel);padding:8px 14px;flex:0 1 auto}
+.node b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.node span{display:block;font:13px/1.4 var(--mono);color:var(--soft)}
+.node.esp{border:2px solid var(--ink)}
+.wire{position:relative;flex:1 1 40px;min-width:64px;height:40px;text-align:center;font:13px/18px var(--mono);color:var(--soft)}
+.wire::after,.fork::before,.fork>div::before{content:"";position:absolute;border:0 solid var(--strong)}
+.wire::after{left:0;right:0;top:50%;border-top-width:1px}
+.wire.ble::after{border-top-style:dashed}
+.ends{position:relative;display:grid;gap:10px;flex:3 1 0}
+.ends>div{position:relative;display:flex;align-items:center}
+.open{border-style:dashed;color:var(--soft)}
+/* two branches: stub from the ESP32 to a trunk that joins them */
+.fork{margin-left:24px}
+.fork::before{left:-24px;width:24px;top:50%;border-top-width:1px}
+.fork>div::before{left:0;top:50%;bottom:-5px;border-left-width:1px}
+.fork>div:last-child::before{top:-5px;bottom:50%}
+@media(max-width:760px){
+  .plan .in,.ends>div{flex-direction:column;align-items:stretch}.ends{gap:0}
+  .node{text-align:center}
+  .wire{flex:none;height:28px;margin-left:50%;padding:5px 0 5px 10px;text-align:left}
+  .wire::after{right:auto;top:0;bottom:0;border-top-width:0;border-left-width:1px}
+  .wire.ble::after{border-left-style:dashed}
+  .fork{margin-left:0;padding-left:20px}
+  .fork::before{left:0;width:0;top:0;bottom:35px;border-top-width:0;border-left-width:1px}
+  .fork>div::before{display:none}
+  .fork>div>.wire:first-child{margin-left:0;padding-left:0}
+  .fork>div>.wire:first-child::after{left:-20px;width:20px;top:auto;bottom:-20px;border-left-width:0;border-top-width:1px}
+  .fork>div>.wire.ble:first-child::after{border-top-style:dashed}}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){#files{position:sticky;top:12px}#files pre{max-height:30vh}}
+fieldset,.card,.next{background:var(--panel);border:1px solid var(--line);border-radius:4px}
+fieldset{display:flow-root;margin:0 0 14px;padding:0}
+legend{float:left;width:100%;padding:9px 14px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+legend~*{clear:both}
+h2{font-size:15px;font-weight:600;margin:0;padding:9px 14px}
+#files>h2{background:var(--panel);border:1px solid var(--line);border-radius:4px;margin-bottom:14px}
+/* options are cells of one ruled table */
+.opt{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.two,.three{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.o{display:flex;gap:10px;align-items:flex-start;background:var(--panel);padding:10px 14px;min-height:44px;cursor:pointer}
+label.o:hover{background:var(--pick)}
+label.o:has(input:checked){background:var(--pick)}
+label.o:has(input:disabled){color:var(--soft);cursor:not-allowed}
+label.o:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
+label.o input{width:17px;height:17px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+label.o span{flex:1}
+label.o b{display:block;font-weight:600}
+label.o small,.note{display:block;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.rows label.o span{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:0 14px}
+.rows label.o small{padding-top:1px}
+@media(max-width:560px){.rows label.o span{grid-template-columns:minmax(0,1fr)}}
+.note{margin:10px 14px}
+.opt:last-child{margin-bottom:-1px}
+.note+.opt{border-top:1px solid var(--line)}
+.note:empty{display:none}
+details{padding:10px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.pins{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.pins span{font-size:13.5px;color:var(--soft)}
+details .note{margin-inline:0}
+select{display:block;font:14px var(--mono);min-height:44px;padding:0 10px;color:inherit;background:var(--panel);border:1px solid var(--strong);border-radius:3px}
+.card{margin-bottom:14px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line)}
+.bar h3{font:600 15px/1.3 var(--mono);margin:0;flex:1 1 130px}
+.card p{margin:0;padding:9px 14px;font-size:14px;color:var(--soft)}
+.card p+p{padding-top:0}
+p.warn{color:var(--warn)}
+#todo{margin:0;padding:14px;background:var(--panel);border:1px dashed var(--strong);border-radius:4px}
+.bar button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:3px;border:1px solid var(--strong);background:none;color:inherit;cursor:pointer}
+.bar button.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bar button:hover{border-color:var(--ink)}
+@media(max-width:480px){.bar h3{flex-basis:100%;padding-top:4px}.bar button{flex:1}}
+pre{margin:0;padding:10px 0;max-height:340px;overflow:auto;background:var(--code);border-top:1px solid var(--line);font:13px/1.5 var(--mono);counter-reset:n;tab-size:2}
+pre i{font-style:normal;counter-increment:n;padding-right:14px}
+pre i::before{content:counter(n);display:inline-block;width:3.4em;padding-right:1em;margin-right:1em;text-align:right;color:var(--strong);border-right:1px solid var(--line);user-select:none;-webkit-user-select:none}
+pre .c{color:var(--soft)}pre .k{color:var(--accent)}pre .s{color:var(--warn);font-weight:600}
+button:focus-visible,select:focus-visible,summary:focus-visible,pre:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lang button:focus-visible{outline-color:#fff}
+.wrap{padding-top:0}
+.next h2{border-bottom:1px solid var(--line)}
+ol{padding:12px 14px 4px 36px;margin:0;columns:2 340px;column-gap:40px}ol li{margin-bottom:8px;break-inside:avoid}
+ol li::marker{font-family:var(--mono);color:var(--soft)}
+footer{font-size:13.5px;color:var(--soft)}
+footer p{max-width:100ch;margin:0 0 8px}
+code{font:.93em var(--mono);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#0e1a2b"/><path d="M32 20c6 10 15 15 15 28a15 15 0 0 1-30 0c0-7 4-11 8-13 0 6 2 9 5 9 0-9-4-15 2-24z" fill="none" stroke="#f5a524" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 46v30M56 53.5l26 15M82 53.5l-26 15" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="t"><h1 data-t="title"></h1><p data-t="lead"></p></div>
+  <span class="ver" id="ver"></span>
+  <div class="lang"><button type="button" data-lang="de" lang="de">Deutsch</button><button type="button" data-lang="en" lang="en">English</button></div>
+</div></header>
+<noscript><style>main,.next,.plan{display:none}</style><p class="in">Der Konfigurator braucht JavaScript. / The configurator needs JavaScript.</p></noscript>
+
+<section class="plan"><div class="in" id="plan"></div></section>
+<main class="in">
+<form id="f" autocomplete="off"></form>
+<section id="files" aria-labelledby="h6">
+  <h2 id="h6" data-t="s6"></h2>
+  <p id="todo" class="warn" role="status"></p>
+  <div id="cards">
+    <div class="card"><div class="bar"><h3 id="n1"></h3><button type="button" class="main" data-dl="0" data-t="dl"></button><button type="button" data-cp="0" data-t="cp" aria-live="polite"></button></div><p id="card1"></p>
+      <pre id="p0" tabindex="0" role="region" aria-labelledby="n1"></pre></div>
+    <div class="card"><div class="bar"><h3 id="n2">secrets.yaml</h3><button type="button" class="main" data-dl="1" data-t="dl"></button><button type="button" data-cp="1" data-t="cp" aria-live="polite"></button></div><p data-t="card2"></p><p class="warn" data-t="overwrite"></p>
+      <pre id="p1" tabindex="0" role="region" aria-labelledby="n2"></pre></div>
+  </div>
+</section>
+</main>
+<div class="in wrap"><section class="next"><h2 data-t="next"></h2><ol id="steps"></ol></section></div>
+<footer><div class="in"><p data-t="tested"></p><p data-t="privacy"></p><p data-t="legal"></p><p data-t="liab"></p><p><a href="https://github.com/havanti/esphome-truma">github.com/havanti/esphome-truma</a> · GPL-3.0</p></div></footer>
+
+<script id="gen">
+// Generator: no DOM access, truma-bench/tools/configurator_check.py runs this block in Node against the example files.
+// Change an example YAML and you have to change the matching block here (the check compares both).
+const ESPHOME = '2026.12.2';
+const REPO = 'https://github.com/havanti/esphome-truma';
+const TIRES = {fl: 'Front Left', fr: 'Front Right', rr: 'Rear Right', rl: 'Rear Left'};
+const tireSecret = t => 'tpms_' + TIRES[t].toLowerCase().replace(' ', '_') + '_mac';
+const lin = s => s.way === 'lin', heat = s => lin(s) && (s.fuel === 'gas' || s.fuel === 'diesel'), diesel = s => lin(s) && s.fuel === 'diesel';
+const s3 = s => lin(s) && s.board === 's3', cool = s => s.way === 'cool', c44 = s => cool(s) && s.cooler === 'c44';
+
+// show: fits the chosen device; s3 / api: only on the ESP32-S3 / only with the Home Assistant API; on: preselected
+const FEATURES = [
+  {id: 'timer', show: heat, on: 1}, {id: 'status', show: heat, on: 1}, {id: 'switches', show: heat, on: 1},
+  {id: 'mains', show: diesel, on: 1}, {id: 'decoking', show: diesel, s3: 1},
+  {id: 'combi4', show: s => heat(s) && s.fuel === 'gas'}, {id: 'acauto', show: s => lin(s) && s.ac},
+  {id: 'coolinfo', show: cool, on: 1}, {id: 'turbo', show: c44, on: 1}, {id: 'coolraw', show: c44},
+  {id: 'diag', show: () => true, on: 1}, {id: 'restart', show: () => true, on: 1},
+  {id: 'led', show: lin, s3: 1}, {id: 'proxy', show: () => true, api: 1}, {id: 'web', show: () => true},
+];
+// GPIOs free for the LIN bus: no strapping, flash, PSRAM, USB, log or onboard LED (GPIO38) pins; classic ESP32: 34-39 can only receive
+const PINS = {
+  s3: {tx: [1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,39,40,41,42,47,48], def: [18, 8]},
+  esp32: {tx: [4,13,14,16,17,18,19,21,22,23,25,26,27,32,33], rxOnly: [34,35,36,39], def: [17, 16]},
+};
+const blocked = (f, s) => f.s3 && !s3(s) ? 's3' : f.api && s.conn !== 'api' ? 'api' : '';
+
+// Drops everything the selection does not allow, returns the effective selection
+function norm(raw) {
+  const s = {...raw};
+  s.ac = lin(s) && s3(s) && !!s.ac;
+  s.tires = s3(s) ? Object.keys(TIRES).filter(t => (raw.tires || []).includes(t)) : [];
+  s.feats = FEATURES.filter(f => raw.feats.includes(f.id) && f.show(s) && !blocked(f, s)).map(f => f.id);
+  return s;
+}
+// What is still missing before files can be created: key of a UI text or ''
+function missing(s) {
+  if (cool(s)) return '';
+  if (!s.fuel) return 'mFuel';
+  if (!heat(s) && !s.ac) return 'mDevice';
+  return s.tx === s.rx ? 'mPins' : '';
+}
+
+function build(raw) {
+  const s = norm(raw), has = f => s.feats.includes(f), H = heat(s), D = diesel(s), S3 = s3(s), L = lin(s), C = cool(s);
+  const api = s.conn === 'api', led = has('led'), ble = s.tires.length || has('proxy');
+  const ent = (name, type, id, extra = '') => `  - platform: truma_inetbox\n    name: "${name}"\n    type: ${type}\n` + (id ? `    id: ${id}\n` : '') + extra;
+  const flash = led ? `      - lambda: 'id(led_color) = 2; id(led_ticks) = 3;'\n` : '';
+  const upd = `    on_value:\n      - script.execute: truma_timer_update\n`;
+  const out = [];
+  const add = t => { if (t) out.push(t.replace(/^\n/, '').replace(/\n+$/, '') + '\n'); };
+  const list = (key, ...parts) => { const p = parts.filter(Boolean).join(''); if (p) add(`${key}:\n${p}`); };
+
+  const device = C ? (s.cooler === 'c44' ? 'Truma Cooler C44' : 'Truma Cooler C69 / C96 DZ')
+    : [H && (D ? 'Truma Combi Diesel' : 'Truma Combi Gas'), s.ac && 'Truma Aventa', s.tires.length && 'TPMS'].filter(Boolean).join(' + ');
+  const board = C ? (s.board === 'atom' ? 'M5Stack Atom Lite' : 'ESP32') : S3 ? 'ESP32-S3 with Octal PSRAM (N8R8 / N16R8)' : 'ESP32';
+  add(`
+# ${device}
+# ${board}, ${api ? 'Home Assistant API' : 'MQTT'}
+# ESPHome Version >= ${ESPHOME}
+#
+# Created with the esphome-truma configurator: https://havanti.github.io/esphome-truma/
+# Documentation: ${REPO}
+# All values marked !secret come from secrets.yaml in the same folder.`);
+  add(`
+esphome:
+  name: "${C ? 'truma-cooler' : 'truma'}"
+  friendly_name: "${C ? (s.cooler === 'c44' ? 'Truma Cooler' : 'Truma Cooler C69') : H && s.ac ? 'Truma' : H ? 'Truma Heater' : 'Truma Aventa'}"
+  min_version: "${ESPHOME}"`);
+  add(`
+external_components:
+  - source:
+      type: git
+      url: ${REPO}
+    components: [${C ? 'truma_cooler' : S3 ? 'truma_inetbox' : 'truma_inetbox, uart'}]
+    refresh: always`);
+  add(S3 ? `
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  framework:
+    type: esp-idf
+    version: recommended
+    sdkconfig_options:
+      # PSRAM (OPI/OctalSPI, e.g. N8R8 or N16R8)
+      CONFIG_SPIRAM: "y"
+      CONFIG_SPIRAM_MODE_OCT: "y"
+      CONFIG_SPIRAM_SPEED_80M: "y"
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: "y"
+      CONFIG_SPIRAM_RODATA: "y"
+${ble ? `      # Offload BLE stack to PSRAM
+      CONFIG_BT_ALLOCATION_FROM_SPIRAM_FIRST: "y"
+      CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY: "y"
+` : ''}` : `
+esp32:
+  board: ${C && s.board === 'atom' ? 'm5stack-atom' : 'esp32dev'}
+  framework:
+    type: esp-idf
+    version: recommended`);
+  add(C ? `
+logger:
+  level: INFO
+  baud_rate: 0` : `
+logger:
+  level: DEBUG
+  baud_rate: 115200`);
+  add(api ? `
+api:
+  encryption:
+    key: !secret api_encryption_key
+  reboot_timeout: 0s   # keep running without Home Assistant instead of rebooting every 15 minutes
+${H ? `  on_client_connected:
+    - logger.log: "Home Assistant CONNECTED"
+  on_client_disconnected:
+    - logger.log: "Home Assistant DISCONNECTED"
+` : ''}` : `
+mqtt:
+  broker: !secret mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  discovery: true
+  publish_nan_as_none: true   # nan values as None (switched off, no data)
+  reboot_timeout: 0s          # no reboot every 15 minutes while no broker is reachable
+${H ? `  on_connect:
+    - logger.log: "MQTT CONNECTED"
+  on_disconnect:
+    - logger.log: "MQTT DISCONNECTED"
+` : ''}`);
+  add(api ? `
+ota:
+  platform: esphome
+  encryption: {}  # uses the api encryption key` : `
+ota:
+  platform: esphome
+  encryption:
+    key: !secret ota_encryption_key`);
+  add(`
+wifi:
+  networks:
+    - ssid: !secret wifi_Mobile_ssid
+      password: !secret wifi_Mobile_password
+${s.wifi2 ? `    - ssid: !secret wifi_Home_ssid
+      password: !secret wifi_Home_password
+` : ''}${H ? '  fast_connect: false\n' : ''}  output_power: 17dB
+  power_save_mode: ${S3 ? 'light' : 'none'}
+  reboot_timeout: 0s
+${H ? `  on_connect:
+    - logger.log: "WiFi CONNECTED"
+  on_disconnect:
+    - logger.log: "WiFi DISCONNECTED"
+` : ''}`);
+  if (has('web')) add(`
+# Local web UI on port 80
+web_server:
+  port: 80
+  local: true
+  version: 3
+  include_internal: true
+  auth:
+    type: digest
+    username: !secret web_username
+    password: !secret web_password`);
+
+  if (C) {
+    if (has('proxy')) add(`
+# Forwards Bluetooth advertisements to Home Assistant
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 320ms
+    window: 300ms
+    active: false
+
+bluetooth_proxy:
+  active: false`);
+    add(`
+esp32_ble:
+  io_capability: none
+
+ble_client:
+  - mac_address: !secret truma_cooler_mac
+    id: truma_cooler_ble
+    auto_connect: true`);
+    const part = (key, name, icon, extra = '') => `\n  ${key}:\n    name: "${name}"\n    icon: mdi:${icon}\n${extra}`;
+    const smooth = `    filters:
+      - sliding_window_moving_average:
+          window_size: 5
+          send_every: 1
+`;
+    add(`truma_cooler:
+  id: cooler
+  model: ${s.cooler}
+  ble_client_id: truma_cooler_ble
+` + (c44(s)
+      ? part('climate', '', 'snowflake') + part('temperature', 'Interior Temperature', 'thermometer', smooth)
+      : '\n  # One switch for the whole box, the zones only set their target temperature' + part('power', 'Power', 'power')
+        + part('climate_zone1', 'Zone 1', 'snowflake') + part('climate_zone2', 'Zone 2', 'snowflake')
+        + part('temperature_zone1', 'Zone 1 Temperature', 'thermometer') + part('temperature_zone2', 'Zone 2 Temperature', 'thermometer'))
+      + (has('coolraw') ? '\n  # Byte 11 of the C44 status message. Meaning unclear, not the outside temperature.' + part('ambient_temperature', 'Ambient Temperature', 'thermometer-lines') : '')
+      + (has('coolinfo') ? part('compressor_running', 'Compressor Running', 'engine') + part('device_on', 'Device On', 'power') : '')
+      + (has('turbo') ? part('turbo_running', 'Turbo Running', 'rocket-launch') + part('turbo', 'Turbo', 'rocket-launch-outline') : '')
+      + part('connected', 'BLE Connected', 'bluetooth'));
+  }
+
+  if (L) {
+    list('globals', has('decoking') && `  - id: decoking_remaining
+    type: int
+    restore_value: false
+    initial_value: '0'
+  - id: decoking_active  # kept in flash: still true after a restart in the middle of a cycle
+    type: bool
+    restore_value: true
+    initial_value: 'false'
+`, led && `  - id: led_color  # 1 = green (alive)  2 = blue (TX)
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: led_ticks  # Countdown in 100 ms steps
+    type: int
+    restore_value: no
+    initial_value: '0'
+`);
+    if (led) add(`
+# Onboard RGB LED of the Waveshare ESP32-S3-DEV-KIT-N8R8 (GPIO38)
+# Green blink: CP Plus connected${has('switches') || has('timer') ? ', blue flash: command sent by a switch' : ''}, off: CP Plus not connected
+light:
+  - platform: esp32_rmt_led_strip
+    id: onboard_led
+    pin: GPIO38
+    num_leds: 1
+    chipset: WS2812
+    channel_colors: RGB
+    internal: true`);
+    list('interval', H && `  - interval: 5min
+    startup_delay: 2min
+    then:
+      - if:
+          condition:
+            not:
+              wifi.connected:
+          then:
+            - logger.log: "WiFi lost - attempting soft-reconnect"
+            - wifi.disable:
+            - delay: 5s
+            - wifi.enable:
+`, led && `  - interval: 2s        # LED alive indicator: green when CP Plus connected
+    then:
+      - lambda: |-
+          if (id(cp_plus_alive).state) { id(led_color) = 1; id(led_ticks) = 5; }
+  - interval: 100ms     # LED driver: show color, count down ticks
+    then:
+      - lambda: |-
+          if (id(led_ticks) > 0) {
+            id(led_ticks) -= 1;
+            auto call = id(onboard_led)->turn_on();
+            if (id(led_color) == 1) call.set_rgb(0.0, 1.0, 0.0);  // green
+            else                    call.set_rgb(0.0, 0.3, 1.0);  // blue
+            call.set_brightness(0.15);
+            call.set_transition_length(0);
+            call.perform();
+          } else {
+            auto call = id(onboard_led)->turn_off();
+            call.set_transition_length(0);
+            call.perform();
+          }
+`, has('decoking') && `  - interval: 1min
+    then:
+      - if:
+          condition:
+            lambda: 'return id(decoking_remaining) > 0;'
+          then:
+            - lambda: |-
+                id(decoking_remaining) -= 1;
+                id(decoking_timer_sensor).publish_state(id(decoking_remaining));
+
+  # De-coking over, aborted or cut off by a restart: switch the heater off until the CP Plus confirms it
+  - interval: 10s
+    then:
+      - if:
+          condition:
+            lambda: 'return id(decoking_active) && !id(script_diesel_decoking).is_running() && id(HEATER_ROOM).has_state();'
+          then:
+            - if:
+                condition:
+                  binary_sensor.is_on: HEATER_ROOM
+                then:
+                  - truma_inetbox.heater.set_target_room_temperature:
+                      temperature: 0
+                else:
+                  - lambda: 'id(decoking_active) = false;'
+`);
+    add(`
+uart:
+  - id: lin_uart_bus
+    tx_pin: GPIO${s.tx}
+    rx_pin: GPIO${s.rx}
+    baud_rate: 9600
+    data_bits: 8
+    parity: NONE
+    stop_bits: 2`);
+    add(`
+time:
+${api ? `  - platform: homeassistant
+    id: homeassistant_time
+` : `  - platform: sntp
+    id: sntp_time
+    timezone: Europe/Berlin   # adjust if you live in another time zone
+    # Without internet in the van: use the router as time server
+    # servers:
+    #   - 192.168.1.1
+`}    # Set the Truma (CP Plus) clock automatically, re-syncs after a power loss
+    on_time_sync:
+      then:
+        - truma_inetbox.clock.set:`);
+    if (ble) add(`
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 320ms
+    window: 300ms
+    active: false
+` + (s.tires.length ? '  on_ble_advertise:\n' : '') + s.tires.map(t => `    - mac_address: !secret ${tireSecret(t)}
+      then:
+        - lambda: |-
+            for (auto data : x.get_manufacturer_datas()) {
+              if (data.data.size() >= 3) {
+                uint16_t mfr_id    = data.uuid.get_uuid().uuid.uuid16;
+                float battery      = ((mfr_id >> 8) & 0xFF) * 0.1f;
+                float temperature  = (int8_t) data.data[0];  // signed: below 0 °C
+                uint16_t raw_pres  = (data.data[1] << 8) | data.data[2];
+                float pressure_bar = std::max(0.0f, (raw_pres / 10.0f - 14.696f) / 14.5038f);
+                if (raw_pres >= 70) {  // 7 psi absolute: drops empty packets, a flat tire still reports 0 bar
+                  id(tpms_${t}_battery).publish_state(battery);
+                  id(tpms_${t}_temperature).publish_state(temperature);
+                  id(tpms_${t}_pressure).publish_state(pressure_bar);
+                }
+              }
+            }
+`).join(''));
+    if (has('proxy')) add(`bluetooth_proxy:\n  active: ${S3 ? 'false' : 'true'}`);
+    add(`
+truma_inetbox:
+  uart_id: lin_uart_bus
+  time_id: ${api ? 'homeassistant_time' : 'sntp_time'}   # time source for truma_inetbox.clock.set
+  lin_checksum: VERSION_2`);
+    list('climate', H && ent('Room', 'ROOM') + ent('Water', 'WATER'), s.ac && ent('Aircon', 'AIRCON'),
+      has('acauto') && '  # AUTO on the CP Plus (climate automatic, ACC = ON), 18-25 °C\n' + ent('Aircon Auto', 'AIRCON_AUTO'));
+    list('binary_sensor', ent('CP Plus Connected', 'CP_PLUS_CONNECTED', led && 'cp_plus_alive', H ? '' : '    entity_category: diagnostic\n'),
+      H && ent('Heater Has Error', 'HEATER_HAS_ERROR') + ent('Room Heater Active', 'HEATER_ROOM', 'HEATER_ROOM') + ent('Water Heater Active', 'HEATER_WATER', 'HEATER_WATER'),
+      has('status') && (D ? ent('Heater Mode Diesel', 'HEATER_DIESEL') : ent('Heater Mode Gas', 'HEATER_GAS'))
+        + ent('Heater Mode Mix 1', 'HEATER_MIX_1') + ent('Heater Mode Mix 2', 'HEATER_MIX_2') + ent('Heater Mode Electric', 'HEATER_ELECTRICITY'),
+      has('mains') && '  # Combi D only: 230 V shore power present at the heater, only valid while heater or boiler run\n' + ent('Heater Mains Power', 'HEATER_MAINS_POWER'),
+      has('combi4') && '  # Experimental, Combi 4 only: heat demand, not burner state\n' + ent('Heating Demand', 'HEATING_DEMAND'),
+      has('timer') && ent('Timer Active', 'TIMER_ACTIVE', 'TIMER_ACTIVE') + ent('Timer Room Heater Active', 'TIMER_ROOM') + ent('Timer Water Heater Active', 'TIMER_WATER'),
+      s.ac && '  # AUTO selected on the CP Plus\n' + ent('Aircon Auto Active', 'AIRCON_AUTO_ACTIVE'));
+    list('number', H && ent('Target Room Temperature', 'TARGET_ROOM_TEMPERATURE') + ent('Target Water Temperature', 'TARGET_WATER_TEMPERATURE') + ent('Electric Power Level', 'ELECTRIC_POWER_LEVEL'),
+      s.ac && ent('Aircon Temperature', 'AIRCON_MANUAL_TEMPERATURE') + '  # Aventa light: 0 = off, 1-5 = level\n' + ent('Aircon Light', 'AIRCON_LIGHT'),
+      has('acauto') && '  # AUTO target on the CP Plus, below 18 = AUTO off\n' + ent('Aircon Auto Temperature', 'AIRCON_AUTO_TEMPERATURE'),
+      has('timer') && `  # Timer settings (0 = room heating off)
+  - platform: template
+    name: "Timer Room Temperature"
+    id: timer_room_temperature
+    unit_of_measurement: "°C"
+    min_value: 0
+    max_value: 30
+    step: 1
+    initial_value: 18
+    optimistic: true
+    restore_value: true
+${upd}`);
+  }
+
+  const tpms = (t, kind, unit, dec, icon, cls) => `  - platform: template
+    name: "TPMS ${TIRES[t]} ${kind}"
+    id: tpms_${t}_${kind.toLowerCase()}
+    unit_of_measurement: "${unit}"
+    accuracy_decimals: ${dec}
+    icon: mdi:${icon}
+    device_class: ${cls}
+    state_class: measurement
+`;
+  list('sensor',
+    H && ent('Current Room Temperature', 'CURRENT_ROOM_TEMPERATURE') + ent('Current Water Temperature', 'CURRENT_WATER_TEMPERATURE') + ent('Heater Error Code', 'HEATER_ERROR_CODE'),
+    has('status') && ent('Target Room Temperature Status', 'TARGET_ROOM_TEMPERATURE') + ent('Target Water Temperature Status', 'TARGET_WATER_TEMPERATURE')
+      + ent('Heating Mode', 'HEATING_MODE') + ent('Electric Power Level Status', 'ELECTRIC_POWER_LEVEL') + ent('Energy Mix Status', 'ENERGY_MIX') + ent('Operating Status', 'OPERATING_STATUS'),
+    has('combi4') && '  # Experimental, Combi 4 only: raw bytes 0 and 1 of LIN PID 0x22\n' + ent('PID22 Byte0', 'PID22_BYTE0') + ent('PID22 Byte1', 'PID22_BYTE1')
+      + '  # Fan level: 0 off, 1-10 Vent, 11 Eco, 13 High (display only)\n' + ent('Vent Mode', 'VENT_MODE'),
+    s.ac && '  # AUTO target selected on the CP Plus, unknown while AUTO is off\n' + ent('Aircon Auto Temperature Status', 'AIRCON_AUTO_TARGET_TEMPERATURE'),
+    has('diag') && `  - platform: internal_temperature
+    name: "ESP32 Internal Temperature"
+    entity_category: diagnostic
+  - platform: wifi_signal
+    name: "WiFi Signal dB"
+    id: wifi_signal_db
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: copy
+    source_id: wifi_signal_db
+    name: "WiFi Signal"
+    filters:
+      - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
+    unit_of_measurement: "Signal %"
+    entity_category: diagnostic
+    device_class: ""
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+`, has('decoking') && `  - platform: template
+    name: "Diesel De-coking Remaining Time"
+    id: decoking_timer_sensor
+    unit_of_measurement: "min"
+    accuracy_decimals: 0
+    icon: mdi:timer-outline
+    state_class: measurement
+`, ...s.tires.map(t => tpms(t, 'Pressure', 'bar', 2, 'tire', 'pressure') + tpms(t, 'Temperature', '°C', 0, 'thermometer', 'temperature') + tpms(t, 'Battery', 'V', 1, 'battery', 'voltage')));
+
+  if (L) {
+    list('script', has('decoking') && `  - id: script_diesel_decoking
+    then:
+      # Save the running cycle to flash before the burner starts
+      - lambda: 'id(decoking_active) = true;'
+      - delay: 2s
+      - lambda: 'global_preferences->sync();'
+      - select.set:
+          id: select_energy_mix
+          option: "Diesel"
+      - truma_inetbox.heater.set_target_room_temperature:
+          temperature: 30
+          heating_mode: HIGH
+      - lambda: |-
+          id(decoking_remaining) = 45;
+          id(decoking_timer_sensor).publish_state(45);
+      - delay: 45min
+      - truma_inetbox.heater.set_target_room_temperature:
+          temperature: 0
+      - lambda: |-
+          id(decoking_remaining) = 0;
+          id(decoking_timer_sensor).publish_state(0);
+`, has('timer') && `  # Sends the timer settings to the CP Plus and activates the timer
+  - id: truma_timer_activate
+    then:
+      - truma_inetbox.timer.activate:
+          start: !lambda 'return id(timer_start).hour * 60 + id(timer_start).minute;'
+          stop: !lambda 'return id(timer_stop).hour * 60 + id(timer_stop).minute;'
+          room_temperature: !lambda 'return id(timer_room_temperature).state;'
+          heating_mode: !lambda |-
+            auto mode = id(timer_heating_mode).current_option();
+            if (mode == "HIGH") return truma_inetbox::HeatingMode::HEATING_MODE_HIGH;
+            if (mode == "BOOST") return truma_inetbox::HeatingMode::HEATING_MODE_BOOST;
+            return truma_inetbox::HeatingMode::HEATING_MODE_ECO;
+          water_temperature: !lambda |-
+            auto mode = id(timer_water_temperature).current_option();
+            if (mode == "ECO") return 40;
+            if (mode == "HIGH") return 60;
+            if (mode == "BOOST") return 80;
+            return 0;
+          energy_mix: ${D ? 'DIESEL' : 'GAS'}
+          watt: 0
+  # Changed timer settings are only sent while the timer is active
+  - id: truma_timer_update
+    then:
+      - if:
+          condition:
+            binary_sensor.is_on: TIMER_ACTIVE
+          then:
+            - script.execute: truma_timer_activate
+`);
+    add(`text_sensor:\n  - platform: truma_inetbox\n    name: "ESPHome Truma Version"`);
+    const time = (name, id, value) => `  - platform: template
+    name: "${name}"
+    id: ${id}
+    type: time
+    initial_value: "${value}"
+    optimistic: true
+    restore_value: true
+${upd}`;
+    if (has('timer')) list('datetime', time('Timer Start', 'timer_start', '07:00:00'), time('Timer Stop', 'timer_stop', '07:45:00'));
+    const sw = (name, id, on, off) => `  - platform: template
+    name: "${name}"
+    lambda: |-
+      return id(${id}).state;
+    turn_on_action:
+${flash}${on}    turn_off_action:
+${flash}${off}`;
+    const act = (what, ...args) => `      - truma_inetbox.heater.${what}:\n` + args.map(a => `          ${a}\n`).join('');
+    list('switch', has('switches') && sw('Activate Room Heater', 'HEATER_ROOM',
+        act('set_target_room_temperature', 'temperature: 16', 'heating_mode: ECO'), act('set_target_room_temperature', 'temperature: 0'))
+      + sw('Activate Water Heater', 'HEATER_WATER', act('set_target_water_temperature', 'temperature: 80'), act('set_target_water_temperature', 'temperature: 0'))
+      + sw('Activate Water Heater (enum)', 'HEATER_WATER', act('set_target_water_temperature_enum', 'temperature: BOOST'), '      - truma_inetbox.heater.set_target_water_temperature_enum: "OFF"\n'),
+      has('timer') && sw('Activate Timer', 'TIMER_ACTIVE', '      - script.execute: truma_timer_activate\n', '      - truma_inetbox.timer.disable\n'));
+    const tsel = (name, id, options) => `  - platform: template
+    name: "${name}"
+    id: ${id}
+    options: [${options}]
+    initial_option: "ECO"
+    optimistic: true
+    restore_value: true
+${upd}`;
+    list('select', H && ent('Energy Mix', D ? 'HEATER_ENERGY_MIX_DIESEL' : 'HEATER_ENERGY_MIX_GAS', has('decoking') && 'select_energy_mix') + ent('Fan Mode', 'HEATER_FAN_MODE_COMBI'),
+      s.ac && ent('Aircon Mode', 'AIRCON_MODE') + ent('Aircon Vent', 'AIRCON_VENT_MODE'),
+      has('timer') && tsel('Timer Heating Mode', 'timer_heating_mode', '"ECO", "HIGH", "BOOST"') + tsel('Timer Water Temperature', 'timer_water_temperature', '"OFF", "ECO", "HIGH", "BOOST"'));
+  }
+  list('button', has('restart') && `  - platform: restart
+    name: "Restart"
+${C ? '    icon: mdi:restart\n' : ''}    entity_category: config
+`, has('decoking') && `  - platform: template
+    name: "Start Diesel De-coking"
+    icon: mdi:fire
+    on_press:
+      - script.execute: script_diesel_decoking
+  - platform: template
+    name: "Abort Diesel De-coking"
+    icon: mdi:stop
+    on_press:
+      - script.stop: script_diesel_decoking
+      - truma_inetbox.heater.set_target_room_temperature:
+          temperature: 0
+      - lambda: |-
+          id(decoking_remaining) = 0;
+          id(decoking_timer_sensor).publish_state(0);
+`);
+
+  const keys = [['wifi', 'wifi_Mobile_ssid', 'wifi_Mobile_password']];
+  if (s.wifi2) keys.push(['wifi2', 'wifi_Home_ssid', 'wifi_Home_password']);
+  keys.push(...(api ? [['key', 'api_encryption_key']] : [['mqtt', 'mqtt_broker', 'mqtt_username', 'mqtt_password'], ['key', 'ota_encryption_key']]));
+  if (has('web')) keys.push(['web', 'web_username', 'web_password']);
+  if (C) keys.push(['coolmac', 'truma_cooler_mac']);
+  if (s.tires.length) keys.push(['tiremac', ...s.tires.map(tireSecret)]);
+  return {name: C ? 'truma-cooler.yaml' : 'truma.yaml', yaml: out.join('\n'), keys};
+}
+const secrets = (b, t) => t.sHead.map(l => '# ' + l + '\n').join('')
+  + b.keys.map(([c, ...ks]) => '\n' + t.sec[c].map(l => '# ' + l + '\n').join('') + ks.map(k => `${k}: ''\n`).join('')).join('');
+
+const T = {
+de: {
+  title: 'ESPHome-Konfiguration für Truma', lead: 'Geräte und Funktionen anklicken, zwei fertige Dateien herunterladen.',
+  s1: '1. Was soll dieser ESP32 steuern?', s2: '2. Welche Geräte sind verbaut?', s3: '3. Welches Board?', s4: '4. Welche Anbindung?', s5: '5. Welche Funktionen?', s6: '6. Deine Dateien',
+  lin: 'Heizung / Klima / Reifendruck', lin_d: 'Truma Combi und Aventa über die CP Plus, dazu Reifendrucksensoren', cool: 'Kühlbox', cool_d: 'Truma Cooler über Bluetooth',
+  both: 'Beides vorhanden? Dann braucht die Kühlbox einen eigenen ESP32. Die Seite einfach zweimal durchgehen.',
+  gas: 'Combi 4 / 6 Gas', gas_d: 'auch die E-Modelle mit 230 V', diesel: 'Combi Diesel', diesel_d: 'auch die E-Modelle mit 230 V', none: 'Keine Heizung', none_d: 'nur die Klimaanlage steuern',
+  ac: 'Klimaanlage Aventa', ac_d: 'Modi, Lüfter, Temperatur und Licht', tiresH: 'Reifendrucksensoren (Bluetooth). Je Sensor wird später seine MAC-Adresse gebraucht. Nicht jede Marke passt.',
+  fl: 'Vorne links', fr: 'Vorne rechts', rr: 'Hinten rechts', rl: 'Hinten links',
+  c44: 'C44', c44_d: 'eine Zone', c69: 'C69 / C96 DZ', c69_d: 'zwei Zonen',
+  bs3: 'ESP32-S3 mit Octal-PSRAM (empfohlen)', bs3_d: 'Modul N8R8 oder N16R8. Ohne Octal-PSRAM startet die Konfiguration nicht.',
+  besp32: 'Klassischer ESP32', besp32_d: 'zum Beispiel WROOM-32. Nur Heizung, ohne Aventa, Reifendruck, Entkokung und Status-LED.',
+  batom: 'M5Stack Atom Lite', batom_d: 'klein und getestet', bother: 'Anderer klassischer ESP32', bother_d: 'mit Bluetooth, kein S3',
+  adv: 'Erweitert: Pins für den LIN-Bus', tx: 'TX (sendet)', rx: 'RX (empfängt)', pinNote: 'Nur ändern, wenn anders verdrahtet ist. Pins, die das Board selbst braucht, fehlen in der Liste.',
+  wrover: 'ESP32-WROVER und ESP32-PICO-D4: GPIO16 und GPIO17 sind dort belegt, unter „Erweitert“ andere Pins wählen.',
+  api: 'Home Assistant', api_d: 'direkt, ohne weitere Software', mqtt: 'MQTT', mqtt_d: 'für Node-RED, ioBroker, openHAB oder einen vorhandenen Broker',
+  w1: 'Ein WLAN', w1_d: 'nur das Netz im Fahrzeug', w2: 'Zwei WLANs', w2_d: 'im Fahrzeug und zu Hause',
+  always: {heat: 'Bei der Heizung immer dabei: Raum und Boiler, Energiemix, Lüftermodus, Fehlercode, Verbindung zur CP Plus.', ac: 'Bei der Klimaanlage immer dabei: Modus, Lüfter, Temperatur, Licht und die AUTO-Anzeige der CP Plus.', cool: 'Immer dabei: Solltemperatur, Innentemperatur, Ein/Aus und Bluetooth-Verbindung.'},
+  only: {s3: 'Nur mit ESP32-S3.', api: 'Nur mit Anbindung an Home Assistant.'},
+  feat: {
+    timer: ['Timer', 'Start, Ende, Raum- und Wassertemperatur einstellen. Heizt immer mit Gas oder Diesel, nicht elektrisch.'],
+    status: ['Betriebsanzeigen', 'Heizmodus, aktive Energiequelle, eingestellte Werte, Betriebsstatus'],
+    switches: ['Schnellschalter', 'Raum auf 16 °C und Boiler auf 80 °C mit einem Klick'],
+    mains: ['Landstrom-Anzeige', '230 V an der Heizung, gültig nur bei laufender Heizung oder Boiler'],
+    decoking: ['Diesel-Entkokung', 'Knopf für 45 Minuten Heizen auf hoher Stufe. Heizt auf 30 °C, nur unter Aufsicht.'],
+    combi4: ['Zusatzwerte der Combi 4', 'experimentell: Wärmeanforderung, Lüfterstufe, Rohwerte'],
+    acauto: ['Klimaautomatik einstellen', 'AUTO der CP Plus schalten, nur bei ACC = ON im Servicemenü'],
+    coolinfo: ['Kompressor und Gerätestatus', 'zeigt, ob der Kompressor läuft und die Box eingeschaltet ist'],
+    turbo: ['Turbo', 'Turbo schalten und anzeigen'],
+    coolraw: ['Unklarer Temperaturwert', '„Ambient Temperature“ der C44. Bedeutung nicht geklärt, nicht die Außentemperatur.'],
+    diag: ['Diagnose', 'WLAN-Signal, Laufzeit, Chiptemperatur'], restart: ['Neustart-Knopf', 'startet den ESP32 neu'],
+    led: ['Status-LED', 'zeigt die Verbindung zur CP Plus. Nur für das Waveshare ESP32-S3-DEV-KIT (LED an GPIO38).'],
+    proxy: ['Bluetooth-Proxy', 'leitet Bluetooth-Geräte in der Nähe an Home Assistant weiter'],
+    web: ['Webseite auf dem ESP32', 'Bedienung im Browser ohne Home Assistant, mit Benutzername und Passwort'],
+  },
+  card1: 'Die technische Konfiguration. Hier muss nichts mehr geändert werden.', card1mqtt: 'Die technische Konfiguration. Bei MQTT unter „time“ die Zeitzone prüfen und ohne Internet den Router als Zeitserver eintragen. Ohne Home Assistant „discovery: false“ setzen.', card1mqttCool: 'Die technische Konfiguration. Ohne Home Assistant „discovery: false“ setzen.', card2: 'Hier kommen deine Zugangsdaten und MAC-Adressen hinein. Die Datei nicht weitergeben.',
+  overwrite: 'Schon eine secrets.yaml vorhanden? Nicht ersetzen, sondern nur die fehlenden Zeilen ergänzen. Sonst sind die alten Zugangsdaten weg.',
+  dl: 'Herunterladen', cp: 'Kopieren', copied: 'Kopiert', marked: 'Markiert, bitte selbst kopieren',
+  mFuel: 'Noch offen: In Abschnitt 2 die Heizung wählen. Danach erscheinen hier die Dateien.', mDevice: 'Ohne Heizung muss die Klimaanlage ausgewählt sein, dafür ist ein ESP32-S3 nötig.', mPins: 'TX und RX brauchen verschiedene Pins.',
+  plan: {label: 'Aufbau der gewählten Konfiguration', wifi: 'WLAN', open: 'Gerät wählen', heatGas: 'Combi Gas', heatDiesel: 'Combi Diesel', ac: 'Aventa', tires: 'Reifendruck', cooler: 'Kühlbox', broker: 'MQTT-Broker'},
+  next: 'So geht es weiter',
+  steps: {
+    files: 'Am PC: ESPHome installieren (<a href="ESPH">esphome.io</a>) und beide Dateien in denselben Ordner legen. Mit dem ESPHome-Add-on in Home Assistant: neues Gerät anlegen, dessen YAML komplett durch den Text aus <code>NAME</code> ersetzen, die Zeilen der <code>secrets.yaml</code> unter „Secrets“ einfügen.',
+    fill: 'In der <code>secrets.yaml</code> die Werte zwischen die Anführungszeichen schreiben. Über jeder Zeile steht, was hineingehört.',
+    flash: 'Am PC: ESP32 per USB anschließen und im Ordner <code>esphome run NAME</code> starten.',
+    flashHa: 'Mit dem Add-on: installieren und beim ersten Mal USB wählen. Spätere Updates laufen in beiden Fällen über WLAN.',
+    api: 'Home Assistant findet das Gerät und fragt nach dem Schlüssel, das ist der Wert von <code>api_encryption_key</code>.',
+    mqtt: 'Home Assistant legt die Geräte über den MQTT-Broker selbst an. In Node-RED, ioBroker oder openHAB die Topics des Brokers verwenden.',
+    wire: 'ESP32 an die CP Plus anschließen: <a href="HW">Verdrahtung und Teileliste</a>',
+    pair: 'Die CP Plus <a href="PAIR">neu anlernen</a>, damit sie den ESP32 erkennt.',
+    help: 'Klappt etwas nicht? <a href="TROUBLE">Fehlersuche</a>', helpCool: 'Mehr zur <a href="COOL">Einrichtung der Kühlbox</a>',
+  },
+  url: {HW: 'hardware/README.md', PAIR: 'TROUBLESHOOTING.md#1b-cp-plus-braucht-einen-freien-slave-slot-neu-anlernen', TROUBLE: 'TROUBLESHOOTING.md', COOL: 'FEATURES.md#kühlbox-c-serie'},
+  privacy: 'Datenschutz: Die Dateien entstehen nur in deinem Browser. Diese Seite fragt keine MAC-Adressen, IP-Adressen oder Passwörter ab, speichert nichts, setzt keine Cookies und überträgt deine Auswahl nicht. Die Seite liegt auf GitHub Pages, GitHub verarbeitet beim Aufruf wie jeder Webhoster die IP-Adresse des Besuchers.',
+  legal: 'Unabhängiges Projekt, nicht von der Truma Gerätetechnik GmbH & Co. KG und nicht mit ihr verbunden. TRUMA ist eine eingetragene Marke dieser Firma.',
+  tested: 'Stand der Tests: entwickelt und getestet mit einer Combi 6 DE von 2018, andere Modelle sind nicht sichergestellt. MQTT ist mit angeschlossener CP Plus noch nicht bestätigt.',
+  liab: 'Nutzung auf eigene Gefahr und ohne Gewähr. Neue Konfigurationen an Gas- und Dieselheizungen immer unter Aufsicht testen.',
+  sHead: ['secrets.yaml für die Konfiguration aus dem esphome-truma Konfigurator', 'Werte zwischen die Anführungszeichen schreiben. Diese Datei nicht weitergeben.', 'Enthält ein Wert selbst ein einfaches Anführungszeichen, dieses doppelt schreiben: \'\'', 'Schon eine secrets.yaml vorhanden? Nicht ersetzen, nur fehlende Zeilen ergänzen.'],
+  sec: {
+    wifi: ['WLAN im Fahrzeug: Name und Passwort'], wifi2: ['WLAN zu Hause: Name und Passwort'],
+    key: ['Schlüssel, 32 Byte in Base64. Erzeugen am Mac und unter Linux: openssl rand -base64 32', 'Windows PowerShell: $b=New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)', 'Ein leerer Schlüssel wird abgelehnt.'],
+    mqtt: ['MQTT-Broker: Adresse, Benutzername und Passwort'], web: ['Webseite auf dem ESP32: Benutzername und Passwort frei wählen'],
+    coolmac: ['MAC-Adresse der Kühlbox, Form AA:BB:CC:DD:EE:FF. Ablesen mit nRF Connect oder der Truma App,', 'die Kühlbox danach aus der App entfernen: Es ist nur eine Bluetooth-Verbindung möglich.'], tiremac: ['MAC-Adressen der Reifendrucksensoren, Form AA:BB:CC:DD:EE:FF'],
+  },
+},
+en: {
+  title: 'ESPHome configuration for Truma', lead: 'Pick your devices and functions, download two ready-made files.',
+  s1: '1. What should this ESP32 control?', s2: '2. Which devices do you have?', s3: '3. Which board?', s4: '4. Which connection?', s5: '5. Which functions?', s6: '6. Your files',
+  lin: 'Heater / air conditioner / tire pressure', lin_d: 'Truma Combi and Aventa via the CP Plus, plus tire pressure sensors', cool: 'Cooler', cool_d: 'Truma Cooler via Bluetooth',
+  both: 'Got both? The cooler then needs its own ESP32. Just go through this page twice.',
+  gas: 'Combi 4 / 6 gas', gas_d: 'including the E models with 230 V', diesel: 'Combi diesel', diesel_d: 'including the E models with 230 V', none: 'No heater', none_d: 'control the air conditioner only',
+  ac: 'Aventa air conditioner', ac_d: 'modes, fan, temperature and light', tiresH: 'Tire pressure sensors (Bluetooth). You will need the MAC address of each sensor later. Not every brand works.',
+  fl: 'Front left', fr: 'Front right', rr: 'Rear right', rl: 'Rear left',
+  c44: 'C44', c44_d: 'single zone', c69: 'C69 / C96 DZ', c69_d: 'dual zone',
+  bs3: 'ESP32-S3 with Octal PSRAM (recommended)', bs3_d: 'N8R8 or N16R8 module. The configuration does not start without Octal PSRAM.',
+  besp32: 'Classic ESP32', besp32_d: 'for example WROOM-32. Heater only, without Aventa, tire pressure, de-coking and status LED.',
+  batom: 'M5Stack Atom Lite', batom_d: 'small and tested', bother: 'Other classic ESP32', bother_d: 'with Bluetooth, not an S3',
+  adv: 'Advanced: pins for the LIN bus', tx: 'TX (sends)', rx: 'RX (receives)', pinNote: 'Only change these if you wired it differently. Pins the board needs for itself are not listed.',
+  wrover: 'ESP32-WROVER and ESP32-PICO-D4: GPIO16 and GPIO17 are taken there, pick other pins under "Advanced".',
+  api: 'Home Assistant', api_d: 'directly, no other software needed', mqtt: 'MQTT', mqtt_d: 'for Node-RED, ioBroker, openHAB or an existing broker',
+  w1: 'One Wi-Fi network', w1_d: 'only the one in the vehicle', w2: 'Two Wi-Fi networks', w2_d: 'in the vehicle and at home',
+  always: {heat: 'Always included for the heater: room and boiler, energy mix, fan mode, error code, connection to the CP Plus.', ac: 'Always included for the air conditioner: mode, fan, temperature, light and the AUTO display of the CP Plus.', cool: 'Always included: target temperature, interior temperature, on/off and Bluetooth connection.'},
+  only: {s3: 'ESP32-S3 only.', api: 'Only with the Home Assistant connection.'},
+  feat: {
+    timer: ['Timer', 'set start, end, room and water temperature. Always heats with gas or diesel, not with electricity.'],
+    status: ['Operating status', 'heating mode, active energy source, set values, operating status'],
+    switches: ['Quick switches', 'room to 16 °C and boiler to 80 °C with one click'],
+    mains: ['Shore power display', '230 V at the heater, only valid while heater or boiler run'],
+    decoking: ['Diesel de-coking', 'button for 45 minutes of heating at high level. Heats to 30 °C, only under supervision.'],
+    combi4: ['Extra values of the Combi 4', 'experimental: heat demand, fan level, raw values'],
+    acauto: ['Set automatic climate control', 'switch AUTO of the CP Plus, only with ACC = ON in the service menu'],
+    coolinfo: ['Compressor and device status', 'shows whether the compressor runs and the cooler is on'],
+    turbo: ['Turbo', 'switch and display turbo'],
+    coolraw: ['Unclear temperature value', '"Ambient Temperature" of the C44. Meaning unknown, not the outside temperature.'],
+    diag: ['Diagnostics', 'Wi-Fi signal, uptime, chip temperature'], restart: ['Restart button', 'restarts the ESP32'],
+    led: ['Status LED', 'shows the connection to the CP Plus. Only for the Waveshare ESP32-S3-DEV-KIT (LED on GPIO38).'],
+    proxy: ['Bluetooth proxy', 'forwards nearby Bluetooth devices to Home Assistant'],
+    web: ['Web page on the ESP32', 'control in the browser without Home Assistant, with user name and password'],
+  },
+  card1: 'The technical configuration. Nothing left to change here.', card1mqtt: 'The technical configuration. With MQTT, check the time zone under "time" and enter your router as time server if there is no internet. Without Home Assistant, set "discovery: false".', card1mqttCool: 'The technical configuration. Without Home Assistant, set "discovery: false".', card2: 'Your credentials and MAC addresses go in here. Do not share this file.',
+  overwrite: 'Already have a secrets.yaml? Do not replace it, only add the missing lines. Otherwise your old credentials are gone.',
+  dl: 'Download', cp: 'Copy', copied: 'Copied', marked: 'Selected, please copy it yourself',
+  mFuel: 'Still open: choose the heater in section 2. The files then appear here.', mDevice: 'Without a heater the air conditioner has to be selected, which needs an ESP32-S3.', mPins: 'TX and RX need different pins.',
+  plan: {label: 'Layout of the selected configuration', wifi: 'Wi-Fi', open: 'choose a device', heatGas: 'Combi gas', heatDiesel: 'Combi diesel', ac: 'Aventa', tires: 'Tire pressure', cooler: 'Cooler', broker: 'MQTT broker'},
+  next: 'What to do next',
+  steps: {
+    files: 'On a PC: install ESPHome (<a href="ESPH">esphome.io</a>) and put both files into the same folder. With the ESPHome add-on in Home Assistant: create a new device, replace its entire YAML with the text from <code>NAME</code> and paste the lines of <code>secrets.yaml</code> under "Secrets".',
+    fill: 'Write the values between the quotation marks in <code>secrets.yaml</code>. The comment above each line says what goes in.',
+    flash: 'On a PC: connect the ESP32 via USB and run <code>esphome run NAME</code> in the folder.',
+    flashHa: 'With the add-on: install, and choose USB the first time. Later updates work over Wi-Fi either way.',
+    api: 'Home Assistant finds the device and asks for the key, which is the value of <code>api_encryption_key</code>.',
+    mqtt: 'Home Assistant creates the entities via the MQTT broker by itself. In Node-RED, ioBroker or openHAB use the topics of the broker.',
+    wire: 'Connect the ESP32 to the CP Plus: <a href="HW">wiring and parts list</a>',
+    pair: '<a href="PAIR">Re-pair the CP Plus</a> so that it recognises the ESP32.',
+    help: 'Something not working? <a href="TROUBLE">Troubleshooting</a>', helpCool: 'More about <a href="COOL">setting up the cooler</a>',
+  },
+  url: {HW: 'hardware/README.en.md', PAIR: 'TROUBLESHOOTING.en.md#1b-cp-plus-needs-a-free-slave-slot-re-pairing', TROUBLE: 'TROUBLESHOOTING.en.md', COOL: 'FEATURES.en.md#cooler-c-series'},
+  privacy: 'Privacy: the files are created in your browser only. This page does not ask for MAC addresses, IP addresses or passwords, stores nothing, sets no cookies and does not transmit your selection. The page is hosted on GitHub Pages, and like any web host GitHub processes the visitor\'s IP address when the page is opened.',
+  legal: 'Independent project, not made by or affiliated with Truma Gerätetechnik GmbH & Co. KG. TRUMA is a registered trademark of that company.',
+  tested: 'Test status: developed and tested with a Combi 6 DE from 2018, other models are not guaranteed. MQTT is not yet confirmed with a CP Plus connected.',
+  liab: 'Use at your own risk and without warranty. Always test new configurations on gas and diesel heaters under supervision.',
+  sHead: ['secrets.yaml for the configuration from the esphome-truma configurator', 'Write the values between the quotation marks. Do not share this file.', 'If a value contains a single quotation mark itself, write it twice: \'\'', 'Already have a secrets.yaml? Do not replace it, only add the missing lines.'],
+  sec: {
+    wifi: ['Wi-Fi in the vehicle: name and password'], wifi2: ['Wi-Fi at home: name and password'],
+    key: ['Key, 32 bytes in Base64. Create one on macOS and Linux: openssl rand -base64 32', 'Windows PowerShell: $b=New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)', 'An empty key is rejected.'],
+    mqtt: ['MQTT broker: address, user name and password'], web: ['Web page on the ESP32: choose any user name and password'],
+    coolmac: ['MAC address of the cooler, format AA:BB:CC:DD:EE:FF. Look it up with nRF Connect or the Truma app,', 'then remove the cooler from the app: only one Bluetooth connection is possible.'], tiremac: ['MAC addresses of the tire pressure sensors, format AA:BB:CC:DD:EE:FF'],
+  },
+}};
+</script>
+
+<script>
+{
+const $ = q => document.querySelector(q), $$ = q => document.querySelectorAll(q), form = $('#f');
+let lang = new URLSearchParams(location.search).get('lang');
+if (lang !== 'de' && lang !== 'en') lang = navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en';
+let files = [];
+
+// All markup below is built from the fixed texts above, there is no free text input on this page.
+const opt = (type, name, value, key, on) => `<label class="o"><input type="${type}" name="${name}" value="${value}"${on ? ' checked' : ''}><span><b data-t="${key}"></b><small data-t="${key}_d"></small></span></label>`;
+const set = (n, body) => `<fieldset><legend data-t="s${n}"></legend>${body}</fieldset>`;
+form.innerHTML =
+  set(1, `<div class="opt two">${opt('radio', 'way', 'lin', 'lin', 1)}${opt('radio', 'way', 'cool', 'cool')}</div><p class="note" data-t="both"></p>`)
+  + set(2, `<div data-way="lin"><div class="opt three">${opt('radio', 'fuel', 'gas', 'gas')}${opt('radio', 'fuel', 'diesel', 'diesel')}${opt('radio', 'fuel', 'none', 'none')}</div>
+    <div class="opt">${opt('checkbox', 'ac', '1', 'ac')}</div><p class="note" data-t="tiresH"></p>
+    <div class="opt four">${Object.keys(TIRES).map(t => opt('checkbox', 'tires', t, t)).join('')}</div><p class="note" id="s3hint"></p></div>
+    <div data-way="cool" class="opt two">${opt('radio', 'cooler', 'c44', 'c44', 1)}${opt('radio', 'cooler', 'c69', 'c69')}</div>`)
+  + set(3, `<div data-way="lin"><div class="opt">${opt('radio', 'boardLin', 's3', 'bs3', 1)}${opt('radio', 'boardLin', 'esp32', 'besp32')}</div><p class="note" id="wrover" data-t="wrover"></p>
+    <details><summary data-t="adv"></summary><div class="pins"><label><span data-t="tx"></span><select name="tx"></select></label><label><span data-t="rx"></span><select name="rx"></select></label></div><p class="note" data-t="pinNote"></p></details></div>
+    <div data-way="cool" class="opt">${opt('radio', 'boardCool', 'atom', 'batom', 1)}${opt('radio', 'boardCool', 'esp32', 'bother')}</div>`)
+  + set(4, `<div class="opt two">${opt('radio', 'conn', 'api', 'api', 1)}${opt('radio', 'conn', 'mqtt', 'mqtt')}</div>
+    <div class="opt two">${opt('radio', 'wifi', '1', 'w1', 1)}${opt('radio', 'wifi', '2', 'w2')}</div>`)
+  + set(5, `<div class="opt rows">${FEATURES.map(f => `<label class="o" id="F${f.id}"><input type="checkbox" name="feats" value="${f.id}"${f.on ? ' checked' : ''}><span><b></b><small></small></span></label>`).join('')}</div><p class="note" id="always"></p>`);
+
+const chosen = {};  // pins per board, survive switching the board
+let board = '';
+function pins(b) {
+  if (b === board) return;
+  if (board) chosen[board] = [form.tx.value, form.rx.value];
+  const p = PINS[board = b];
+  [[form.tx, p.tx], [form.rx, [...p.tx, ...(p.rxOnly || [])]]].forEach(([el, l], i) => {
+    el.innerHTML = l.map(n => `<option value="${n}">GPIO${n}</option>`).join('');
+    el.value = (chosen[b] || p.def)[i];
+  });
+}
+// A blocked option is shown unchecked and gets its tick back once it is possible again
+function block(box, off) {
+  if (off && !box.disabled) { box.dataset.was = box.checked ? 1 : ''; box.checked = false; }
+  if (!off && box.disabled) box.checked = !!box.dataset.was;
+  box.disabled = off;
+}
+
+// Line numbers and highlighting; the text content stays identical to the file
+const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const paint = text => text.replace(/\n$/, '').split('\n').map(l => {
+  const [, code, note] = l.match(/^((?:[^#"']|"[^"]*"|'[^']*'|#(?! |$))*)(.*)$/);
+  return '<i>' + esc(code).replace(/^(\s*(?:- )?)([\w.]+:)/, '$1<span class="k">$2</span>').replace(/!secret \w+/, '<span class="s">$&</span>')
+    + (note.startsWith('#') ? `<span class="c">${esc(note)}</span>` : esc(note)) + '</i>\n';
+}).join('');
+function plan(s, t) {
+  const node = (name, sub, cls = '') => `<div class="node ${cls}"><b>${name}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const wire = (name, cls = '') => `<div class="wire ${cls}">${name}</div>`;
+  const devices = [heat(s) && (diesel(s) ? t.heatDiesel : t.heatGas), s.ac && t.ac].filter(Boolean).join(' + ');
+  const ends = cool(s) ? [wire('Bluetooth', 'ble') + node(t.cooler, s.cooler === 'c44' ? 'C44' : 'C69 / C96 DZ')]
+    : [wire('LIN') + node('CP Plus') + wire('LIN') + node(devices || t.open, '', devices ? '' : 'open')];
+  if (s.tires.length) ends.push(wire('Bluetooth', 'ble') + node(t.tires, `${s.tires.length} × BLE`));
+  $('#plan').setAttribute('role', 'group'); $('#plan').setAttribute('aria-label', t.label);
+  $('#plan').innerHTML = node(s.conn === 'api' ? 'Home Assistant' : t.broker, s.conn === 'api' ? 'API' : '') + wire(t.wifi, 'ble')
+    + node(s3(s) ? 'ESP32-S3' : s.board === 'atom' ? 'M5Stack Atom Lite' : 'ESP32', lin(s) ? `TX ${s.tx} · RX ${s.rx}` : '', 'esp')
+    + `<div class="ends${ends.length > 1 ? ' fork' : ''}">${ends.map(e => `<div>${e}</div>`).join('')}</div>`;
+}
+
+function sync() {
+  const t = T[lang], way = form.way.value, only = way === 'lin' && form.boardLin.value !== 's3';
+  $$('[name=ac],[name=tires]').forEach(e => block(e, only));
+  for (const f of FEATURES) block($('#F' + f.id + ' input'), !!blocked(f, {way, board: form.boardLin.value, conn: form.conn.value}));
+  const d = new FormData(form);
+  const s = {way, fuel: d.get('fuel') || '', cooler: d.get('cooler'), board: d.get(way === 'lin' ? 'boardLin' : 'boardCool'), conn: d.get('conn'), wifi2: d.get('wifi') === '2',
+    ac: d.has('ac'), tires: d.getAll('tires'), feats: d.getAll('feats')};
+  $$('[data-way]').forEach(e => e.hidden = e.dataset.way !== way);
+  $('#s3hint').textContent = only ? t.only.s3 : '';
+  $('#wrover').hidden = s.board !== 'esp32';
+  const eff = norm(s);
+  for (const f of FEATURES) {
+    const row = $('#F' + f.id), why = blocked(f, eff);
+    row.hidden = !f.show(eff);
+    row.querySelector('b').textContent = t.feat[f.id][0];
+    row.querySelector('small').textContent = t.feat[f.id][1].replace(/\.$/, '') + (why ? '. ' + t.only[why] : t.feat[f.id][1].endsWith('.') ? '.' : '');
+  }
+  $('#always').textContent = [heat(eff) && t.always.heat, eff.ac && t.always.ac, cool(eff) && t.always.cool].filter(Boolean).join(' ');
+  if (way === 'lin') { pins(s.board); s.tx = +form.tx.value; s.rx = +form.rx.value; }
+
+  plan({...eff, tx: s.tx, rx: s.rx}, t.plan);
+  const miss = missing({...eff, tx: s.tx, rx: s.rx});
+  $('#todo').hidden = !miss; $('#todo').textContent = miss ? t[miss] : '';
+  $('#cards').hidden = !!miss;
+  const name = way === 'cool' ? 'truma-cooler.yaml' : 'truma.yaml';
+  if (!miss) {
+    const b = build(s);
+    files = [[b.name, b.yaml], ['secrets.yaml', secrets(b, t)]];
+    $('#n1').textContent = b.name;
+    $('#card1').textContent = eff.conn === 'api' ? t.card1 : heat(eff) || eff.ac ? t.card1mqtt : t.card1mqttCool;
+    files.forEach((f, i) => $('#p' + i).innerHTML = paint(f[1]));
+  }
+  const link = k => `${REPO}/blob/main/${t.url[k]}" target="_blank" rel="noopener noreferrer`;
+  $('#steps').innerHTML = (way === 'cool' ? ['files', 'fill', 'flash', 'flashHa', s.conn, 'helpCool'] : ['files', 'fill', 'flash', 'flashHa', 'wire', 'pair', s.conn, 'help'])
+    .map(k => '<li>' + t.steps[k].replaceAll('NAME', name).replace(/href="([A-Z]+)"/g, (_, u) => `href="${u === 'ESPH' ? 'https://esphome.io/" target="_blank" rel="noopener noreferrer' : link(u)}"`) + '</li>').join('');
+}
+function setLang(l) {
+  lang = l; document.documentElement.lang = l; document.title = T[l].title;
+  $$('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t] ?? '');
+  $$('[data-t$="_d"]').forEach(e => e.hidden = !e.textContent);
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  sync();
+}
+form.addEventListener('change', sync);
+form.addEventListener('submit', e => e.preventDefault());
+$$('[data-lang]').forEach(b => b.onclick = () => {
+  setLang(b.dataset.lang);
+  try { history.replaceState(null, '', '?lang=' + lang); } catch {}  // keeps the language on reload
+});
+$$('[data-dl]').forEach(b => b.onclick = () => {
+  const [name, text] = files[b.dataset.dl], a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: 'application/yaml'}));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+$$('[data-cp]').forEach(b => b.onclick = async () => {
+  let done = 'copied';
+  try { await navigator.clipboard.writeText(files[b.dataset.cp][1]); }
+  catch { getSelection().selectAllChildren($('#p' + b.dataset.cp)); done = 'marked'; }  // no clipboard access, e.g. an offline copy
+  b.textContent = T[lang][done];
+  clearTimeout(b.timer);
+  b.timer = setTimeout(() => b.textContent = T[lang].cp, 2500);
+});
+$('#ver').textContent = 'ESPHome ≥ ' + ESPHOME;
+setLang(lang);
+}
+</script>
+</body>
+</html>
