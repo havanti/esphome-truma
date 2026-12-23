@@ -155,7 +155,7 @@ results in an issue.
 
 ## Home Assistant API or MQTT
 
-> **New:** The components `truma_inetbox` and `truma_cooler` run either over the native ESPHome API or over MQTT. The code stays the same, the choice is made in the YAML only. Tested on the bench (ESP32-S3, ESPHome 2026.11.3, Mosquitto), not yet confirmed with a CP Plus attached.
+> **New:** The components `truma_inetbox` and `truma_cooler` run either over the native ESPHome API or over MQTT. The code stays the same, the choice is made in the YAML only. Tested on the bench with a CP Plus (ESP32-S3, Mosquitto), not yet confirmed in a vehicle.
 
 The examples without `_MQTT_` in the file name use the API. If you want to connect other systems such as Node-RED, ioBroker or openHAB, instead of Home Assistant or in addition to it, switch to MQTT. Via MQTT discovery Home Assistant creates the same entities as via the API, 56 of 56 in the test, with the same limits and steps. Commands from Home Assistant (targets, fan mode, selects) arrive over MQTT just the same.
 

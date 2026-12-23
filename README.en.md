@@ -100,7 +100,7 @@ Requires ESPHome >= 2026.12.2. All Combi models with output and fuel are listed 
 
 If you only use Home Assistant, stay with the API. MQTT is worth it if Node-RED, ioBroker or openHAB should read or
 switch as well, or if you already run a broker. Every example has an MQTT variant with `_MQTT_` in the file name.
-MQTT has been tested on the bench, not yet confirmed with a CP Plus attached.
+MQTT has been tested on the bench with a CP Plus, not yet confirmed in a vehicle.
 
 - [Comparison, switching and topics](CONFIGURATION.en.md#home-assistant-api-or-mqtt)
 - [Without Home Assistant in the vehicle](CONFIGURATION.en.md#without-home-assistant-in-the-vehicle), broker in the vehicle,

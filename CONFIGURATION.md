@@ -156,7 +156,7 @@ alles wie vorher. Rückmeldungen bitte als Issue.
 
 ## Home Assistant API oder MQTT
 
-> **Neu:** Die Komponenten `truma_inetbox` und `truma_cooler` laufen wahlweise über die native ESPHome-API oder über MQTT. Am Code ändert sich dabei nichts, die Wahl steckt allein in der YAML. Am Prüfaufbau getestet (ESP32-S3, ESPHome 2026.11.3, Mosquitto), mit angeschlossener CP Plus noch nicht bestätigt.
+> **Neu:** Die Komponenten `truma_inetbox` und `truma_cooler` laufen wahlweise über die native ESPHome-API oder über MQTT. Am Code ändert sich dabei nichts, die Wahl steckt allein in der YAML. Am Prüfaufbau mit CP Plus getestet (ESP32-S3, Mosquitto), im Fahrzeug noch nicht bestätigt.
 
 Die Beispiele ohne `_MQTT_` im Dateinamen nutzen die API. Wer andere Systeme wie Node-RED, ioBroker oder openHAB anbinden will, statt Home Assistant oder zusätzlich, stellt auf MQTT um. Home Assistant legt über MQTT-Discovery dieselben Entitäten an wie über die API, im Test 56 von 56, mit denselben Grenzen und Schrittweiten. Befehle aus Home Assistant (Sollwerte, Lüfterstufe, Auswahlfelder) kommen über MQTT genauso an.
 

@@ -100,7 +100,7 @@ Erfordert ESPHome >= 2026.12.2. Alle Combi-Modelle mit Leistung und Brennstoff s
 
 Wer nur Home Assistant nutzt, bleibt bei der API. MQTT lohnt sich, wenn Node-RED, ioBroker oder openHAB mitlesen oder
 schalten sollen oder ohnehin ein Broker läuft. Zu jedem Beispiel gibt es eine MQTT-Variante mit `_MQTT_` im Dateinamen.
-MQTT ist am Prüfaufbau getestet, mit angeschlossener CP Plus noch nicht bestätigt.
+MQTT ist am Prüfaufbau mit CP Plus getestet, im Fahrzeug noch nicht bestätigt.
 
 - [Vergleich, Umstellen und Topics](CONFIGURATION.md#home-assistant-api-oder-mqtt)
 - [Ohne Home Assistant im Fahrzeug](CONFIGURATION.md#ohne-home-assistant-im-fahrzeug), Broker im Fahrzeug, zu Hause oder im
