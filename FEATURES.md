@@ -153,7 +153,7 @@ Die Beispielkonfiguration nutzt diese LED mit zwei Signalen:
 - Erkennbar ob der ESP überhaupt kommuniziert, bevor WLAN oder HA verfügbar ist
 - Hilfreich bei der Erstinbetriebnahme und Fehlersuche vor Ort
 
-**Hinweis zum 90-Sekunden-Timeout:** Der `CP_PLUS_CONNECTED`-Sensor meldet `false` erst 90 Sekunden nach dem letzten empfangenen LIN-Paket. Wird die CP Plus physisch getrennt, bleibt die LED daher noch bis zu 90 Sekunden grün — so ist der Sensor ausgelegt, damit kurze Unterbrechungen nicht gleich als Trennung gelten.
+**Hinweis zum 90-Sekunden-Timeout:** Der `CP_PLUS_CONNECTED`-Sensor geht an, sobald die CP Plus die Box nach dem Start des ESP zum ersten Mal angesprochen hat. Er meldet `false` erst 90 Sekunden nach dem letzten gültigen LIN-Paket, egal für welches Gerät es war. Er zeigt also, dass die CP Plus am Bus aktiv ist. Ob die Box dort noch angemeldet ist, zeigt er nicht. Wird die CP Plus physisch getrennt, bleibt die LED daher noch bis zu 90 Sekunden grün — so ist der Sensor ausgelegt, damit kurze Unterbrechungen nicht gleich als Trennung gelten.
 
 Die Implementierung verwendet zwei ESPHome-Globals (`led_color`, `led_ticks`) und ein 100-ms-Intervall als LED-Treiber, sodass andere Intervalle (Alive-Anzeige) und Switch-Aktionen (TX-Kommandos) die LED durch einfaches Setzen dieser Variablen ansteuern können.
 

@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <atomic>
+
 #include "LinBusLog.h"
 #include "esphome/core/component.h"
 #include "esphome/components/uart/uart.h"
@@ -59,6 +61,9 @@ class LinBusListener : public PollingComponent, public uart::UARTDevice {
   void set_fault_pin(GPIOPin *pin) { this->fault_pin_ = pin; }
   void set_observer_mode(bool val) { this->observer_mode_ = val; }
   bool get_lin_bus_fault() { return fault_on_lin_bus_reported_ > LIN_FAULT_REPORT_TICKS; }
+  // micros() of the last frame with a valid checksum, 0 before the first. Every frame starts with a header from the
+  // CP Plus, so this shows it is alive even when it does not address us.
+  uint32_t get_last_valid_frame() const { return this->last_valid_frame_.load(std::memory_order_relaxed); }
 
   void process_lin_msg_queue(TickType_t xTicksToWait);
   void process_log_queue(TickType_t xTicksToWait);
@@ -68,6 +73,8 @@ class LinBusListener : public PollingComponent, public uart::UARTDevice {
   GPIOPin *cs_pin_ = nullptr;
   GPIOPin *fault_pin_ = nullptr;
   bool observer_mode_ = false;
+  // Written by the UART task, read by the main loop.
+  std::atomic<uint32_t> last_valid_frame_{0};
 
   // Must only be called from uartEventTask_ — not ISR-safe, not main-loop-safe.
   void write_lin_answer_(const uint8_t *data, uint8_t len);
@@ -113,6 +120,8 @@ class LinBusListener : public PollingComponent, public uart::UARTDevice {
   // up to 8 byte data frame + CRC
   uint8_t current_data_[9] = {};
   uint32_t last_data_received_ = 0;
+  // micros() of the last byte stored in current_data_. last_data_received_ also moves without reading a byte.
+  uint32_t last_frame_byte_ = 0;
 
   void current_state_reset_() {
     this->current_state_ = READ_STATE_BREAK;
