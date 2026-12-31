@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/havanti/esphome-truma/releases"><img src="https://img.shields.io/github/v/release/havanti/esphome-truma?style=for-the-badge&color=blue" height="36" alt="Release"></a>
   <a href="https://github.com/havanti/esphome-truma"><img src="https://img.shields.io/github/stars/havanti/esphome-truma?style=for-the-badge&color=yellow" height="36" alt="Stars"></a>
-  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.2-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.2"></a>
+  <a href="https://esphome.io"><img src="https://img.shields.io/badge/ESPHome-%E2%89%A52026.12.3-blue?style=for-the-badge" height="36" alt="ESPHome ≥ 2026.12.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" height="36" alt="License: GPL v3"></a>
 </p>
 
@@ -89,7 +89,7 @@ Commissioning problems? → [Troubleshooting guide (TROUBLESHOOTING.en.md)](TROU
 
 ## Compatibility
 
-Requires ESPHome >= 2026.12.2. All Combi models with output and fuel are listed in the
+Requires ESPHome >= 2026.12.3. All Combi models with output and fuel are listed in the
 [model overview](CONFIGURATION.en.md#supported-models).
 
 > **Compatibility note:** Developed and tested with a Truma Combi 6DE (2018 model year, Eberspächer burner). Whether other models — in particular newer diesel generations with a burner developed by Truma themselves (without Eberspächer) — are also compatible has not been verified. Feedback on this is very welcome — please open an [issue](https://github.com/havanti/esphome-truma/issues).
