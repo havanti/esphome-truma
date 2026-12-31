@@ -18,11 +18,10 @@ with an ESP32 in your campervan, via Home Assistant or MQTT.
 
 > 🔴 **Note**
 >
+> **New in 1.1.5:** `CP_PLUS_CONNECTED` stays on while the LIN bus is active, even if the CP Plus is asleep.
+>
 > **New in 1.1.4:** If the ESP32 restarts during diesel de-coking, it switches the heater off afterwards. If you copied an
 > S3 diesel example, please [update it](CHANGELOG.en.md). Also new is the configurator, see below.
->
-> **New in 1.1.3:** The S3 examples report the tire pressure down to 0 bar and temperatures below 0 °C. If you copied them,
-> take over the `on_ble_advertise:` block again.
 
 <p align="center">
   <img src="img/havanti_en.webp" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">

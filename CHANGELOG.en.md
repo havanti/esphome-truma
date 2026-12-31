@@ -30,6 +30,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.1.5: `CP_PLUS_CONNECTED` with a sleeping CP Plus C3 (issue #53), only disconnecting a CP Plus 4 tested on the bench
 - 1.1.4: switching the heater off after a restart during de-coking, tested on the bench
 - 1.1.3: tire pressure down to 0 bar and temperature below 0 °C, S3 examples
 - 1.1.2: LIN processing on core 1 with the UART interrupt, on the classic ESP32
@@ -41,6 +42,12 @@ Tested against:
 
 ---
 
+
+## [1.1.5] — 2026-12-31 — CP Plus connection status
+
+### Changed
+- `CP_PLUS_CONNECTED` stays on while the LIN bus is active, even if a sleeping CP Plus does not address the box for more
+  than 90 seconds (issue #53). Not confirmed on the CP Plus C3 yet.
 
 ## [1.1.4] — 2026-12-23 — De-coking and configurator
 

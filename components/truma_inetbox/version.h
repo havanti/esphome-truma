@@ -8,7 +8,7 @@
 namespace esphome {
 namespace truma_inetbox {
 
-static constexpr const char *TRUMA_INETBOX_VERSION = "1.1.4";
+static constexpr const char *TRUMA_INETBOX_VERSION = "1.1.5";
 
 }  // namespace truma_inetbox
 }  // namespace esphome
