@@ -43,7 +43,7 @@ Tested against:
 ---
 
 
-## [1.1.5] — 2026-12-31 — CP Plus connection status
+## [1.1.5] — 2027-01-01 — CP Plus connection status
 
 ### Changed
 - `CP_PLUS_CONNECTED` stays on while the LIN bus is active, even if a sleeping CP Plus does not address the box for more

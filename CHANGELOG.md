@@ -43,7 +43,7 @@ Getestet mit:
 ---
 
 
-## [1.1.5] — 2026-12-31 — Verbindungsanzeige der CP Plus
+## [1.1.5] — 2027-01-01 — Verbindungsanzeige der CP Plus
 
 ### Geändert
 - `CP_PLUS_CONNECTED` bleibt an, solange auf dem LIN-Bus Betrieb ist, auch wenn eine ruhende CP Plus die Box länger als
