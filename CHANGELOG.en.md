@@ -30,6 +30,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.1.6: commands after a rejected command (issue #54), tested on the bench with a CP Plus 4
 - 1.1.5: `CP_PLUS_CONNECTED` with a sleeping CP Plus C3 (issue #53), only disconnecting a CP Plus 4 tested on the bench
 - 1.1.4: switching the heater off after a restart during de-coking, tested on the bench
 - 1.1.3: tire pressure down to 0 bar and temperature below 0 °C, S3 examples
@@ -42,6 +43,12 @@ Tested against:
 
 ---
 
+
+## [1.1.6] — 2027-01-01 — Rejected commands
+
+### Fixed
+- If the CP Plus rejected a command, such as Boost, the next command was lost and further ones were not accepted for a
+  moment. Now only the rejected command is dropped (issue #54). Not confirmed on the CP Plus C3 yet.
 
 ## [1.1.5] — 2027-01-01 — CP Plus connection status
 

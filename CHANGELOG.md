@@ -30,6 +30,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.1.6: Befehle nach einem abgelehnten Befehl (Issue #54), am Prüfaufbau mit einer CP Plus 4 getestet
 - 1.1.5: `CP_PLUS_CONNECTED` bei ruhender CP Plus C3 (Issue #53), am Prüfaufbau nur das Trennen einer CP Plus 4 getestet
 - 1.1.4: Abschalten der Heizung nach einem Neustart während der Entkokung, am Prüfaufbau getestet
 - 1.1.3: Reifendruck bis 0 bar und Temperatur unter 0 °C, S3-Beispiele
@@ -42,6 +43,12 @@ Getestet mit:
 
 ---
 
+
+## [1.1.6] — 2027-01-01 — Abgelehnte Befehle
+
+### Behoben
+- Lehnte die CP Plus einen Befehl ab, etwa den Boost, ging der nächste Befehl verloren und weitere wurden kurz nicht
+  angenommen. Jetzt fällt nur der abgelehnte Befehl weg (Issue #54). An der CP Plus C3 noch nicht bestätigt.
 
 ## [1.1.5] — 2027-01-01 — Verbindungsanzeige der CP Plus
 
