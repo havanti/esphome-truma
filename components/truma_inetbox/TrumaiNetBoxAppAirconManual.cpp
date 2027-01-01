@@ -44,13 +44,14 @@ StatusFrameAirconManualResponse *TrumaiNetBoxAppAirconManual::update_prepare() {
     this->update_status_.target_temp_aircon = TargetTemp::TARGET_TEMP_22C;
   }
 
+  this->update_status_origin_ = this->update_status_;
   this->update_status_prepared_.store(true);
   return &this->update_status_;
 }
 
 void TrumaiNetBoxAppAirconManual::create_update_data(StatusFrame *response, uint8_t *response_len,
                                                      uint8_t command_counter) {
-  TrumaStausFrameResponseStorage<StatusFrameAirconManual, StatusFrameAirconManualResponse>::update_submitted();
+  this->update_submitted(command_counter);
   status_frame_create_empty(response, STATUS_FRAME_AIRCON_MANUAL_RESPONSE, sizeof(StatusFrameAirconManualResponse),
                             command_counter);
 
