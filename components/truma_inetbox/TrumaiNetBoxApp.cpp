@@ -269,6 +269,8 @@ const uint8_t *TrumaiNetBoxApp::lin_multiframe_received(const uint8_t *message, 
       return nullptr;
     }
   }
+  // A sleeping CP Plus may push a status without a heartbeat; that addresses the box as well.
+  this->device_registered_.store(micros(), std::memory_order_relaxed);
 
   if (message[0] == LIN_SID_READ_STATE_BUFFER) {
     // Example: BA.00.1F.00.1E.00.00.22.FF.FF.FF (11)

@@ -30,6 +30,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.1.5: `CP_PLUS_CONNECTED` bei ruhender CP Plus C3 (Issue #53), am Prüfaufbau nur das Trennen einer CP Plus 4 getestet
 - 1.1.4: Abschalten der Heizung nach einem Neustart während der Entkokung, am Prüfaufbau getestet
 - 1.1.3: Reifendruck bis 0 bar und Temperatur unter 0 °C, S3-Beispiele
 - 1.1.2: LIN-Verarbeitung auf dem Kern 1 beim UART-Interrupt, am klassischen ESP32
@@ -41,6 +42,12 @@ Getestet mit:
 
 ---
 
+
+## [1.1.5] — 2027-01-01 — Verbindungsanzeige der CP Plus
+
+### Geändert
+- `CP_PLUS_CONNECTED` bleibt an, solange auf dem LIN-Bus Betrieb ist, auch wenn eine ruhende CP Plus die Box länger als
+  90 Sekunden nicht anspricht (Issue #53). An der CP Plus C3 noch nicht bestätigt.
 
 ## [1.1.4] — 2026-12-23 — Entkokung und Konfigurator
 
