@@ -1,5 +1,11 @@
 blank_issues_enabled: true
 contact_links:
+  - name: "💬 Frage stellen (DE)"
+    url: https://github.com/havanti/esphome-truma/discussions/new?category=q-a
+    about: "Fragen zu Einbau, Kompatibilität oder Konfiguration bitte in den Discussions stellen."
+  - name: "💬 Ask a question (EN)"
+    url: https://github.com/havanti/esphome-truma/discussions/new?category=q-a
+    about: "Please ask questions about installation, compatibility or configuration in Discussions."
   - name: "🔧 Troubleshooting-Guide (DE) — Heizung / LIN-Bus"
     url: https://github.com/havanti/esphome-truma/blob/main/TROUBLESHOOTING.md
     about: "Häufigste Probleme bei der Inbetriebnahme — bitte vor einem Bug-Report prüfen."

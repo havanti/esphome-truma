@@ -157,6 +157,8 @@ Rückmeldungen von allen, die diese Komponente ausprobieren, sind sehr willkomme
 
 Bitte mit dem eigenen Aufbau testen und mitteilen, wie es läuft — ob alles reibungslos funktioniert oder Probleme auftreten. Einfach ein [Issue](https://github.com/havanti/esphome-truma/issues) mit den Ergebnissen, Fehlerberichten oder Verbesserungsvorschlägen öffnen. Jeder Bericht hilft, dieses Projekt für alle besser zu machen.
 
+Fragen zu Einbau, Kompatibilität oder Konfiguration bitte in den [Discussions](https://github.com/havanti/esphome-truma/discussions/categories/q-a) stellen.
+
 Beiträge sind willkommen. Bitte dafür ein [Issue öffnen](https://github.com/havanti/esphome-truma/issues), siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
