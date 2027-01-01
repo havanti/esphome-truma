@@ -25,13 +25,14 @@ StatusFrameAirconAutoResponse *TrumaiNetBoxAppAirconAuto::update_prepare() {
   this->update_status_.unknown_04 = this->data_.unknown_04;
   this->update_status_.target_temp_aircon_auto = this->data_.target_temp_aircon_auto;
 
+  this->update_status_origin_ = this->update_status_;
   this->update_status_prepared_.store(true);
   return &this->update_status_;
 }
 
 void TrumaiNetBoxAppAirconAuto::create_update_data(StatusFrame *response, uint8_t *response_len,
                                                    uint8_t command_counter) {
-  TrumaStausFrameResponseStorage<StatusFrameAirconAuto, StatusFrameAirconAutoResponse>::update_submitted();
+  this->update_submitted(command_counter);
   status_frame_create_empty(response, STATUS_FRAME_AIRCON_AUTO_RESPONSE, sizeof(StatusFrameAirconAutoResponse),
                             command_counter);
 

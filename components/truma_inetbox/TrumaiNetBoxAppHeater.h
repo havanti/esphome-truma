@@ -47,6 +47,7 @@ class TrumaiNetBoxAppHeater : public TrumaStausFrameResponseStorage<StatusFrameH
  protected:
   // The heater write as the last status has it.
   StatusFrameHeaterResponse response_from_status_() const;
+  void update_rebase_(const StatusFrameHeaterResponse &rejected, const StatusFrameHeaterResponse &origin) override;
 
   // LIN event task only: the last status kept the previous current temperatures.
   bool wake_up_values_skipped_{false};

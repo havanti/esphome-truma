@@ -429,8 +429,15 @@ const uint8_t *TrumaiNetBoxApp::lin_multiframe_received(const uint8_t *message, 
              data.error_code == ResponseAckResult::RESPONSE_ACK_RESULT_OKAY ? " OKAY " : " FAILED ",
              (uint8_t) data.error_code);
 
-    if (data.error_code != ResponseAckResult::RESPONSE_ACK_RESULT_OKAY) {
-      // I tried to update something and it failed. Read current state again to validate and hold any updates for now.
+    // A refused update is dropped where it came from: the status, the other updates and commands given since stay.
+    const bool okay = data.error_code == ResponseAckResult::RESPONSE_ACK_RESULT_OKAY;
+    const uint8_t counter = statusFrame->genericHeader.command_counter;
+    const bool known = this->heater_.update_acknowledged(counter, okay) ||
+                       this->timer_.update_acknowledged(counter, okay) ||
+                       this->airconManual_.update_acknowledged(counter, okay) ||
+                       this->airconAuto_.update_acknowledged(counter, okay);
+    if (!okay && !known) {
+      // Not an update I still know: read the current state again and hold any updates for now.
       this->lin_reset_device();
     }
 

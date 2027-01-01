@@ -37,6 +37,7 @@ StatusFrameHeaterResponse *TrumaiNetBoxAppHeater::update_prepare() {
   }
 
   this->update_status_ = this->response_from_status_();
+  this->update_status_origin_ = this->update_status_;
   this->update_status_prepared_.store(true);
   return &this->update_status_;
 }
@@ -46,6 +47,49 @@ StatusFrameHeaterResponse TrumaiNetBoxAppHeater::pending_response() const {
     return this->update_status_;
   }
   return this->response_from_status_();
+}
+
+void TrumaiNetBoxAppHeater::update_rebase_(const StatusFrameHeaterResponse &rejected,
+                                           const StatusFrameHeaterResponse &origin) {
+  const StatusFrameHeaterResponse command = this->update_status_;
+  StatusFrameHeaterResponse &heater = this->update_status_;
+  heater = origin;
+  // Only what the commands changed stays. A heating mode always comes with its room target and an energy mix with its
+  // electric power level. A room target or a power level may come alone: then the refused mode or mix goes too.
+  if (command.heating_mode != rejected.heating_mode) {
+    heater.target_temp_room = command.target_temp_room;
+    heater.heating_mode = command.heating_mode;
+  } else if (command.target_temp_room != rejected.target_temp_room) {
+    heater.target_temp_room = command.target_temp_room;
+    // As in action_heater_room().
+    if (heater.target_temp_room == TargetTemp::TARGET_TEMP_OFF) {
+      heater.heating_mode = HeatingMode::HEATING_MODE_OFF;
+    } else if (heater.heating_mode == HeatingMode::HEATING_MODE_OFF) {
+      heater.heating_mode = this->parent_->get_heater_device() == TRUMA_DEVICE::HEATER_VARIO
+                                ? HeatingMode::HEATING_MODE_VARIO_HEAT_AUTO
+                                : HeatingMode::HEATING_MODE_ECO;
+    }
+  }
+  if (command.target_temp_water != rejected.target_temp_water) {
+    heater.target_temp_water = command.target_temp_water;
+  }
+  if (command.energy_mix_a != rejected.energy_mix_a) {
+    heater.energy_mix_a = command.energy_mix_a;
+    heater.el_power_level_a = command.el_power_level_a;
+  } else if (command.el_power_level_a != rejected.el_power_level_a) {
+    heater.el_power_level_a = command.el_power_level_a;
+    // As in action_heater_electric_power_level().
+    if (heater.el_power_level_a == ElectricPowerLevel::ELECTRIC_POWER_LEVEL_0) {
+      heater.energy_mix_a = EnergyMix::ENERGY_MIX_GAS;
+    } else if (heater.energy_mix_a != EnergyMix::ENERGY_MIX_MIX &&
+               heater.energy_mix_a != EnergyMix::ENERGY_MIX_ELECTRICITY) {
+      heater.energy_mix_a = EnergyMix::ENERGY_MIX_MIX;
+    }
+  }
+  // As in the actions: `energy_mix_a` is always set.
+  if (heater.energy_mix_a == EnergyMix::ENERGY_MIX_NONE) {
+    heater.energy_mix_a = EnergyMix::ENERGY_MIX_GAS;
+  }
 }
 
 void TrumaiNetBoxAppHeater::set_status(StatusFrameHeater val) {
@@ -76,7 +120,7 @@ void TrumaiNetBoxAppHeater::reset() {
 
 void TrumaiNetBoxAppHeater::create_update_data(StatusFrame *response, uint8_t *response_len,
                                                uint8_t command_counter) {
-  TrumaStausFrameResponseStorage<StatusFrameHeater, StatusFrameHeaterResponse>::update_submitted();
+  this->update_submitted(command_counter);
   status_frame_create_empty(response, STATUS_FRAME_HEATER_RESPONSE, sizeof(StatusFrameHeaterResponse), command_counter);
 
   response->heaterResponse.target_temp_room = this->update_status_.target_temp_room;

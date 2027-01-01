@@ -18,10 +18,9 @@ mit einem ESP32 im Wohnmobil, über Home Assistant oder MQTT.
 
 > 🔴 **Hinweis**
 >
-> **Neu in 1.1.5:** `CP_PLUS_CONNECTED` bleibt an, solange auf dem LIN-Bus Betrieb ist, auch wenn die CP Plus ruht.
+> **Neu in 1.1.6:** Lehnt die CP Plus einen Befehl ab, geht der nächste Befehl nicht mehr verloren.
 >
-> **Neu in 1.1.4:** Startet der ESP32 während der Diesel-Entkokung neu, schaltet er die Heizung danach ab. Wer ein
-> S3-Diesel-Beispiel kopiert hat, sollte es [aktualisieren](CHANGELOG.md). Neu ist auch der Konfigurator, siehe unten.
+> **Neu in 1.1.5:** `CP_PLUS_CONNECTED` bleibt an, solange auf dem LIN-Bus Betrieb ist, auch wenn die CP Plus ruht.
 
 <p align="center">
   <img src="img/havanti.webp" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">

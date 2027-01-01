@@ -35,12 +35,13 @@ StatusFrameTimerResponse *TrumaiNetBoxAppTimer::update_prepare() {
   this->update_status_.timer_resp_stop_minutes = this->data_.timer_stop_minutes;
   this->update_status_.timer_resp_stop_hours = this->data_.timer_stop_hours;
 
+  this->update_status_origin_ = this->update_status_;
   this->update_status_prepared_.store(true);
   return &this->update_status_;
 }
 
 void TrumaiNetBoxAppTimer::create_update_data(StatusFrame *response, uint8_t *response_len, uint8_t command_counter) {
-  TrumaStausFrameResponseStorage<StatusFrameTimer, StatusFrameTimerResponse>::update_submitted();
+  this->update_submitted(command_counter);
   status_frame_create_empty(response, STATUS_FRAME_TIMER_RESPONSE, sizeof(StatusFrameTimerResponse), command_counter);
 
   response->timerResponse.timer_target_temp_room = this->update_status_.timer_target_temp_room;
