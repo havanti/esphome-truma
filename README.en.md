@@ -18,9 +18,9 @@ with an ESP32 in your campervan, via Home Assistant or MQTT.
 
 > 🔴 **Note**
 >
-> **New in 1.1.6:** If the CP Plus rejects a command, the next command is no longer lost.
+> **New in 1.1.7:** The clock is now set on a CP Plus C3 as well. A CP Plus 3.00.01 that was said not to be "iNet ready" was tested in full on the bench. It controls the heater like the 4.04.01.
 >
-> **New in 1.1.5:** `CP_PLUS_CONNECTED` stays on while the LIN bus is active, even if the CP Plus is asleep.
+> **New in 1.1.6:** If the CP Plus rejects a command, the next command is no longer lost.
 
 <p align="center">
   <img src="img/havanti_en.webp" width="1000" alt="Home Assistant via the native API or an MQTT broker (Node-RED, ioBroker, openHAB) connected to an ESP32 or ESP32-S3, which talks LIN to the CP Plus (Combi, Aventa) and Bluetooth LE to the Cooler (C44, C69 DZ, C96 DZ) and tire pressure sensors">
@@ -92,7 +92,7 @@ Requires ESPHome >= 2026.12.3. All Combi models with output and fuel are listed 
 
 > **Compatibility note:** Developed and tested with a Truma Combi 6DE (2018 model year, Eberspächer burner). Whether other models — in particular newer diesel generations with a burner developed by Truma themselves (without Eberspächer) — are also compatible has not been verified. Feedback on this is very welcome — please open an [issue](https://github.com/havanti/esphome-truma/issues).
 
-> **CP Plus:** Tested on the bench with a CP Plus 4.04.01. Since 1.0.42 the older CP Plus C3 works as well, tested by Marco on a C3.00.00 with Combi 6 Gas (issue #29), including the fan mode select Eco/High. On a C3 the component does not set the clock, the C3 does not accept it.
+> **CP Plus:** Tested on the bench with a CP Plus 4.04.01 and a CP Plus 3.00.01. The 3.00.01 was said not to be "iNet ready". On the bench it ran all heater functions, checked via the API and a selection of them via MQTT: room temperature, hot water, energy mix, fan mode, timer and clock. Side by side with the 4.04.01 it accepted the same commands and passed the same values on to the heater. It reports less back: the timer state and the clock do not reach Home Assistant, so the timer switch stays "off". An energy mix changed while the heater is off only shows up once heating or hot water is running again. Since 1.0.42 the older CP Plus C3 works as well, tested by Marco on a C3.00.00 with Combi 6 Gas (issue #29), including the fan mode select Eco/High. Since 1.1.7 the component sets the clock on a C3 as well, confirmed on the bench with the 3.00.01, not yet on the C3.00.00.
 
 ## Home Assistant API or MQTT — choose the connection
 

@@ -47,7 +47,7 @@ template<typename T> class TrumaStausFrameStorage {
 
  protected:
   CallbackManager<void(const T *)> state_callback_{};
-  T data_;
+  T data_{};
   std::atomic<bool> data_valid_{false};
   // Value has changed notify listeners.
   std::atomic<bool> data_updated_{false};

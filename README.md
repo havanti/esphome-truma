@@ -18,9 +18,9 @@ mit einem ESP32 im Wohnmobil, über Home Assistant oder MQTT.
 
 > 🔴 **Hinweis**
 >
-> **Neu in 1.1.6:** Lehnt die CP Plus einen Befehl ab, geht der nächste Befehl nicht mehr verloren.
+> **Neu in 1.1.7:** Die Uhrzeit wird jetzt auch an einer CP Plus C3 gesetzt. Eine CP Plus 3.00.01, die als nicht „iNet ready“ galt, wurde am Prüfaufbau vollständig getestet. Sie steuert die Heizung wie die 4.04.01.
 >
-> **Neu in 1.1.5:** `CP_PLUS_CONNECTED` bleibt an, solange auf dem LIN-Bus Betrieb ist, auch wenn die CP Plus ruht.
+> **Neu in 1.1.6:** Lehnt die CP Plus einen Befehl ab, geht der nächste Befehl nicht mehr verloren.
 
 <p align="center">
   <img src="img/havanti.webp" width="1000" alt="Home Assistant über die native API oder ein MQTT-Broker (Node-RED, ioBroker, openHAB) am ESP32 bzw. ESP32-S3, der per LIN mit der CP Plus (Combi, Aventa) und per Bluetooth LE mit Kühlbox (C44, C69 DZ, C96 DZ) und Reifendrucksensoren spricht">
@@ -92,7 +92,7 @@ Erfordert ESPHome >= 2026.12.3. Alle Combi-Modelle mit Leistung und Brennstoff s
 
 > **Hinweis zur Kompatibilität:** Entwickelt und getestet mit einer Truma Combi 6DE (Baujahr 2018, Eberspächer-Brenner). Ob andere Modelle und insbesondere neuere Diesel-Generationen mit einem von Truma selbst entwickelten Brenner (ohne Eberspächer) ebenfalls kompatibel sind, ist nicht sichergestellt. Rückmeldungen dazu sind sehr willkommen — bitte ein [Issue](https://github.com/havanti/esphome-truma/issues) öffnen.
 
-> **CP Plus:** Am Prüfaufbau getestet mit einer CP Plus 4.04.01. Seit 1.0.42 läuft auch die ältere CP Plus C3, getestet von Marco an einer C3.00.00 mit Combi 6 Gas (Issue #29), dort auch die Lüfterauswahl Eco/High. An einer C3 setzt die Komponente die Uhrzeit nicht, die C3 nimmt das nicht an.
+> **CP Plus:** Am Prüfaufbau getestet mit einer CP Plus 4.04.01 und einer CP Plus 3.00.01. Die 3.00.01 galt als nicht „iNet ready“. Mit ihr liefen am Prüfaufbau alle Heizungsfunktionen, geprüft über die API und in einer Auswahl über MQTT: Raumtemperatur, Warmwasser, Energieart, Lüfterstufe, Timer und Uhrzeit. Im direkten Vergleich nahm sie dieselben Befehle an wie die 4.04.01 und gab dieselben Werte an die Heizung weiter. Sie meldet weniger zurück: Der Zustand des Timers und die Uhrzeit kommen nicht in Home Assistant an, der Schalter für den Timer bleibt deshalb auf „aus“. Eine bei ausgeschalteter Heizung geänderte Energieart erscheint erst, wenn Heizung oder Warmwasser wieder laufen. Seit 1.0.42 läuft auch die ältere CP Plus C3, getestet von Marco an einer C3.00.00 mit Combi 6 Gas (Issue #29), dort auch die Lüfterauswahl Eco/High. Seit 1.1.7 setzt die Komponente auch an einer C3 die Uhrzeit, am Prüfaufbau mit der 3.00.01 bestätigt, an der C3.00.00 noch nicht.
 
 ## Home Assistant API oder MQTT — Anbindung wählen
 

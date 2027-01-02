@@ -30,6 +30,7 @@ Tested against:
 
 ### Not confirmed yet
 
+- 1.1.7: clock on the CP Plus C3.00.00, tested on the bench with a CP Plus 3.00.01
 - 1.1.6: commands after a rejected command (issue #54), tested on the bench with a CP Plus 4
 - 1.1.5: `CP_PLUS_CONNECTED` with a sleeping CP Plus C3 (issue #53), only disconnecting a CP Plus 4 tested on the bench
 - 1.1.4: switching the heater off after a restart during de-coking, tested on the bench
@@ -43,6 +44,17 @@ Tested against:
 
 ---
 
+
+## [1.1.7] — 2027-01-02 — Clock on the CP Plus C3
+
+### Changed
+- The clock is now set on a CP Plus C3 as well. Confirmed on the bench with a CP Plus 3.00.01, not yet on the
+  C3.00.00.
+- When a CP Plus refuses the clock write, the registration stays and it gets no clock write again until the next start.
+
+### Documentation
+- README and troubleshooting: a CP Plus 3.00.01 that was said not to be "iNet ready" was tested in full on the bench.
+  It controls the heater like the 4.04.01 but does not report the timer state or the clock back.
 
 ## [1.1.6] — 2027-01-01 — Rejected commands
 

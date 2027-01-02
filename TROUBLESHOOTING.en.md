@@ -74,7 +74,7 @@ Afterwards all devices should be visible on the CP Plus — provided everything 
 
 ### 1d. If everything is correct and it still fails: CP Plus firmware
 
-Older CP Plus firmware revisions do not support the iNet Box. If wiring, `VERSION_2` and re-pairing are verifiably correct and initialization still never assigns a slot, the control panel firmware may be the cause. Firmware updates are only available through Truma service partners.
+Older CP Plus firmware revisions do not support the iNet Box. A CP Plus 3.00.01 that was said not to be "iNet ready" works on the bench all the same and controls the heater like the 4.04.01. If wiring, `VERSION_2` and re-pairing are verifiably correct and initialization still never assigns a slot, the control panel firmware may be the cause. Firmware updates are only available through Truma service partners.
 
 ---
 
