@@ -16,7 +16,7 @@ static const char *const TAG = "truma_inetbox.TrumaiNetBoxApp";
 
 static constexpr uint32_t CLOCK_SYNC_DELAY_US = 30 * 1000 * 1000;   // 30 seconds after init before syncing time
 // A failed automatic clock sync (time not valid yet, CP Plus software unknown) is tried again every 60 s, at
-// most 5 times in total. A CP Plus C3 never accepts the write.
+// most 5 times in total.
 static constexpr uint32_t CLOCK_SYNC_RETRY_US = 60 * 1000 * 1000;
 static constexpr uint8_t CLOCK_SYNC_MAX_ATTEMPTS = 5;
 // Read-by-Identifier (SID B2) answers of the original iNet Box.
@@ -435,7 +435,8 @@ const uint8_t *TrumaiNetBoxApp::lin_multiframe_received(const uint8_t *message, 
     const bool known = this->heater_.update_acknowledged(counter, okay) ||
                        this->timer_.update_acknowledged(counter, okay) ||
                        this->airconManual_.update_acknowledged(counter, okay) ||
-                       this->airconAuto_.update_acknowledged(counter, okay);
+                       this->airconAuto_.update_acknowledged(counter, okay) ||
+                       this->clock_.update_acknowledged(counter, okay);
     if (!okay && !known) {
       // Not an update I still know: read the current state again and hold any updates for now.
       this->lin_reset_device();

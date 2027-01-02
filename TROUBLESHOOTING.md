@@ -74,7 +74,7 @@ Danach sollten alle Geräte am CP Plus zu sehen sein — sofern alles korrekt an
 
 ### 1d. Wenn alles stimmt und es trotzdem nicht klappt: CP-Plus-Firmware
 
-Ältere CP-Plus-Firmwarestände unterstützen die iNet Box nicht. Wenn Verdrahtung, `VERSION_2` und Neu-Anlernen nachweislich korrekt sind und die Initialisierung trotzdem nie einen Slot vergibt, kann die Bedienteil-Firmware die Ursache sein. Firmware-Updates gibt es nur über Truma-Servicepartner.
+Ältere CP-Plus-Firmwarestände unterstützen die iNet Box nicht. Eine CP Plus 3.00.01, die als nicht „iNet ready“ galt, läuft am Prüfaufbau trotzdem und steuert die Heizung wie die 4.04.01. Wenn Verdrahtung, `VERSION_2` und Neu-Anlernen nachweislich korrekt sind und die Initialisierung trotzdem nie einen Slot vergibt, kann die Bedienteil-Firmware die Ursache sein. Firmware-Updates gibt es nur über Truma-Servicepartner.
 
 ---
 

@@ -30,6 +30,7 @@ Getestet mit:
 
 ### Noch nicht bestätigt
 
+- 1.1.7: Uhrzeit an der CP Plus C3.00.00, am Prüfaufbau mit einer CP Plus 3.00.01 getestet
 - 1.1.6: Befehle nach einem abgelehnten Befehl (Issue #54), am Prüfaufbau mit einer CP Plus 4 getestet
 - 1.1.5: `CP_PLUS_CONNECTED` bei ruhender CP Plus C3 (Issue #53), am Prüfaufbau nur das Trennen einer CP Plus 4 getestet
 - 1.1.4: Abschalten der Heizung nach einem Neustart während der Entkokung, am Prüfaufbau getestet
@@ -43,6 +44,17 @@ Getestet mit:
 
 ---
 
+
+## [1.1.7] — 2027-01-02 — Uhrzeit an der CP Plus C3
+
+### Geändert
+- Die Uhrzeit wird jetzt auch an einer CP Plus C3 gesetzt. Am Prüfaufbau mit einer CP Plus 3.00.01 bestätigt, an der
+  C3.00.00 noch nicht.
+- Lehnt eine CP Plus die Uhrzeit ab, bleibt die Anmeldung bestehen und sie bekommt bis zum Neustart keine Uhrzeit mehr.
+
+### Dokumentation
+- README und Fehlersuche: Eine CP Plus 3.00.01, die als nicht „iNet ready“ galt, wurde am Prüfaufbau vollständig
+  getestet. Sie steuert die Heizung wie die 4.04.01, meldet aber Timer-Zustand und Uhrzeit nicht zurück.
 
 ## [1.1.6] — 2027-01-01 — Abgelehnte Befehle
 
