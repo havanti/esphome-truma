@@ -50,7 +50,8 @@ Tested against:
 ### Changed
 - The clock is now set on a CP Plus C3 as well. Confirmed on the bench with a CP Plus 3.00.01, not yet on the
   C3.00.00.
-- When a CP Plus refuses the clock write, the registration stays and it gets no clock write again until the next start.
+- When a CP Plus refuses the clock write, the ESP32 stays registered and sends it no clock write again until its next
+  restart.
 
 ### Documentation
 - README and troubleshooting: a CP Plus 3.00.01 that was said not to be "iNet ready" was tested in full on the bench.

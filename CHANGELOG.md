@@ -50,7 +50,8 @@ Getestet mit:
 ### Geändert
 - Die Uhrzeit wird jetzt auch an einer CP Plus C3 gesetzt. Am Prüfaufbau mit einer CP Plus 3.00.01 bestätigt, an der
   C3.00.00 noch nicht.
-- Lehnt eine CP Plus die Uhrzeit ab, bleibt die Anmeldung bestehen und sie bekommt bis zum Neustart keine Uhrzeit mehr.
+- Lehnt eine CP Plus die Uhrzeit ab, bleibt der ESP32 angemeldet und sendet ihr bis zu seinem nächsten Neustart keine
+  Uhrzeit mehr.
 
 ### Dokumentation
 - README und Fehlersuche: Eine CP Plus 3.00.01, die als nicht „iNet ready“ galt, wurde am Prüfaufbau vollständig
